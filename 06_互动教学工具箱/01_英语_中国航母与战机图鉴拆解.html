@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语套组 1 · 中国航母战机与火箭高清图鉴 | NEMO 基地</title>
+<link rel="stylesheet" href="nemo_theme.css">
+<style>
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 960px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+
+  .tab-btn {
+    background: #FFFFFF;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: all 0.18s;
+  }
+  .tab-btn:hover { border-color: var(--sky); }
+  .tab-btn.active {
+    background: var(--sky-soft);
+    border-color: var(--sky);
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.14);
+  }
+  .tab-btn.mission-tab.active { background: var(--gold-soft); border-color: var(--gold); }
+  .tab-btn .t-main { display: block; font-size: 16.5px; font-weight: 800; color: var(--navy); }
+  .tab-btn .t-sub { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: 1.32fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 980px) { .workspace { grid-template-columns: 1fr; } }
+
+  .bp-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .bp-head h2 { font-size: 21px; color: var(--navy); }
+  .spec-chip {
+    background: #F1F5F9;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  /* HD Photo Interactive Stage with Percentage Hotspots */
+  .photo-stage {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid #C5D7EC;
+    background: #DDEAF7;
+    aspect-ratio: 16 / 9;
+  }
+  .photo-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    user-select: none;
+  }
+
+  .pin-btn {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 3px solid #FFFFFF;
+    background: rgba(37, 99, 235, 0.92);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.38);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.18s, background 0.18s;
+    font-family: inherit;
+    z-index: 5;
+  }
+  .pin-btn:hover { transform: translate(-50%, -50%) scale(1.18); background: #D97706; }
+  .pin-btn.learned { background: rgba(19, 121, 91, 0.92); }
+  .pin-btn.active {
+    background: #D97706;
+    transform: translate(-50%, -50%) scale(1.24);
+    box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.48), 0 4px 12px rgba(0, 0, 0, 0.4);
+    z-index: 8;
+  }
+
+  .part-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .part-chip {
+    border: 1.5px solid var(--line);
+    background: #F8FAFC;
+    color: var(--navy);
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .part-chip:hover { border-color: var(--sky); background: var(--sky-soft); }
+  .part-chip.active { background: var(--navy); color: #FFF; border-color: var(--navy); }
+  .part-chip.learned::after { content: " ✓"; color: #13795B; }
+  .part-chip.active.learned::after { color: #86EFAC; }
+
+  /* Right Inspector */
+  .word-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid var(--line);
+  }
+  .word-big { font-size: 34px; font-weight: 900; color: var(--navy); line-height: 1.15; }
+  .word-cn { font-size: 19px; font-weight: 800; color: var(--gold); margin-top: 3px; }
+
+  .section-box {
+    margin-top: 14px;
+    background: #F8FAFC;
+    border: 1px solid #E2EAF4;
+    border-radius: 14px;
+    padding: 13px 15px;
+  }
+  .box-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .phonics-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .syl {
+    padding: 5px 13px;
+    border-radius: 10px;
+    font-size: 21px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .syl-0 { background: #DBEAFE; color: #1E40AF; }
+  .syl-1 { background: #FEF3C7; color: #92400E; }
+  .syl-2 { background: #D1FAE5; color: #065F46; }
+  .syl-3 { background: #FCE7F3; color: #9D174D; }
+
+  .anatomy-grid { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ana-piece {
+    background: #FFFFFF;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 7px 11px;
+    text-align: center;
+  }
+  .ana-en { font-size: 17px; font-weight: 800; color: var(--navy); }
+  .ana-cn { font-size: 13.5px; color: var(--gold); font-weight: 700; }
+
+  .memory-tip {
+    margin-top: 10px;
+    font-size: 15.5px;
+    background: #FAF6EC;
+    border-left: 4px solid var(--gold);
+    padding: 9px 12px;
+    border-radius: 0 10px 10px 0;
+  }
+
+  .sentence-box {
+    margin-top: 14px;
+    background: var(--sky-soft);
+    border: 1.5px solid #BFDBFE;
+    border-radius: 14px;
+    padding: 14px 15px;
+  }
+  .word-popup {
+    background: #FFFFFF;
+    border: 1.5px solid #F3C776;
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 15.5px;
+    margin: 8px 0;
+    display: none;
+  }
+  .word-popup.show { display: block; }
+  .cn-full {
+    margin-top: 10px;
+    font-size: 15.5px;
+    color: #334155;
+    padding-top: 8px;
+    border-top: 1px dashed #93C5FD;
+    display: none;
+  }
+  .cn-full.show { display: block; }
+
+  /* Mission */
+  .mission-wrap { display: none; }
+  .mission-wrap.active { display: block; }
+  .charge-bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 14px 0 18px; }
+  .charge-cell { height: 16px; border-radius: 8px; background: #E2E8F0; }
+  .charge-cell.on { background: linear-gradient(90deg, #13795B, #22C55E); }
+  .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px; }
+  @media (max-width: 640px) { .choice-grid { grid-template-columns: 1fr; } }
+  .choice-btn {
+    background: #FFFFFF;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .choice-btn:hover { border-color: var(--sky); background: #F8FBFF; }
+  .choice-btn.correct { background: var(--green-soft); border-color: var(--green); }
+  .choice-btn.wrong { background: #FEF2F2; border-color: var(--coral); }
+  .choice-btn .c-en { font-size: 23px; font-weight: 900; color: var(--navy); display: block; }
+  .choice-btn .c-hint { font-size: 14.5px; color: var(--muted); }
+
+  .feedback-banner { margin-top: 14px; padding: 13px 16px; border-radius: 12px; font-size: 16.5px; font-weight: 700; display: none; }
+  .feedback-banner.show { display: block; }
+  .feedback-banner.ok { background: var(--green-soft); color: var(--green); }
+  .feedback-banner.err { background: #FEF2F2; color: #B91C1C; }
+</style>
+</head>
+<body>
+
+<header class="nemo-topbar">
+  <div class="top-left">
+    <a class="nav-pill-btn" href="../NEMO_学习基地.html">← 返回基地</a>
+    <a class="nav-pill-btn vocab-link" href="00_单词总库与闪卡连线中心.html">📚 单词本 (<span class="js-vocab-count">0</span>)</a>
+    <div class="top-title">⚓ 英语套组 1：中国航母、战机、挖掘机与长征火箭高清图鉴</div>
+  </div>
+  <div class="top-controls">
+    <div class="ctrl-group">
+      <button class="ctrl-btn" data-rate="0.72">慢速</button>
+      <button class="ctrl-btn" data-rate="0.88">舒适</button>
+      <button class="ctrl-btn" data-rate="1.0">标准</button>
+    </div>
+    <div class="ctrl-group">
+      <button class="ctrl-btn" data-lang="en-GB">英音 UK</button>
+      <button class="ctrl-btn" data-lang="en-US">美音 US</button>
+    </div>
+    <div class="timer-pill" id="timerPill">👁️ 护眼 00:00 / 15:00</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="carrier">
+      <span class="t-main">⚓ 福建舰 CV-18</span>
+      <span class="t-sub">7 个部件 · 写实高清大图</span>
+    </button>
+    <button class="tab-btn" data-tab="j20">
+      <span class="t-main">✈️ 歼-20 威龙</span>
+      <span class="t-sub">6 个隐身部件 · 俯视蓝图</span>
+    </button>
+    <button class="tab-btn" data-tab="excavator">
+      <span class="t-main">🚜 重型挖掘机</span>
+      <span class="t-sub">5 个机械部件 · 词根秘密</span>
+    </button>
+    <button class="tab-btn" data-tab="rocket">
+      <span class="t-main">🚀 长征运载火箭</span>
+      <span class="t-sub">5 个航天部件 · 新增主题！</span>
+    </button>
+    <button class="tab-btn mission-tab" data-tab="mission">
+      <span class="t-main">🔥 弹射起飞挑战</span>
+      <span class="t-sub">6 关听音闯关 · 解锁勋章</span>
+    </button>
+  </div>
+
+  <!-- EXPLORER VIEW -->
+  <section class="workspace" id="explorerView">
+    <div class="panel">
+      <div class="bp-head">
+        <h2 id="bpTitle">福建舰 CV-18 · 高清结构图鉴</h2>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;" id="bpSpecs"></div>
+      </div>
+
+      <div class="photo-stage" id="photoStage">
+        <img id="bpImg" src="assets/images/fujian_cv18.jpg" alt="高清图鉴">
+        <div id="pinLayer"></div>
+      </div>
+
+      <div class="part-bar" id="partBar"></div>
+      <div style="margin-top:10px; font-size:14.5px; color:var(--muted);">
+        💡 点击高清大图上的<strong>蓝色数字圆点</strong>，听发音、看拆解，并且<strong>自动存入右上角【单词本】供闪卡复习</strong>！已探索 <strong id="learnedCount" style="color:var(--green);">0 / 23</strong> 个部件。
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="word-head">
+        <div>
+          <div class="word-big" id="wBig">flight deck</div>
+          <div class="word-cn" id="wCn">飞行甲板</div>
+        </div>
+        <button class="btn-primary" id="btnSpeakWord" type="button">🔊 听发音</button>
+      </div>
+
+      <div class="section-box">
+        <div class="box-label">
+          <span>🎵 自然拼读音节切分（点击色块听读）</span>
+          <span id="wIpa"></span>
+        </div>
+        <div class="phonics-row" id="phonicsRow"></div>
+      </div>
+
+      <div class="section-box">
+        <div class="box-label"><span>🔧 单词结构 & 趣味拆解</span></div>
+        <div class="anatomy-grid" id="anatomyGrid"></div>
+        <div class="memory-tip" id="memoryTip"></div>
+      </div>
+
+      <div class="sentence-box">
+        <div class="box-label" style="color:#1E40AF;">
+          <span>📖 舰长实战例句（点任意单词，秒出中文 + 读音 + 自动入词库！）</span>
+        </div>
+        <div class="token-line" id="sentenceWords"></div>
+        <div class="word-popup" id="wordPopup"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+          <button class="btn-outline" id="btnSpeakSent" type="button">🔊 朗读整句</button>
+          <button class="btn-outline" id="btnToggleCn" type="button">👀 显示/隐藏整句中文</button>
+        </div>
+        <div class="cn-full" id="cnFull"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION VIEW -->
+  <section class="mission-wrap" id="missionView">
+    <div class="panel" style="max-width:940px; margin:0 auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 style="font-size:24px; color:var(--navy);">🔥 福建舰 & 长征火箭 · 总工程师起飞考核</h2>
+          <p style="font-size:15.5px; color:var(--muted);">完成 6 道语音/词汇指令，点亮 6 格弹射能量解锁【⚓ 航母总师勋章】！句子里不认识的词全都能点击翻译！</p>
+        </div>
+        <button class="btn-outline" id="btnRestartMission" type="button">🔄 重新出题</button>
+      </div>
+
+      <div class="charge-bar" id="chargeBar">
+        <div class="charge-cell"></div><div class="charge-cell"></div><div class="charge-cell"></div>
+        <div class="charge-cell"></div><div class="charge-cell"></div><div class="charge-cell"></div>
+      </div>
+
+      <div id="quizBody">
+        <div style="background:var(--sky-soft); border:1.5px solid #BFDBFE; border-radius:14px; padding:16px 18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+            <strong id="qBadge" style="color:var(--sky); font-size:16px;">指令 1 / 6</strong>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-outline" id="btnSpeakQ" type="button">🔊 听语音指令</button>
+              <button class="btn-outline" id="btnHintQ" type="button">💡 看中文提示</button>
+            </div>
+          </div>
+          <div class="token-line" id="qTokens"></div>
+          <div class="word-popup" id="qWordPopup"></div>
+          <div id="qHintText" style="display:none; margin-top:8px; font-size:15.5px; color:#8A5200; background:#FEF5E0; padding:8px 12px; border-radius:8px;"></div>
+        </div>
+        <div class="choice-grid" id="choiceGrid"></div>
+        <div class="feedback-banner" id="qFeedback"></div>
+      </div>
+
+      <div id="launchStage" style="display:none; text-align:center; padding:18px 0;">
+        <h2 style="font-size:28px; color:var(--green); margin-bottom:8px;">🎉 充能 100%！战机与火箭全部准许发射！</h2>
+        <p style="font-size:16.5px; color:var(--muted); margin-bottom:16px;">恭喜 NEMO 解锁【⚓ 航母总师勋章】，所有新词已自动送进单词闪卡中心！</p>
+        <div class="art-stage" style="max-width:680px; margin:0 auto 18px;">
+          <img src="assets/images/fujian_cv18.jpg" alt="福建舰起飞胜利">
+          <div class="art-caption">🏆 CV-18 电磁弹射考核满分通关！</div>
+        </div>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <button class="btn-primary" id="btnReplayLaunch" type="button">🚀 再玩一轮</button>
+          <a class="btn-primary amber" style="text-decoration:none;" href="00_单词总库与闪卡连线中心.html">🃏 去闪卡中心玩极速连线 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dual Rating Widget -->
+  <div id="ratingHost"></div>
+</div>
+
+<script src="nemo_core.js"></script>
+<script>
+(function () {
+  NemoCore.initTopControls();
+  NemoCore.mountRatingWidget("ratingHost", "mod_a");
+
+  var DICT = {
+    "a": ["一个", "冠词"], "an": ["一个", "冠词"], "the": ["这个/这艘", "冠词"],
+    "jet": ["喷气式战机", "名词"], "jets": ["喷气式战机(复数)", "jet+s"],
+    "takes": ["起飞(take off)", "三单：take+s"], "take": ["起飞/拿", "动词"], "off": ["离开/起飞", "副词"],
+    "from": ["从……", "介词"], "flat": ["平直的", "形容词"], "flight": ["飞行", "名词"], "deck": ["甲板", "名词"],
+    "fujian": ["福建舰", "专有名词"], "carrier": ["航空母舰", "carry+er"],
+    "uses": ["使用", "三单：use+s"], "strong": ["强劲的", "形容词"], "catapult": ["弹射器", "名词"],
+    "radar": ["雷达", "回文词 R-A-D-A-R"], "spots": ["发现/探测到", "三单：spot+s"],
+    "planes": ["飞机(复数)", "plane+s"], "far": ["很远", "副词"], "away": ["在远处", "副词"],
+    "in": ["在……里", "介词"], "sky": ["天空", "名词"], "captains": ["舰长们", "captain+s"],
+    "watch": ["观察", "动词"], "sea": ["大海", "名词"], "tall": ["高大的", "形容词"],
+    "island": ["舰岛/岛屿", "s不发音"], "many": ["许多", "形容词"], "rest": ["停放休息", "动词"],
+    "safely": ["安全地", "副词"], "inside": ["在……里面", "介词"], "big": ["巨大的", "形容词"],
+    "hangar": ["机库", "名词"], "heavy": ["沉重的", "形容词"], "anchor": ["船锚", "ch发/k/"],
+    "stops": ["使停住", "三单：stop+s"], "giant": ["巨型的", "形容词"], "ship": ["大船/军舰", "名词"],
+    "number": ["编号", "名词"], "18": ["18号(福建舰)", "舷号"], "is": ["是", "be动词"],
+    "china's": ["中国的", "所有格"], "newest": ["最新的", "最高级"], "aircraft": ["航空器/飞机", "air+craft"],
+    "stealth": ["隐身的", "形容词"], "hide": ["隐藏", "动词"], "enemy": ["敌方的", "名词/形容词"],
+    "small": ["小巧的", "形容词"], "front": ["前面的", "形容词"], "canards": ["鸭翼", "canard+s"],
+    "help": ["帮助", "动词"], "helps": ["帮助", "三单：help+s"], "turn": ["转弯", "动词"], "fast": ["快速地", "副词"],
+    "pilot": ["飞行员", "名词"], "sits": ["坐着", "三单：sit+s"], "sit": ["坐", "动词"],
+    "bright": ["明亮的", "形容词"], "glass": ["玻璃", "名词"], "cockpit": ["驾驶座舱", "cock+pit"],
+    "wide": ["宽大的", "形容词"], "wings": ["机翼(复数)", "wing+s"], "wing": ["机翼", "名词"],
+    "lift": ["托起", "动词"], "lifts": ["举起", "三单：lift+s"], "fighter": ["战斗机", "fight+er"],
+    "into": ["进入", "介词"], "clouds": ["云层", "cloud+s"], "twin": ["成对的/双发", "形容词"],
+    "engines": ["发动机(复数)", "engine+s"], "push": ["推动", "动词"], "faster": ["更快", "fast+er"],
+    "than": ["比……", "连词"], "sound": ["声音", "名词"], "j-20": ["歼-20 威龙", "编号"],
+    "hides": ["隐藏", "三单：hide+s"], "its": ["它的", "代词"], "missiles": ["导弹(复数)", "missile+s"],
+    "body": ["机身", "名词"], "yellow": ["黄色的", "形容词"], "excavator": ["挖掘机", "ex+cav+ator"],
+    "digs": ["挖掘", "三单：dig+s"], "dig": ["挖", "动词"], "deep": ["深深的", "形容词"],
+    "tunnel": ["隧道", "名词"], "steel": ["钢铁的", "名词/形容词"], "bucket": ["铲斗/水桶", "名词"],
+    "rocks": ["石头", "rock+s"], "easily": ["轻松地", "副词"], "long": ["长长的", "形容词"],
+    "boom": ["机械大臂", "名词"], "reaches": ["伸向", "三单：reach+es"], "high": ["高高地", "副词"],
+    "air": ["空中", "名词"], "tracks": ["履带", "track+s"], "roll": ["滚动", "动词"],
+    "over": ["跨过", "介词"], "mud": ["泥巴", "名词"], "and": ["和", "连词"], "stones": ["石块", "stone+s"],
+    "driver": ["驾驶员", "drive+er"], "pulls": ["拉动", "三单：pull+s"], "levers": ["操纵杆", "lever+s"],
+    "cab": ["驾驶室", "名词"], "rocket": ["运载火箭", "名词"], "flies": ["飞向", "fly三单→flies"],
+    "space": ["太空", "名词"], "boosters": ["助推器", "boost+er+s"], "extra": ["额外的", "形容词"],
+    "power": ["推力/能量", "名词"], "give": ["提供/给", "动词"], "fairing": ["整流罩", "名词"],
+    "protects": ["保护", "三单：protect+s"], "satellite": ["卫星", "名词"], "launchpad": ["发射塔架", "launch+pad"],
+    "holds": ["支撑/扶住", "三单：hold+s"], "before": ["在……之前", "介词"], "liftoff": ["升空/点火起飞", "lift+off"],
+    "hot": ["炽热的", "形容词"], "flame": ["火焰", "名词"], "roars": ["轰鸣咆哮", "三单：roar+s"],
+    "below": ["在……下方", "介词"], "captain": ["舰长", "名词"], "nemo": ["NEMO", "名字"],
+    "check": ["检查", "动词"], "to": ["去/用来", "介词"], "scan": ["扫描", "动词"],
+    "launches": ["弹射/发射", "三单：launch+es"], "with": ["用", "介词"], "where": ["在哪里", "疑问词"],
+    "does": ["助动词(三单提问)", "语法：单数用does"], "takeoff": ["起飞", "名词"], "which": ["哪一个", "疑问词"],
+    "machine": ["机器", "名词"], "cave": ["山洞", "名词"], "protect": ["保护", "动词"], "start": ["启动", "动词"],
+    "four": ["四个", "数词"]
+  };
+
+  var DATA = {
+    carrier: {
+      title: "福建舰 CV-18 · 电磁弹射航母高清图鉴",
+      img: "assets/images/fujian_cv18.jpg",
+      cat: "航母战机",
+      specs: ["舷号 CV-18", "8万+ 吨平直甲板", "电磁弹射系统"],
+      parts: [
+        { id:"flight_deck", num:1, x:52, y:44, word:"flight deck", cn:"飞行甲板", ipa:"/flaɪt dek/", syllables:["fl·igh·t","d·e·ck"], anatomy:[{en:"flight",cn:"飞行"},{en:"deck",cn:"甲板"}], tip:"组合词超好记！flight(飞行) + deck(甲板) = 战机起降平直跑道！记住 igh 发 /aɪ/，像 high、light。", sentence:"A jet takes off from the flat flight deck.", sentCn:"一架喷气式战机从平直的飞行甲板上起飞。" },
+        { id:"catapult", num:2, x:73, y:59, word:"catapult", cn:"电磁弹射器", ipa:"/ˈkætəpʌlt/", syllables:["ca","ta","pult"], anatomy:[{en:"cata-",cn:"猛力"},{en:"pult",cn:"投掷"}], tip:"历史小彩蛋：古代攻城投石机也叫 catapult！福建舰用电磁力瞬间把重型战机弹射上天！", sentence:"The Fujian carrier uses a strong catapult.", sentCn:"福建舰使用强劲的电磁弹射器。" },
+        { id:"radar", num:3, x:28, y:17, word:"radar", cn:"雷达", ipa:"/ˈreɪdɑː/", syllables:["ra","dar"], anatomy:[{en:"R·A·D·A·R",cn:"正反拼写完全一样！"}], tip:"回文词（Palindrome）！从左到右 R-A-D-A-R，倒着拼还是 R-A-D-A-R，像雷达波发射又反射回来！", sentence:"The radar spots planes far away in the sky.", sentCn:"雷达能发现天空中很远处的飞机。" },
+        { id:"island", num:4, x:28, y:34, word:"island", cn:"舰岛（指挥塔）", ipa:"/ˈaɪlənd/", syllables:["is","land"], anatomy:[{en:"is (s不发音)",cn:"海上小岛"},{en:"land",cn:"陆地"}], tip:"航母甲板像大海，立在一侧的指挥塔就像海上的小岛！特别记住：字母 s 藏起来不发音！", sentence:"Captains watch the sea from the tall island.", sentCn:"舰长们从高大的舰岛上观察大海。" },
+        { id:"hangar", num:5, x:35, y:55, word:"hangar", cn:"机库", ipa:"/ˈhæŋə/", syllables:["han","gar"], anatomy:[{en:"hang",cn:"停靠"},{en:"-ar",cn:"大场所"}], tip:"福建舰船体肚子里藏着超级飞机车库，停放几十架舰载机检修挂弹，这就是 hangar！", sentence:"Many planes rest safely inside the big hangar.", sentCn:"许多飞机安全地停放在大机库里面。" },
+        { id:"anchor", num:6, x:77, y:77, word:"anchor", cn:"船锚", ipa:"/ˈæŋkə/", syllables:["an","chor"], anatomy:[{en:"an",cn:"弯曲"},{en:"chor (ch=/k/)",cn:"铁钩"}], tip:"拼读注意：ch 在这里发 /k/（和 school 一样！），读作 an-kor。", sentence:"The heavy anchor stops the giant ship.", sentCn:"沉重的船锚能让这艘巨型军舰停下来。" },
+        { id:"carrier", num:7, x:15, y:35, word:"carrier", cn:"航空母舰", ipa:"/ˈkæriə/", syllables:["car","ri","er"], anatomy:[{en:"carry",cn:"搬运/搭载"},{en:"-er",cn:"大家伙"}], tip:"carry(搭载) 变 y 为 i 加 er = carrier，专门背着几十架战机驰骋大洋的海上巨人！", sentence:"Number 18 is China's newest aircraft carrier.", sentCn:"18 号是中国最新的航空母舰。" }
+      ]
+    },
+    j20: {
+      title: "歼-20 威龙 · 隐身战机俯视蓝图",
+      img: "assets/images/j20_fighter.jpg",
+      cat: "航母战机",
+      specs: ["编号 J-20", "第五代隐身战机", "超音速双发 + 鸭翼"],
+      parts: [
+        { id:"stealth", num:1, x:88, y:50, word:"stealth", cn:"隐身（雷达隐身）", ipa:"/stelθ/", syllables:["st","eal","th"], anatomy:[{en:"steal",cn:"悄悄潜行"},{en:"-th",cn:"名词后缀"}], tip:"像空中忍者！棱角机头与吸波涂层把敌方雷达波弹偏，雷达屏幕看不见它！", sentence:"Stealth planes hide from enemy radar.", sentCn:"隐身飞机会躲开敌方雷达的探测。" },
+        { id:"canard", num:2, x:59, y:31, word:"canard", cn:"鸭翼（前置小机翼）", ipa:"/kəˈnɑːd/", syllables:["ca","nard"], anatomy:[{en:"canard",cn:"法语原意：小鸭子 🦆"}], tip:"航空趣闻：前面两片小机翼让飞机像展翅的小鸭子，因此叫 canard，赋予歼-20 超强灵活机动性！", sentence:"The small front canards help the jet turn fast.", sentCn:"前面小巧的鸭翼帮助战机快速转弯。" },
+        { id:"cockpit", num:3, x:74, y:50, word:"cockpit", cn:"驾驶座舱", ipa:"/ˈkɒkpɪt/", syllables:["cock","pit"], anatomy:[{en:"cock",cn:"舵手"},{en:"pit",cn:"舱室"}], tip:"双词组合！飞行员坐在透明玻璃座舱里操控整架歼-20！", sentence:"The pilot sits inside the bright glass cockpit.", sentCn:"飞行员坐在明亮的玻璃座舱里面。" },
+        { id:"wing", num:4, x:30, y:25, word:"wing", cn:"机翼 / 翅膀", ipa:"/wɪŋ/", syllables:["w","ing"], anatomy:[{en:"w-",cn:"/w/"},{en:"-ing 家族",cn:"wing / king / sing / ring"}], tip:"自然拼读押韵一家人！记一个 -ing，顺带全认识 wing、king、sing、ring！", sentence:"Wide wings lift the heavy fighter into the clouds.", sentCn:"宽大的机翼把沉重的战斗机托举进云层。" },
+        { id:"engine", num:5, x:16, y:50, word:"engine", cn:"发动机", ipa:"/ˈendʒɪn/", syllables:["en","gine"], anatomy:[{en:"en-",cn:"内部"},{en:"gine",cn:"动力装置"}], tip:"engineer（工程师）就是从 engine 变出来的！歼-20 的双发动机能实现超音速巡航！", sentence:"Twin engines push the jet faster than sound.", sentCn:"双发动机推动战机飞得比声音还快。" },
+        { id:"missile", num:6, x:46, y:50, word:"missile", cn:"导弹", ipa:"/ˈmɪsaɪl/", syllables:["mis","sile"], anatomy:[{en:"miss-",cn:"词根：发送/投射"},{en:"-ile",cn:"物体"}], tip:"为了隐身，歼-20 把导弹全藏在机身腹部的内置弹舱里，发射瞬间才打开！", sentence:"The J-20 hides its missiles inside its body.", sentCn:"歼-20 把导弹藏在自己的机身里面。" }
+      ]
+    },
+    excavator: {
+      title: "重型履带挖掘机 · 工程巨兽高清图鉴",
+      img: "assets/images/heavy_excavator.jpg",
+      cat: "工程机械",
+      specs: ["词根彩蛋", "液压机械臂", "全地形履带"],
+      parts: [
+        { id:"excavator", num:1, x:20, y:58, word:"excavator", cn:"挖掘机", ipa:"/ˈekskəveɪtə/", syllables:["ex","ca","va","tor"], anatomy:[{en:"ex-",cn:"向外"},{en:"cav (cave!)",cn:"山洞"},{en:"-ator",cn:"大型机器"}], tip:"超级长词秒杀法！中间藏着 cave（山洞）！ex(向外) + cav(挖洞) + ator(机器) = 挖掘机！", sentence:"The yellow excavator digs a deep tunnel.", sentCn:"黄色的挖掘机挖出一条深深的隧道。" },
+        { id:"cab", num:2, x:45, y:52, word:"cab", cn:"驾驶室", ipa:"/kæb/", syllables:["c","a","b"], anatomy:[{en:"c - a - b",cn:"CVC 直接拼读！"}], tip:"超好拼的三字母短词！既表示工程车驾驶室，也表示出租车！", sentence:"The driver pulls levers inside the cab.", sentCn:"驾驶员在驾驶室里拉动操纵杆。" },
+        { id:"boom", num:3, x:60, y:25, word:"boom", cn:"机械大臂", ipa:"/buːm/", syllables:["b","oo","m"], anatomy:[{en:"b - oo - m",cn:"oo 发长音 /uː/"}], tip:"一词多义！boom 既是“轰隆”拟声词，在挖掘机上专指这根最壮的机械大臂！", sentence:"The long boom reaches high into the air.", sentCn:"长长的机械大臂高高伸向空中。" },
+        { id:"bucket", num:4, x:85, y:70, word:"bucket", cn:"铲斗 / 水桶", ipa:"/ˈbʌkɪt/", syllables:["buck","et"], anatomy:[{en:"buck",cn:"大桶"},{en:"-et",cn:"器物"}], tip:"海边玩沙的小水桶叫 bucket，挖掘机前面啃石头的钢铁铲斗也叫 bucket！", sentence:"Its steel bucket lifts heavy rocks easily.", sentCn:"它的钢铁铲斗能轻松地举起重石头。" },
+        { id:"track", num:5, x:34, y:80, word:"track", cn:"履带 / 轨道", ipa:"/træk/", syllables:["tr","a","ck"], anatomy:[{en:"tr-",cn:"/tr/"},{en:"-ack",cn:"track / back / black"}], tip:"履带就像挖掘机自己铺在脚下的铁轨，过泥地绝不下陷！", sentence:"Strong tracks roll over mud and stones.", sentCn:"坚固的履带滚过泥巴和石块。" }
+      ]
+    },
+    rocket: {
+      title: "中国长征运载火箭 · 发射场高清图鉴（新增！）",
+      img: "assets/images/rocket_launcher.jpg",
+      cat: "天宫航天",
+      specs: ["中国航天", "助推器分级", "飞向天宫空间站"],
+      parts: [
+        { id:"rocket", num:1, x:50, y:41, word:"rocket", cn:"运载火箭", ipa:"/ˈrɒkɪt/", syllables:["rock","et"], anatomy:[{en:"rock",cn:"岩石/剧烈震动"},{en:"-et",cn:"小器物"}], tip:"把岩石 rock 加上 -et 就是 rocket！中国长征火箭把宇航员和卫星送进太空！", sentence:"The giant rocket flies high into space.", sentCn:"巨型火箭高高飞向太空。" },
+        { id:"booster", num:2, x:47, y:65, word:"booster", cn:"助推器", ipa:"/ˈbuːstə/", syllables:["boost","er"], anatomy:[{en:"boost",cn:"猛推一把/加速"},{en:"-er",cn:"装置"}], tip:"绑在火箭腰部周围的 4 个大圆柱！起飞时它们像大力士一样给火箭提供超大额外推力！", sentence:"Four boosters give extra power to the rocket.", sentCn:"四个助推器给火箭提供额外的强大推力。" },
+        { id:"fairing", num:3, x:50, y:19, word:"fairing", cn:"整流罩（火箭头罩）", ipa:"/ˈfeərɪŋ/", syllables:["fair","ing"], anatomy:[{en:"fair",cn:"光滑流线型"},{en:"-ing",cn:"外壳"}], tip:"像火箭戴的白色尖头头盔！穿过大气层时保护藏在里面的卫星和飞船不被狂风吹坏！", sentence:"The fairing protects the satellite inside.", sentCn:"整流罩保护里面的卫星。" },
+        { id:"launchpad", num:4, x:60, y:44, word:"launchpad", cn:"发射塔架 / 发射台", ipa:"/ˈlɔːntʃpæd/", syllables:["launch","pad"], anatomy:[{en:"launch",cn:"发射"},{en:"pad",cn:"平台/底座"}], tip:"组合词一眼懂！launch(发射) + pad(平台) = 火箭升空前站立的蓝色钢铁发射塔！", sentence:"The steel launchpad holds the rocket before liftoff.", sentCn:"钢铁发射塔在升空前稳稳扶住火箭。" },
+        { id:"flame", num:5, x:37, y:88, word:"flame", cn:"火焰 / 尾焰", ipa:"/fleɪm/", syllables:["fl","a·m·e"], anatomy:[{en:"fl-",cn:"/fl/"},{en:"a_e 魔法e",cn:"name / game / flame"}], tip:"自然拼读魔法 e（Magic E）规则！末尾不发音的 e 让字母 a 读字母本音 /eɪ/，像 game、name、flame！", sentence:"Hot flame roars below the rocket!", sentCn:"炽热的火焰在火箭下方轰鸣咆哮！" }
+      ]
+    }
+  };
+
+  var MISSIONS = [
+    { prompt:"Captain Nemo! Check the radar to scan the sky!", hint:"正反拼写一模一样的“雷达”！", answer:"radar", options:[{en:"radar",h:"ra·dar"},{en:"anchor",h:"an·chor"},{en:"bucket",h:"buck·et"},{en:"hangar",h:"han·gar"}] },
+    { prompt:"The Fujian carrier launches jets with a strong catapult.", hint:"福建舰标志性的“电磁弹射器”！", answer:"catapult", options:[{en:"cockpit",h:"cock·pit"},{en:"catapult",h:"ca·ta·pult"},{en:"canard",h:"ca·nard"},{en:"booster",h:"boost·er"}] },
+    { prompt:"Where does the J-20 pilot sit before takeoff?", hint:"飞行员坐的玻璃“驾驶座舱”！", answer:"cockpit", options:[{en:"track",h:"tr·a·ck"},{en:"fairing",h:"fair·ing"},{en:"cockpit",h:"cock·pit"},{en:"missile",h:"mis·sile"}] },
+    { prompt:"Which machine hides cave inside to dig a deep tunnel?", hint:"中间藏着 cave（山洞）的“挖掘机”！", answer:"excavator", options:[{en:"engine",h:"en·gine"},{en:"rocket",h:"rock·et"},{en:"excavator",h:"ex·ca·va·tor"},{en:"carrier",h:"car·ri·er"}] },
+    { prompt:"Four boosters give extra power to the rocket!", hint:"绑在火箭旁边猛推一把的“助推器”（boost+er）！", answer:"booster", options:[{en:"booster",h:"boost·er"},{en:"island",h:"is·land"},{en:"flame",h:"fl·a·me"},{en:"boom",h:"b·oo·m"}] },
+    { prompt:"The fairing protects the satellite inside the rocket!", hint:"火箭顶部保护卫星的白色尖头“整流罩”！", answer:"fairing", options:[{en:"launchpad",h:"launch·pad"},{en:"fairing",h:"fair·ing"},{en:"flight deck",h:"flight+deck"},{en:"stealth",h:"st·eal·th"}] }
+  ];
+
+  function renderTokens(containerEl, popupEl, sentence, catName) {
+    containerEl.innerHTML = "";
+    popupEl.classList.remove("show");
+    sentence.split(/\s+/).forEach(function (raw) {
+      var clean = raw.replace(/^[.,!?;:"'()]+|[.,!?;:"'()]+$/g, "").toLowerCase();
+      var sp = document.createElement("span");
+      sp.className = "w-token";
+      sp.textContent = raw;
+      sp.addEventListener("click", function () {
+        containerEl.querySelectorAll(".w-token").forEach(function (x) { x.classList.remove("picked"); });
+        sp.classList.add("picked");
+        NemoCore.speak(clean || raw);
+        var info = DICT[clean];
+        if (info) {
+          popupEl.innerHTML = '🔊 <strong>' + raw.replace(/[.,!?]/g,'') + '</strong> ＝ <strong style="color:#B45309;">' + info[0] + '</strong> <span style="color:#64748B; font-size:14px;">（' + info[1] + '）</span>';
+          NemoCore.recordWord({ word: clean, cn: info[0], tip: info[1], example: sentence, cat: catName || "航母战机" }, true);
+        } else {
+          popupEl.innerHTML = '🔊 <strong>' + raw + '</strong>';
+        }
+        popupEl.classList.add("show");
+      });
+      containerEl.appendChild(sp);
+    });
+  }
+
+  var curTab = "carrier", curIdx = 0, learned = {};
+  var totalParts = Object.keys(DATA).reduce(function (acc, k) { return acc + DATA[k].parts.length; }, 0);
+
+  function renderBlueprint(key) {
+    var m = DATA[key];
+    document.getElementById("bpTitle").textContent = m.title;
+    document.getElementById("bpSpecs").innerHTML = m.specs.map(function (s) { return '<span class="spec-chip">' + s + '</span>'; }).join("");
+    document.getElementById("bpImg").src = m.img;
+
+    var pinLayer = document.getElementById("pinLayer");
+    var bar = document.getElementById("partBar");
+    pinLayer.innerHTML = "";
+    bar.innerHTML = "";
+
+    m.parts.forEach(function (p, i) {
+      var pin = document.createElement("button");
+      pin.type = "button";
+      pin.className = "pin-btn" + (i === curIdx ? " active" : "") + (learned[p.id] ? " learned" : "");
+      pin.style.left = p.x + "%";
+      pin.style.top = p.y + "%";
+      pin.textContent = p.num;
+      pin.title = p.word + " · " + p.cn;
+      pin.addEventListener("click", function () { selectPart(i, true); });
+      pinLayer.appendChild(pin);
+
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "part-chip" + (i === curIdx ? " active" : "") + (learned[p.id] ? " learned" : "");
+      chip.textContent = p.num + ". " + p.word;
+      chip.addEventListener("click", function () { selectPart(i, true); });
+      bar.appendChild(chip);
+    });
+    selectPart(curIdx, false);
+  }
+
+  function selectPart(i, doSpeak) {
+    var m = DATA[curTab];
+    curIdx = i;
+    var p = m.parts[i];
+    learned[p.id] = true;
+    document.getElementById("learnedCount").textContent = Object.keys(learned).length + " / " + totalParts;
+
+    // Auto record into NEMO's Unified Vocab Bank!
+    NemoCore.recordWord({
+      word: p.word, cn: p.cn, ipa: p.ipa, tip: p.tip, example: p.sentence, cat: m.cat, force: true
+    }, !doSpeak);
+
+    document.querySelectorAll("#pinLayer .pin-btn").forEach(function (el, idx) {
+      el.classList.toggle("active", idx === i);
+      if (learned[m.parts[idx].id]) el.classList.add("learned");
+    });
+    document.querySelectorAll("#partBar .part-chip").forEach(function (el, idx) {
+      el.classList.toggle("active", idx === i);
+      if (learned[m.parts[idx].id]) el.classList.add("learned");
+    });
+
+    document.getElementById("wBig").textContent = p.word;
+    document.getElementById("wCn").textContent = p.cn;
+    document.getElementById("wIpa").textContent = p.ipa;
+
+    var pr = document.getElementById("phonicsRow");
+    pr.innerHTML = "";
+    p.syllables.forEach(function (s, idx) {
+      var sp = document.createElement("span");
+      sp.className = "syl syl-" + (idx % 4);
+      sp.textContent = s;
+      sp.addEventListener("click", function () { NemoCore.speak(p.word); });
+      pr.appendChild(sp);
+    });
+
+    var ag = document.getElementById("anatomyGrid");
+    ag.innerHTML = "";
+    p.anatomy.forEach(function (a, idx) {
+      if (idx > 0) {
+        var plus = document.createElement("span");
+        plus.style.fontWeight = "900";
+        plus.style.fontSize = "19px";
+        plus.textContent = "+";
+        ag.appendChild(plus);
+      }
+      var d = document.createElement("div");
+      d.className = "ana-piece";
+      d.innerHTML = '<div class="ana-en">' + a.en + '</div><div class="ana-cn">' + a.cn + '</div>';
+      ag.appendChild(d);
+    });
+
+    document.getElementById("memoryTip").textContent = "💡 " + p.tip;
+    renderTokens(document.getElementById("sentenceWords"), document.getElementById("wordPopup"), p.sentence, m.cat);
+    var cf = document.getElementById("cnFull");
+    cf.textContent = "整句中文：" + p.sentCn;
+    cf.classList.remove("show");
+
+    if (doSpeak) {
+      NemoCore.tone(580, 0.08);
+      NemoCore.speak(p.word);
+    }
+  }
+
+  document.getElementById("btnSpeakWord").addEventListener("click", function () { NemoCore.speak(DATA[curTab].parts[curIdx].word); });
+  document.getElementById("btnSpeakSent").addEventListener("click", function () { NemoCore.speak(DATA[curTab].parts[curIdx].sentence); });
+  document.getElementById("btnToggleCn").addEventListener("click", function () { document.getElementById("cnFull").classList.toggle("show"); });
+
+  // Mission
+  var qIdx = 0, locked = false;
+  function startMission() {
+    qIdx = 0; locked = false;
+    document.getElementById("quizBody").style.display = "block";
+    document.getElementById("launchStage").style.display = "none";
+    updateCharge(0);
+    renderQ();
+  }
+  function updateCharge(n) {
+    document.querySelectorAll("#chargeBar .charge-cell").forEach(function (c, i) { c.classList.toggle("on", i < n); });
+  }
+  function renderQ() {
+    locked = false;
+    var q = MISSIONS[qIdx];
+    document.getElementById("qBadge").textContent = "指令 " + (qIdx + 1) + " / " + MISSIONS.length;
+    renderTokens(document.getElementById("qTokens"), document.getElementById("qWordPopup"), q.prompt, "航母战机");
+    var ht = document.getElementById("qHintText");
+    ht.textContent = "💡 " + q.hint;
+    ht.style.display = "none";
+    var fb = document.getElementById("qFeedback");
+    fb.className = "feedback-banner";
+    var g = document.getElementById("choiceGrid");
+    g.innerHTML = "";
+    q.options.forEach(function (opt) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "choice-btn";
+      b.innerHTML = '<span class="c-en">' + opt.en + '</span><span class="c-hint">音节：' + opt.h + '</span>';
+      b.addEventListener("click", function () {
+        if (locked) return;
+        NemoCore.speak(opt.en);
+        if (opt.en === q.answer) {
+          locked = true;
+          b.classList.add("correct");
+          NemoCore.fanfare();
+          updateCharge(qIdx + 1);
+          fb.className = "feedback-banner show ok";
+          fb.textContent = "✅ 精确命中！弹射能量 +1 格！";
+          setTimeout(function () {
+            qIdx++;
+            if (qIdx < MISSIONS.length) renderQ();
+            else {
+              document.getElementById("quizBody").style.display = "none";
+              document.getElementById("launchStage").style.display = "block";
+              NemoCore.awardMedal("mod_a", "⚓ 航母总师勋章");
+              NemoCore.speak("Awesome job, Captain Nemo! Takeoff complete!");
+            }
+          }, 1100);
+        } else {
+          b.classList.add("wrong");
+          NemoCore.tone(220, 0.14, "sawtooth");
+          fb.className = "feedback-banner show err";
+          fb.textContent = "差一点点！点一点上面句子里的单词或看中文提示再试一次！";
+        }
+      });
+      g.appendChild(b);
+    });
+  }
+
+  document.getElementById("btnSpeakQ").addEventListener("click", function () { if (MISSIONS[qIdx]) NemoCore.speak(MISSIONS[qIdx].prompt); });
+  document.getElementById("btnHintQ").addEventListener("click", function () {
+    var h = document.getElementById("qHintText");
+    h.style.display = h.style.display === "none" ? "block" : "none";
+  });
+  document.getElementById("btnRestartMission").addEventListener("click", startMission);
+  document.getElementById("btnReplayLaunch").addEventListener("click", startMission);
+
+  document.querySelectorAll(".tab-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      var t = btn.getAttribute("data-tab");
+      if (t === "mission") {
+        document.getElementById("explorerView").style.display = "none";
+        document.getElementById("missionView").classList.add("active");
+        startMission();
+      } else {
+        document.getElementById("missionView").classList.remove("active");
+        document.getElementById("explorerView").style.display = "grid";
+        curTab = t; curIdx = 0;
+        renderBlueprint(t);
+      }
+    });
+  });
+
+  renderBlueprint("carrier");
+})();
+</script>
+</body>
+</html>

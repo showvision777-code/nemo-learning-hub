@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语套组 2 · 机长侦探高清漫画配音书 | NEMO 基地</title>
+<link rel="stylesheet" href="nemo_theme.css">
+<style>
+  body { background: var(--bg-warm); }
+  .chapter-bar { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .chap-pill {
+    flex: 1;
+    min-width: 118px;
+    border: 2px solid #E6DAC4;
+    background: #FFFFFF;
+    color: var(--muted);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 14.5px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: center;
+  }
+  .chap-pill.active { background: var(--gold-soft); border-color: var(--gold); color: #7C4400; }
+  .chap-pill.done { border-color: var(--green); color: var(--green); }
+
+  .spread { display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; align-items: start; }
+  @media (max-width: 960px) { .spread { grid-template-columns: 1fr; } }
+
+  .comic-stage {
+    position: relative;
+    border: 3px solid #2C3E50;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #DDECFD;
+  }
+  .comic-stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+  }
+
+  /* Invisible interactive clue hitboxes on Page 2 HD illustration */
+  .clue-hit {
+    position: absolute;
+    border-radius: 18px;
+    cursor: pointer;
+    border: 4px dashed transparent;
+    transition: all 0.25s;
+    background: transparent;
+  }
+  .clue-hit:hover { border-color: rgba(245, 158, 11, 0.75); background: rgba(254, 243, 199, 0.18); }
+  .clue-hit.found {
+    border: 4px solid #10B981;
+    background: rgba(16, 185, 129, 0.16);
+    box-shadow: 0 0 18px rgba(16, 185, 129, 0.55);
+  }
+  .clue-hit.hinting {
+    border: 4px dashed #F59E0B;
+    background: rgba(250, 204, 21, 0.22);
+  }
+
+  /* Page 4 Suspect Lineup Showcase */
+  .lineup-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 14px;
+    background: #FEF9EC;
+  }
+  .lineup-card {
+    background: #FFFFFF;
+    border: 2px solid #E2D6BE;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+  }
+  .lineup-card img { width: 100%; height: 150px; object-fit: cover; display: block; }
+  .lineup-card .lc-lbl { padding: 8px 6px; font-size: 14.5px; font-weight: 800; color: var(--navy); }
+
+  .clue-bar {
+    margin-top: 14px;
+    background: var(--gold-soft);
+    border: 1.5px solid #F0CFA0;
+    border-radius: 12px;
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 15.5px;
+    color: #6B3F06;
+  }
+
+  .dict-banner {
+    background: #FFFBF2;
+    border: 2px solid #F0C475;
+    border-radius: 14px;
+    padding: 12px 15px;
+    margin-bottom: 14px;
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+  }
+  .dict-badge { display: inline-block; background: var(--sky-soft); color: #1E40AF; font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 8px; margin-left: 6px; }
+  .grammar-badge { display: inline-block; background: var(--green-soft); color: var(--green); font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 8px; margin-left: 6px; }
+
+  .bubble-list { display: flex; flex-direction: column; gap: 13px; }
+  .bubble { background: #F8FAFC; border: 1.5px solid #D9E2EC; border-radius: 16px; padding: 14px 16px; }
+  .bubble.speaking { border-color: var(--gold); background: #FFFDF7; box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16); }
+  .bubble-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .speaker-tag { font-size: 14px; font-weight: 800; padding: 3px 10px; border-radius: 8px; }
+  .sp-nemo { background: #DBEAFE; color: #1E3A8A; }
+  .sp-chen { background: #E2E8F0; color: #334155; }
+  .sp-byte { background: #D1FAE5; color: #065F46; }
+  .sp-robot { background: #EDE9FE; color: #5B21B6; }
+  .sp-gull { background: #FEF3C7; color: #92400E; }
+
+  .say-line-btn {
+    border: none;
+    background: #EBF3FF;
+    color: #1D4ED8;
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .cn-line { margin-top: 8px; font-size: 15.5px; color: var(--muted); padding-top: 6px; border-top: 1px dashed #CBD5E1; display: none; }
+  .cn-line.show { display: block; }
+
+  .suspect-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  .suspect-card {
+    border: 2px solid #E6DAC4;
+    border-radius: 14px;
+    padding: 12px 8px;
+    text-align: center;
+    cursor: pointer;
+    background: #FFF;
+    font-family: inherit;
+  }
+  .suspect-card:hover { border-color: var(--gold); background: var(--gold-soft); }
+  .suspect-card.ok { border-color: var(--green); background: var(--green-soft); }
+  .suspect-card.no { border-color: var(--coral); background: #FEF2F2; }
+
+  .puzzle-msg { margin-top: 12px; padding: 12px 15px; border-radius: 12px; font-size: 15.5px; font-weight: 700; display: none; }
+  .puzzle-msg.show { display: block; }
+  .puzzle-msg.ok { background: var(--green-soft); color: var(--green); }
+  .puzzle-msg.err { background: #FEF2F2; color: #B91C1C; }
+
+  .history-card {
+    margin-top: 14px;
+    background: linear-gradient(135deg, #FEF9EE, #F7EFE0);
+    border: 2px solid #D9A75A;
+    border-radius: 16px;
+    padding: 15px 17px;
+  }
+
+  .nav-footer { margin-top: 18px; display: flex; justify-content: space-between; gap: 12px; }
+</style>
+</head>
+<body>
+
+<header class="nemo-topbar theme-amber">
+  <div class="top-left">
+    <a class="nav-pill-btn" href="../NEMO_学习基地.html">← 返回基地</a>
+    <a class="nav-pill-btn vocab-link" href="00_单词总库与闪卡连线中心.html">📚 单词本 (<span class="js-vocab-count">0</span>)</a>
+    <div class="top-title">🔍 英语套组 2：机长侦探高清漫画 · 失踪的雷达芯片</div>
+  </div>
+  <div class="top-controls">
+    <div class="ctrl-group">
+      <button class="ctrl-btn" data-rate="0.72">慢速</button>
+      <button class="ctrl-btn" data-rate="0.88">舒适</button>
+      <button class="ctrl-btn" data-rate="1.0">标准</button>
+    </div>
+    <div class="ctrl-group">
+      <button class="ctrl-btn" data-lang="en-GB">英音 UK</button>
+      <button class="ctrl-btn" data-lang="en-US">美音 US</button>
+    </div>
+    <div class="timer-pill" id="timerPill">👁️ 护眼 00:00 / 15:00</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="chapter-bar" id="chapterBar"></div>
+
+  <div class="spread">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px; flex-wrap:wrap;">
+        <h2 id="pageTitle" style="font-size:21px; color:var(--navy);">第 1 幕：紧急报案！</h2>
+        <span id="pageTag" style="font-size:14px; font-weight:800; color:var(--gold);">CASE CV-18 · 第 1 / 6 页</span>
+      </div>
+
+      <div class="comic-stage" id="comicStage"></div>
+
+      <div class="clue-bar">
+        <div id="clueText">🕵️ 侦探提示：点击右边任何不会的英语单词，马上出中文和读音！</div>
+        <button class="btn-outline" id="btnClueHint" type="button" style="display:none; border-color:#C27803; color:#8A5200;">💡 提示线索在哪</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; padding-bottom:10px; border-bottom:1.5px solid var(--line);">
+        <button class="btn-primary amber" id="btnPlayPage" type="button">🔊 播放本页配音</button>
+        <button class="btn-outline" id="btnToggleAllCn" type="button">👀 显示 / 隐藏整页中文</button>
+      </div>
+
+      <div class="dict-banner" id="dictBanner">
+        <span>👆 <strong>点词即译区</strong>：点击下方任意一个英语单词，立刻发声+翻译+入单词本（带<strong style="color:#13795B;">绿底线</strong>的是二年级时态彩蛋！）。</span>
+      </div>
+
+      <div class="bubble-list" id="bubbleList"></div>
+      <div id="interactiveZone"></div>
+
+      <div class="nav-footer">
+        <button class="btn-primary navy" id="btnPrev" type="button">← 上一页</button>
+        <button class="btn-primary green" id="btnNext" type="button">下一页 →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ratingHost"></div>
+</div>
+
+<script src="nemo_core.js"></script>
+<script>
+(function () {
+  NemoCore.initTopControls();
+  NemoCore.mountRatingWidget("ratingHost", "mod_b");
+
+  var DICT = {
+    "help": ["救命/帮忙", "动词", ""], "detective": ["侦探", "名词", ""], "nemo": ["NEMO", "名字", ""],
+    "someone": ["某个人", "代词", ""], "took": ["拿走了", "take的过去式", "时态彩蛋：刚刚发生的事用过去式 took！"],
+    "the": ["这个/那块", "冠词", ""], "gold": ["金色的", "形容词", ""], "radar": ["雷达", "回文词", ""],
+    "chip": ["芯片", "名词", ""], "from": ["从……", "介词", ""], "j-20": ["歼-20战机", "编号", ""],
+    "hmm": ["嗯哼(神探思考)", "拟声词", ""], "i": ["我", "代词", ""], "smell": ["闻到", "动词", ""],
+    "a": ["一个", "冠词", ""], "mystery": ["谜案/神秘事件", "名词", ""], "byte": ["字节(机械小狗)", "AI数据单位", ""],
+    "let's": ["让我们(=let us)", "缩写", ""], "check": ["检查", "动词", ""], "flight": ["飞行", "名词", ""],
+    "deck": ["甲板", "名词", ""], "look": ["看", "动词", ""], "carefully": ["仔细地", "副词", ""],
+    "find": ["找到", "动词", ""], "two": ["两个", "数词", ""], "hidden": ["藏起来的", "形容词", ""],
+    "clues": ["线索(复数)", "clue+s", ""], "in": ["在……里", "介词", ""], "picture": ["画面", "名词", ""],
+    "woof": ["汪汪！", "拟声词", ""], "near": ["在……附近", "介词", ""], "wheel": ["轮子", "名词", ""],
+    "and": ["和", "连词", ""], "big": ["大的", "形容词", ""], "hangar": ["机库", "名词", ""],
+    "who": ["谁", "疑问词", ""], "works": ["工作", "三单动词", "时态彩蛋：Who 当单数，work 加 s！"],
+    "does": ["助动词(三单提问)", "助动词", "时态彩蛋：问单数主语(the robot)，开头用 Does！"],
+    "robot": ["机器人", "名词", ""], "take": ["拿走", "动词原形", "时态彩蛋：前面有了 Does，take 变回原形！"],
+    "shiny": ["闪闪发光的", "形容词", ""], "things": ["东西(复数)", "thing+s", ""], "no": ["不/不是的", "副词", ""],
+    "fix": ["修理", "动词", ""], "engines": ["发动机(复数)", "engine+s", ""],
+    "saw": ["看见了", "see的过去式", "时态彩蛋：see 的过去式是不规则变化 saw！"],
+    "white": ["白色的", "形容词", ""], "bird": ["鸟", "名词", ""], "fly": ["飞", "动词", ""],
+    "to": ["去/飞向", "介词", ""], "number": ["编号", "名词", ""], "18": ["18号(福建舰)", "数字", ""],
+    "read": ["读一读", "动词", ""], "three": ["三条", "数词", ""], "catch": ["抓住", "动词", ""],
+    "thief": ["小偷", "名词", ""], "clue": ["线索", "名词", ""], "1": ["1", "数字", ""], "2": ["2", "数字", ""], "3": ["3", "数字", ""],
+    "it": ["它", "代词", ""], "has": ["长着/拥有", "have的三单", "时态彩蛋：It 后面的 have 变成 has！"],
+    "wings": ["翅膀(复数)", "wing+s", ""], "flies": ["飞翔", "fly的三单", "时态彩蛋：It 后面 fly 去 y 变 ies → flies！"],
+    "high": ["高高地", "副词", ""], "above": ["在……上方", "介词", ""], "sea": ["大海", "名词", ""],
+    "loves": ["很喜欢", "love的三单", "时态彩蛋：It + love + s → loves！"], "snacks": ["零食(复数)", "snack+s", ""],
+    "aha": ["啊哈！", "感叹词", ""], "we": ["我们", "代词", ""],
+    "found": ["找到了", "find的过去式", "时态彩蛋：find 的过去式是 found！"], "you": ["你", "代词", ""],
+    "thought": ["以为/觉得", "think的过去式", "时态彩蛋：think 变过去式是 thought！"],
+    "was": ["是(过去)", "is的过去式", "时态彩蛋：刚才以为的事，is 变成 was！"],
+    "fish": ["鱼", "名词", ""], "biscuit": ["饼干", "名词", ""], "oops": ["哎呀！", "感叹词", ""],
+    "sorry": ["对不起", "形容词", ""], "captain": ["舰长/机长", "名词", ""], "here": ["给你(Here is)", "副词", ""],
+    "is": ["是", "be动词", ""], "your": ["你的", "代词", ""], "hurray": ["好耶！", "感叹词", ""],
+    "now": ["现在", "副词", ""], "our": ["我们的", "代词", ""], "safely": ["安全地", "副词", ""],
+    "case": ["案件", "名词", ""], "closed": ["结案了", "形容词", ""], "great": ["太棒的", "形容词", ""],
+    "job": ["表现/工作", "名词", ""], "long": ["很久", "副词", ""], "ago": ["以前", "副词", ""],
+    "chinese": ["中国的", "形容词", ""], "ships": ["船只(复数)", "ship+s", ""],
+    "had": ["拥有(过去)", "have的过去式", "时态彩蛋：很久以前用 had！"], "compass": ["指南针/司南", "名词", ""],
+    "instead": ["代替(instead of)", "副词", ""], "of": ["的", "介词", ""],
+    "guided": ["指引了", "guide的过去式", "时态彩蛋：规则过去式直接加 d → guided！"],
+    "zheng": ["郑(郑和)", "历史人物", ""], "he": ["和(郑和下西洋)", "历史人物", ""],
+    "across": ["横渡", "介词", ""], "oceans": ["大洋(复数)", "ocean+s", ""]
+  };
+
+  var PAGES = [
+    {
+      nav: "1. 紧急报案", title: "第 1 幕：福建舰紧急报案！",
+      clueTip: "🕵️ 侦探提示：妈妈可以演陈总师，NEMO 演机长侦探分角色配音！点任意词即出翻译！",
+      renderStage: function () { return '<img src="assets/images/comic_p1_alarm.jpg" alt="第1幕报案">'; },
+      lines: [
+        { speaker:"Commander Chen（陈总师）", cls:"sp-chen", en:"Help, Detective Nemo! Someone took the gold radar chip from the J-20!", cn:"帮帮忙，NEMO 侦探！有人拿走了歼-20 上金色的雷达芯片！" },
+        { speaker:"Detective Nemo（NEMO）", cls:"sp-nemo", en:"Hmm... I smell a mystery! Byte, let's check the flight deck!", cn:"嗯哼……我闻到了神秘案件的味道！Byte，我们去检查飞行甲板！" }
+      ]
+    },
+    {
+      nav: "2. 现场找线索", title: "第 2 幕：高清现场搜查！找出 2 个隐藏线索",
+      interactive: "clueHunt",
+      clueTip: "🔎 互动任务：直接在左侧高清画面里点击找出【2 个可疑线索】！（已找到 0 / 2）",
+      renderStage: function () {
+        return '<img src="assets/images/comic_p2_hangar_clues.jpg" alt="第2幕找线索">' +
+          '<button type="button" class="clue-hit" id="hitFeather" title="可疑线索" style="left:31%; top:75%; width:12%; height:11%;"></button>' +
+          '<button type="button" class="clue-hit" id="hitPrints1" title="可疑线索" style="left:45%; top:70%; width:19%; height:15%;"></button>' +
+          '<button type="button" class="clue-hit" id="hitPrints2" title="可疑线索" style="left:62%; top:58%; width:18%; height:15%;"></button>';
+      },
+      lines: [
+        { speaker:"Detective Nemo（NEMO）", cls:"sp-nemo", en:"Look carefully! Find two hidden clues in the picture!", cn:"仔细看！在画面里找出两个隐藏的线索！" },
+        { speaker:"Byte（机械小狗）", cls:"sp-byte", en:"Woof! Check near the wheel and near the big hangar!", cn:"汪汪！检查一下轮子附近和大机库附近！" }
+      ]
+    },
+    {
+      nav: "3. 询问目击者", title: "第 3 幕：询问甲板修理机器人",
+      clueTip: "💡 语法彩蛋：点一下绿底线的 Does / take / saw，看看二年级时态怎么用在破案里！",
+      renderStage: function () { return '<img src="assets/images/comic_p3_robot_witness.jpg" alt="第3幕机器人目击者">'; },
+      lines: [
+        { speaker:"Byte（机械小狗）", cls:"sp-byte", en:"Who works near the J-20? Does the robot take shiny things?", cn:"谁在歼-20 附近工作？是这个机器人拿了闪亮的东西吗？" },
+        { speaker:"Fix-Bot（修理机器人）", cls:"sp-robot", en:"No! I fix engines. I saw a white bird fly to hangar number 18!", cn:"不是我！我是修发动机的。我看见一只白色的鸟飞向了 18 号机库！" }
+      ]
+    },
+    {
+      nav: "4. 推理抓真凶", title: "第 4 幕：机长侦探推理时间！",
+      interactive: "deduction",
+      clueTip: "🧠 读完右边的 3 条英文线索，在下方 3 个嫌疑人里选出真正的“拿芯片高手”！",
+      renderStage: function () {
+        return '<div class="lineup-grid">' +
+          '<div class="lineup-card"><img src="assets/images/heavy_excavator.jpg" alt="挖掘机"><div class="lc-lbl">A. Excavator<br>重型挖掘机</div></div>' +
+          '<div class="lineup-card"><img src="assets/images/comic_p3_robot_witness.jpg" style="object-position:75% 35%;" alt="修理机器人"><div class="lc-lbl">B. Fix-Bot<br>修理机器人</div></div>' +
+          '<div class="lineup-card"><img src="assets/images/comic_p5_seagull_caught.jpg" style="object-position:30% 40%;" alt="贪吃海鸥"><div class="lc-lbl">C. Seagull<br>贪吃海鸥船长</div></div>' +
+        '</div>';
+      },
+      lines: [
+        { speaker:"Detective Nemo（NEMO）", cls:"sp-nemo", en:"Read the three clues and catch the thief!", cn:"读完这三条线索，抓住拿走芯片的家伙！" },
+        { speaker:"Clue Card（线索卡）", cls:"sp-byte", en:"Clue 1: It has two white wings. Clue 2: It flies high above the sea. Clue 3: It loves shiny snacks!", cn:"线索1：它有两只白翅膀。线索2：它在海面上高高飞翔。线索3：它最爱闪闪发光的零食！" }
+      ]
+    },
+    {
+      nav: "5. 真相大白", title: "第 5 幕：哈哈！竟然当成小鱼饼干啦！",
+      clueTip: "🎉 破案成功！点一点 found / thought / was，感受动词过去式讲故事！",
+      renderStage: function () { return '<img src="assets/images/comic_p5_seagull_caught.jpg" alt="第5幕海鸥归还芯片">'; },
+      lines: [
+        { speaker:"Detective Nemo（NEMO）", cls:"sp-nemo", en:"Aha! We found you! You thought the gold chip was a fish biscuit!", cn:"啊哈！抓到你啦！你把金色芯片当成小鱼饼干啦！" },
+        { speaker:"Cheeky Seagull（贪吃海鸥）", cls:"sp-gull", en:"Oops! Sorry, Captain Nemo! Here is your radar chip!", cn:"哎呀！对不起，NEMO 机长！雷达芯片还给你！" },
+        { speaker:"Commander Chen（陈总师）", cls:"sp-chen", en:"Hurray! Now our J-20 flies safely!", cn:"太棒啦！现在我们的歼-20 可以安全起飞啦！" }
+      ]
+    },
+    {
+      nav: "6. 历史彩蛋 & 勋章", title: "第 6 幕：结案！+ 郑和宝船与古代司南彩蛋",
+      interactive: "ending",
+      clueTip: "🏆 解锁【🔍 机长神探勋章】！和爸爸聊聊：没有雷达的古代中国大船靠什么远航？",
+      renderStage: function () { return '<img src="assets/images/zhenghe_compass.jpg" alt="明朝郑和宝船与司南指南针">'; },
+      lines: [
+        { speaker:"Detective Nemo（NEMO）", cls:"sp-nemo", en:"Case closed! Great job, Byte!", cn:"结案啦！干得太棒了，Byte！" },
+        { speaker:"🏛️ 历史时光机（给 NEMO 和爸爸）", cls:"sp-chen", en:"Long ago, Chinese ships had a compass instead of radar. It guided Zheng He across the oceans!", cn:"很久以前，中国的大船没有雷达，而是用指南针（司南）。它指引郑和横渡了浩瀚的大洋！" }
+      ]
+    }
+  ];
+
+  var pageIdx = 0, showAllCn = false, foundClues = { feather: false, prints: false }, solvedDed = false, visited = { 0: true };
+
+  function renderChapters() {
+    var bar = document.getElementById("chapterBar");
+    bar.innerHTML = "";
+    PAGES.forEach(function (p, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chap-pill" + (i === pageIdx ? " active" : "") + (visited[i] && i < pageIdx ? " done" : "");
+      b.textContent = p.nav;
+      b.addEventListener("click", function () { pageIdx = i; visited[i] = true; renderPage(); });
+      bar.appendChild(b);
+    });
+  }
+
+  function renderPage() {
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    var p = PAGES[pageIdx];
+    visited[pageIdx] = true;
+    renderChapters();
+
+    document.getElementById("pageTitle").textContent = p.title;
+    document.getElementById("pageTag").textContent = "CASE CV-18 · 第 " + (pageIdx + 1) + " / " + PAGES.length + " 页";
+    document.getElementById("comicStage").innerHTML = p.renderStage();
+    document.getElementById("clueText").textContent = p.clueTip;
+    document.getElementById("btnClueHint").style.display = p.interactive === "clueHunt" ? "inline-block" : "none";
+    document.getElementById("dictBanner").innerHTML = '<span>👆 <strong>点词即译区</strong>：点击任意英语单词秒出中文、读音并自动收入闪卡单词本！</span>';
+
+    var list = document.getElementById("bubbleList");
+    list.innerHTML = "";
+    p.lines.forEach(function (ln, li) {
+      var b = document.createElement("div");
+      b.className = "bubble";
+      b.id = "bubble-" + li;
+      var top = document.createElement("div");
+      top.className = "bubble-top";
+      top.innerHTML = '<span class="speaker-tag ' + ln.cls + '">' + ln.speaker + '</span>';
+      var say = document.createElement("button");
+      say.type = "button"; say.className = "say-line-btn"; say.textContent = "🔊 读这句";
+      say.addEventListener("click", function () {
+        document.querySelectorAll(".bubble").forEach(function (x) { x.classList.remove("speaking"); });
+        b.classList.add("speaking");
+        NemoCore.speak(ln.en, function () { b.classList.remove("speaking"); });
+      });
+      top.appendChild(say);
+      b.appendChild(top);
+
+      var tl = document.createElement("div");
+      tl.className = "token-line";
+      ln.en.split(/\s+/).forEach(function (raw) {
+        var clean = raw.replace(/^[.,!?;:"'()]+|[.,!?;:"'()]+$/g, "").toLowerCase();
+        var info = DICT[clean];
+        var chip = document.createElement("span");
+        chip.className = "w-token" + (info && info[2] ? " has-grammar" : "");
+        chip.textContent = raw;
+        chip.addEventListener("click", function () {
+          document.querySelectorAll(".w-token").forEach(function (x) { x.classList.remove("picked"); });
+          chip.classList.add("picked");
+          NemoCore.speak(clean || raw);
+          var banner = document.getElementById("dictBanner");
+          if (info) {
+            var html = '<span>🔊 <strong style="font-size:20px; color:#16325C;">' + raw.replace(/[.,!?:]/g,'') + '</strong> ＝ <strong style="font-size:19px; color:#B8650B;">' + info[0] + '</strong><span class="dict-badge">' + info[1] + '</span>';
+            if (info[2]) html += '<span class="grammar-badge">✨ ' + info[2] + '</span>';
+            html += '</span>';
+            banner.innerHTML = html;
+            NemoCore.recordWord({ word: clean, cn: info[0], tip: info[2] || info[1], example: ln.en, cat: "侦探历史" }, true);
+          } else {
+            banner.innerHTML = '<span>🔊 <strong>' + raw + '</strong></span>';
+          }
+        });
+        tl.appendChild(chip);
+      });
+      b.appendChild(tl);
+
+      var cn = document.createElement("div");
+      cn.className = "cn-line" + (showAllCn ? " show" : "");
+      cn.textContent = "中文：" + ln.cn;
+      b.appendChild(cn);
+      list.appendChild(b);
+    });
+
+    var iz = document.getElementById("interactiveZone");
+    iz.innerHTML = "";
+    if (p.interactive === "clueHunt") setupClueHunt();
+    else if (p.interactive === "deduction") setupDeduction(iz);
+    else if (p.interactive === "ending") setupEnding(iz);
+
+    document.getElementById("btnPrev").disabled = pageIdx === 0;
+    document.getElementById("btnNext").textContent = pageIdx === PAGES.length - 1 ? "🃏 去闪卡中心复习本案词汇 →" : "下一页 →";
+  }
+
+  function setupClueHunt() {
+    var hf = document.getElementById("hitFeather");
+    var hp1 = document.getElementById("hitPrints1");
+    var hp2 = document.getElementById("hitPrints2");
+    if (foundClues.feather && hf) hf.classList.add("found");
+    if (foundClues.prints) { if (hp1) hp1.classList.add("found"); if (hp2) hp2.classList.add("found"); }
+    updateClueText();
+
+    if (hf) hf.addEventListener("click", function () {
+      if (!foundClues.feather) {
+        foundClues.feather = true;
+        hf.classList.add("found");
+        NemoCore.tone(660, 0.14);
+        NemoCore.speak("Clue one! A white feather!");
+        updateClueText();
+      }
+    });
+    function hitPrints() {
+      if (!foundClues.prints) {
+        foundClues.prints = true;
+        if (hp1) hp1.classList.add("found");
+        if (hp2) hp2.classList.add("found");
+        NemoCore.tone(780, 0.16);
+        NemoCore.speak("Clue two! Yellow footprints to hangar 18!");
+        updateClueText();
+      }
+    }
+    if (hp1) hp1.addEventListener("click", hitPrints);
+    if (hp2) hp2.addEventListener("click", hitPrints);
+  }
+
+  function updateClueText() {
+    var cnt = (foundClues.feather ? 1 : 0) + (foundClues.prints ? 1 : 0);
+    var el = document.getElementById("clueText");
+    if (cnt === 0) el.textContent = "🔎 互动任务：在左侧高清漫画里点击找出【2 个隐藏线索】！（已找到 0 / 2）";
+    else if (cnt === 1) el.textContent = "👏 找到 1 个线索啦！再仔细找找另一个在哪？（已找到 1 / 2）";
+    else {
+      el.innerHTML = '<strong style="color:#13795B;">🎉 2 个线索全部找到！（白色羽毛 + 通往 18 号机库的黄色鸭掌脚印）点击“下一页”！</strong>';
+      NemoCore.fanfare();
+    }
+  }
+
+  document.getElementById("btnClueHint").addEventListener("click", function () {
+    document.querySelectorAll(".clue-hit:not(.found)").forEach(function (el) { el.classList.add("hinting"); });
+    document.getElementById("clueText").textContent = "💡 侦探放大镜提示：已经用黄色虚线框给你圈出大概位置啦——快点那根白羽毛和那一排黄色脚印！";
+  });
+
+  function setupDeduction(container) {
+    var wrap = document.createElement("div");
+    wrap.style.marginTop = "14px";
+    wrap.innerHTML = '<div style="font-size:15.5px; font-weight:800; color:#7C4400;">👉 请点击真正的“偷芯片高手”：</div>';
+    var grid = document.createElement("div");
+    grid.className = "suspect-grid";
+    var msg = document.createElement("div");
+    msg.className = "puzzle-msg";
+
+    [
+      { id:"excavator", e:"🚜", n:"A. Excavator", s:"重型挖掘机" },
+      { id:"robot", e:"🤖", n:"B. Fix-Bot", s:"修理机器人" },
+      { id:"seagull", e:"🕊️", n:"C. Seagull", s:"贪吃海鸥船长" }
+    ].forEach(function (s) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "suspect-card" + (solvedDed && s.id === "seagull" ? " ok" : "");
+      b.innerHTML = '<div style="font-size:34px;">' + s.e + '</div><div style="font-weight:900; color:#16325C;">' + s.n + '</div><div style="font-size:13px; color:#52637A;">' + s.s + '</div>';
+      b.addEventListener("click", function () {
+        if (s.id === "seagull") {
+          solvedDed = true; b.classList.add("ok");
+          NemoCore.fanfare(); NemoCore.speak("Aha! It is the cheeky seagull!");
+          msg.className = "puzzle-msg show ok";
+          msg.textContent = "🎉 推理满分！长着两只白翅膀、会在海面上飞、又爱闪亮零食的，就是贪吃海鸥船长！快点“下一页”抓现行！";
+        } else {
+          b.classList.add("no"); NemoCore.tone(220, 0.14, "sawtooth");
+          msg.className = "puzzle-msg show err";
+          msg.textContent = "嗯哼～看看 Clue 1（two white wings 两只白翅膀）和 Clue 2（flies 飞翔），" + s.s + "会飞吗？再试一次！";
+        }
+      });
+      grid.appendChild(b);
+    });
+    wrap.appendChild(grid);
+    wrap.appendChild(msg);
+    container.appendChild(wrap);
+  }
+
+  function setupEnding(container) {
+    NemoCore.awardMedal("mod_b", "🔍 机长神探勋章");
+    NemoCore.recordWord({ word: "compass", cn: "指南针 / 司南", tip: "明朝郑和下西洋靠它横渡大洋！", example: "Chinese ships had a compass instead of radar.", cat: "侦探历史", force: true }, true);
+    var card = document.createElement("div");
+    card.className = "history-card";
+    card.innerHTML =
+      '<h3 style="font-size:18.5px; color:#7C4400; margin-bottom:6px;">🏆 恭喜解锁【🔍 机长神探勋章】！</h3>' +
+      '<p style="font-size:15px; color:#5A4624;">本案学到的词汇已自动汇总进右上角【单词本】！<strong>睡前可以问爸爸：</strong>600 多年前郑和下西洋的宝船有多大？古代“司南”为什么总是指向南方？</p>';
+    container.appendChild(card);
+  }
+
+  document.getElementById("btnPlayPage").addEventListener("click", function () {
+    var lines = PAGES[pageIdx].lines, idx = 0;
+    function next() {
+      document.querySelectorAll(".bubble").forEach(function (x) { x.classList.remove("speaking"); });
+      if (idx >= lines.length) return;
+      var el = document.getElementById("bubble-" + idx);
+      if (el) el.classList.add("speaking");
+      var txt = lines[idx].en; idx++;
+      NemoCore.speak(txt, function () { setTimeout(next, 350); });
+    }
+    next();
+  });
+
+  document.getElementById("btnToggleAllCn").addEventListener("click", function () {
+    showAllCn = !showAllCn;
+    document.querySelectorAll(".cn-line").forEach(function (x) { x.classList.toggle("show", showAllCn); });
+  });
+  document.getElementById("btnPrev").addEventListener("click", function () { if (pageIdx > 0) { pageIdx--; renderPage(); } });
+  document.getElementById("btnNext").addEventListener("click", function () {
+    if (pageIdx < PAGES.length - 1) { pageIdx++; renderPage(); }
+    else window.location.href = "00_单词总库与闪卡连线中心.html";
+  });
+
+  renderPage();
+})();
+</script>
+</body>
+</html>

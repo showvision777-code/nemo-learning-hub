@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>科学 AI 实验室 · 航母浮力、战机升力与训练雷达 AI | NEMO 基地</title>
+<link rel="stylesheet" href="nemo_theme.css">
+<style>
+  .lab-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+  @media (max-width: 780px) { .lab-tabs { grid-template-columns: 1fr; } }
+  .lab-tab {
+    background: #FFF; border: 2px solid var(--line); border-radius: 14px;
+    padding: 14px 16px; text-align: left; cursor: pointer; font-family: inherit;
+  }
+  .lab-tab.active { background: var(--sky-soft); border-color: var(--sky); }
+  .lab-tab strong { display: block; font-size: 17.5px; color: var(--navy); }
+  .lab-tab span { font-size: 13.5px; color: var(--muted); }
+
+  .sec-pane { display: none; }
+  .sec-pane.active { display: block; }
+
+  .sim-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .sim-grid { grid-template-columns: 1fr; } }
+
+  .sim-stage {
+    background: #E8F3FC; border: 2px solid #BFD8F3; border-radius: 16px; overflow: hidden; padding: 10px;
+  }
+  .sim-stage svg { display: block; width: 100%; height: auto; }
+
+  .ctrl-card {
+    background: #F8FAFC; border: 1.5px solid #DCE5F2; border-radius: 14px; padding: 16px; margin-bottom: 14px;
+  }
+  .slider-row { margin: 12px 0; }
+  .slider-row label { display: flex; justify-content: space-between; font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+  .slider-row input[type="range"] { width: 100%; height: 10px; cursor: pointer; }
+
+  .explain-box {
+    background: #FFFBF0; border-left: 5px solid var(--gold); border-radius: 0 12px 12px 0;
+    padding: 13px 16px; font-size: 15.5px; color: #5C4012;
+  }
+
+  /* AI Radar Plot */
+  .radar-plot {
+    position: relative; width: 100%; aspect-ratio: 4 / 3;
+    background: #0F2544; border: 3px solid #2563EB; border-radius: 16px; overflow: hidden;
+  }
+  .radar-plot svg { width: 100%; height: 100%; display: block; }
+  .ai-item-card {
+    background: #FFFFFF; border: 2px solid #CBD5E1; border-radius: 12px; padding: 12px 14px;
+    margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+</style>
+</head>
+<body>
+
+<header class="nemo-topbar theme-space">
+  <div class="top-left">
+    <a class="nav-pill-btn" href="../NEMO_学习基地.html">← 返回基地</a>
+    <div class="top-title">🔬 科学工程 & AI 实验室：航母浮力、歼-20 升力与训练小 AI</div>
+  </div>
+  <div class="top-controls">
+    <div class="timer-pill" id="timerPill">👁️ 护眼 00:00 / 15:00</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="lab-tabs">
+    <button class="lab-tab active" data-sec="secFloat">
+      <strong>⚓ 实验 1：8 万吨钢铁航母为何不沉？</strong>
+      <span>动手把实心钢球压成空心船壳，再往甲板上装战机测吃水线！</span>
+    </button>
+    <button class="lab-tab" data-sec="secLift">
+      <strong>✈️ 实验 2：歼-20 风洞升力实验</strong>
+      <span>调节发动机推力和鸭翼迎角，亲眼看四大空气力让战机起飞！</span>
+    </button>
+    <button class="lab-tab" data-sec="secAi">
+      <strong>🤖 实验 3：亲自训练一只“航母雷达 AI”！</strong>
+      <span>给速度与高度贴标签，亲眼看懂 AI 如何学习分类（以及为什么会犯错）！</span>
+    </button>
+  </div>
+
+  <!-- ========== EXP 1: ARCHIMEDES BUOYANCY ========== -->
+  <section class="panel sec-pane active" id="secFloat">
+    <h2 style="font-size:22px; color:var(--navy); margin-bottom:12px;">⚓ 实验 1：同样是 10 吨钢铁，为什么实心铁球会沉，福建舰却能浮起来？</h2>
+    <div class="sim-grid">
+      <div class="sim-stage">
+        <svg id="floatSvg" viewBox="0 0 540 330"></svg>
+      </div>
+
+      <div>
+        <div class="ctrl-card">
+          <div style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:10px;">① 选择同样的 10 吨钢铁做成什么形状：</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+            <button class="btn-outline" id="btnSolidBall" type="button">⚫ 揉成实心铁球</button>
+            <button class="btn-primary" id="btnHollowShip" type="button">⚓ 敲成空心航母大船壳</button>
+          </div>
+
+          <div id="loadControls">
+            <div style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:8px;">② 往航母甲板上装歼-15 战机（观察吃水线！）：</div>
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+              <button class="btn-primary green" id="btnAddJet" type="button">➕ 再停 1 架战机</button>
+              <button class="btn-outline" id="btnSubJet" type="button">➖ 飞走 1 架</button>
+              <strong id="jetCntTxt" style="font-size:18px; color:var(--navy);">当前甲板：2 架</strong>
+            </div>
+          </div>
+        </div>
+
+        <div id="floatReadout" style="background:var(--green-soft); border:2px solid #86EFAC; border-radius:14px; padding:14px 16px; font-size:16.5px; font-weight:800; color:var(--green-dark); margin-bottom:14px;"></div>
+
+        <div class="explain-box">
+          <strong>🛁 阿基米德浴缸大发现（排水量原理）：</strong>实心铁球排开的水太少了，水托不住它！把同样的钢铁敲成<strong>肚子空空的大船壳</strong>，排开了超级多的海水（福建舰满载排开 8 万多吨海水！），海水就会用同样大的<strong>浮力</strong>把它稳稳托在水面上！
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EXP 2: BERNOULLI LIFT WIND TUNNEL ========== -->
+  <section class="panel sec-pane" id="secLift">
+    <h2 style="font-size:22px; color:var(--navy); margin-bottom:12px;">✈️ 实验 2：几十吨的歼-20 靠什么飞上蓝天？（风洞四力模拟器！）</h2>
+    <div class="sim-grid">
+      <div class="sim-stage">
+        <svg id="liftSvg" viewBox="0 0 540 330"></svg>
+      </div>
+
+      <div>
+        <div class="ctrl-card">
+          <div class="slider-row">
+            <label><span>🔥 1. 双发动机推力（Thrust）</span><span id="valThrust" style="color:#DC2626;">60%</span></label>
+            <input type="range" id="rngThrust" min="0" max="100" value="60">
+          </div>
+          <div class="slider-row">
+            <label><span>🪽 2. 机翼与鸭翼迎角（Angle）</span><span id="valAngle" style="color:#2563EB;">10°</span></label>
+            <input type="range" id="rngAngle" min="0" max="30" value="10">
+          </div>
+          <div style="font-size:14.5px; color:var(--muted);">💡 挑战任务：调节推力和迎角，让<strong>向上升力 ＞ 向下重力</strong>，同时注意迎角太陡（＞24°）会失速（Stall）掉下来哦！</div>
+        </div>
+
+        <div id="liftStatus" style="border-radius:14px; padding:14px 16px; font-size:17px; font-weight:800; margin-bottom:14px;"></div>
+
+        <div class="explain-box">
+          <strong>💨 飞机飞上天的秘密：</strong>发动机推着飞机高速冲进空气里，特殊弧形的机翼让<strong>上方空气流得更快、下方空气托举力量更大</strong>，产生强大的向上<strong>升力（Lift）</strong>！只要升力超过地球重力，几十吨的钢铁战机就能一飞冲天！
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EXP 3: TRAIN YOUR OWN CARRIER RADAR AI! ========== -->
+  <section class="panel sec-pane" id="secAi">
+    <h2 style="font-size:22px; color:var(--navy); margin-bottom:6px;">🤖 实验 3：8 岁也能当 AI 工程师——亲自训练一只“航母雷达识别 AI”！</h2>
+    <p style="font-size:15.5px; color:var(--muted); margin-bottom:14px;">真正的 AI 不是天生就会认东西，而是靠人类给它喂<strong>带标签的训练数据</strong>！帮雷达 AI 标注下面 4 个已知目标（慢又低 = 🕊️海鸥，快又高 = ✈️超音速战机），看看它能不能自动画出分界线、精准识别新来的神秘雷达点！</p>
+
+    <div class="sim-grid">
+      <div>
+        <div class="radar-plot">
+          <svg id="radarSvg" viewBox="0 0 480 360"></svg>
+        </div>
+        <div style="margin-top:8px; font-size:14px; color:var(--muted); text-align:center;">横轴 → 飞行速度（越往右越快） ｜ 纵轴 ↑ 飞行高度（越往上越高）</div>
+      </div>
+
+      <div>
+        <div class="ctrl-card">
+          <h3 style="font-size:17px; color:var(--navy); margin-bottom:10px;">① 给雷达 AI 喂训练数据（点击标对标签！）</h3>
+          <div id="trainList"></div>
+        </div>
+
+        <div class="ctrl-card" style="background:#EFF6FF; border-color:#93C5FD;">
+          <h3 style="font-size:17px; color:var(--navy); margin-bottom:8px;">② 实战考试：新出现一个神秘黄色问号点！</h3>
+          <p id="aiTestDesc" style="font-size:15px; color:var(--ink); margin-bottom:10px;">先在上面标完至少 2 个海鸥 + 2 个战机，再点下方按钮让 AI 预测神秘目标！</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn-primary green" id="btnPredictAi" type="button">⚡ 让 AI 预测神秘目标！</button>
+            <button class="btn-outline" id="btnNewBlip" type="button">🔄 换一个神秘雷达点</button>
+          </div>
+          <div id="aiPredResult" style="margin-top:12px; font-size:16.5px; font-weight:800; color:var(--navy);"></div>
+        </div>
+
+        <div class="explain-box">
+          <strong>🤯 故意搞怪试一试！</strong>如果你故意乱贴标签（把超音速战机乱标成“海鸥”），AI 也会立刻学歪胡说八道！这就是科学家说的 <strong>Garbage In, Garbage Out（喂给 AI 垃圾数据，它就会输出错误答案）</strong>！
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="ratingHost"></div>
+</div>
+
+<script src="nemo_core.js"></script>
+<script>
+(function () {
+  NemoCore.initTopControls();
+  NemoCore.mountRatingWidget("ratingHost", "mod_k");
+
+  var doneSet = {};
+  function markDone(k) {
+    doneSet[k] = true;
+    if (Object.keys(doneSet).length >= 2) NemoCore.awardMedal("mod_k", "🔬 航母物理与 AI 训练师勋章");
+  }
+
+  document.querySelectorAll(".lab-tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      document.querySelectorAll(".lab-tab").forEach(function (x) { x.classList.remove("active"); });
+      document.querySelectorAll(".sec-pane").forEach(function (p) { p.classList.remove("active"); });
+      t.classList.add("active");
+      document.getElementById(t.getAttribute("data-sec")).classList.add("active");
+    });
+  });
+
+  // ===== EXP 1: BUOYANCY =====
+  var isShip = true, jetCnt = 2;
+  function renderFloat() {
+    document.getElementById("loadControls").style.display = isShip ? "block" : "none";
+    document.getElementById("jetCntTxt").textContent = "当前甲板：" + jetCnt + " 架战机";
+
+    var svg = document.getElementById("floatSvg");
+    var html = '<rect width="540" height="330" fill="#DDEEFD"/>' +
+               '<rect x="0" y="155" width="540" height="175" fill="#60A5FA" opacity="0.62"/>' +
+               '<line x1="0" y1="155" x2="540" y2="155" stroke="#1D4ED8" stroke-width="3" stroke-dasharray="10,6"/>' +
+               '<text x="16" y="146" fill="#1E40AF" font-size="14" font-weight="800">海平面</text>';
+
+    var ro = document.getElementById("floatReadout");
+    if (!isShip) {
+      // Solid steel ball sinks to seabed!
+      html += '<circle cx="270" cy="272" r="34" fill="#334155" stroke="#0F172A" stroke-width="3"/>' +
+              '<text x="270" y="278" fill="#FFF" font-size="14" font-weight="900" text-anchor="middle">10吨实心钢</text>' +
+              '<line x1="270" y1="225" x2="270" y2="190" stroke="#10B981" stroke-width="5"/>' +
+              '<text x="335" y="212" fill="#065F46" font-size="14" font-weight="900">↑ 浮力很小 (1.3吨)</text>' +
+              '<line x1="270" y1="306" x2="270" y2="326" stroke="#DC2626" stroke-width="6"/>' +
+              '<text x="335" y="318" fill="#B91C1C" font-size="14" font-weight="900">↓ 重力太大 (10吨)</text>';
+      ro.style.background = "#FEF2F2"; ro.style.borderColor = "#FCA5A5"; ro.style.color = "#B91C1C";
+      ro.textContent = "💥 扑通！实心铁球体积太小，排开的水只有 1.3 吨，浮力远小于 10 吨重力，直接沉到海底了！";
+    } else {
+      var sinkOffset = Math.min(54, jetCnt * 7);
+      var hullY = 122 + sinkOffset;
+      var overloaded = jetCnt >= 7;
+      if (overloaded) hullY = 215;
+
+      // Carrier Hull
+      html += '<g style="transition:all 0.4s;">' +
+        '<polygon points="95,' + (hullY + 56) + ' 445,' + (hullY + 56) + ' 470,' + hullY + ' 70,' + hullY + '" fill="#3B5B8A" stroke="#16325C" stroke-width="3"/>' +
+        '<rect x="115" y="' + (hullY + 12) + '" width="310" height="34" rx="6" fill="#E2E8F0" opacity="0.85"/>' +
+        '<text x="270" y="' + (hullY + 34) + '" fill="#16325C" font-size="15" font-weight="900" text-anchor="middle">空心船体（装满空气，排开超多海水！）</text>' +
+        '<line x1="85" y1="' + (hullY + 42) + '" x2="455" y2="' + (hullY + 42) + '" stroke="#DC2626" stroke-width="3" stroke-dasharray="6,4"/>';
+      // Parked jets on deck
+      for (var j = 0; j < jetCnt; j++) {
+        var jx = 92 + j * 52;
+        html += '<polygon points="' + jx + ',' + (hullY - 2) + ' ' + (jx + 38) + ',' + (hullY - 2) + ' ' + (jx + 24) + ',' + (hullY - 14) + '" fill="#16325C"/>';
+      }
+      html += '</g>';
+
+      if (overloaded) {
+        ro.style.background = "#FEF2F2"; ro.style.borderColor = "#FCA5A5"; ro.style.color = "#B91C1C";
+        ro.textContent = "🚨 超载进水啦！装了 " + jetCnt + " 架战机，海水没过了红色警戒吃水线，快飞走几架战机减重！";
+      } else {
+        ro.style.background = "#E6F7F0"; ro.style.borderColor = "#86EFAC"; ro.style.color = "#0D5942";
+        ro.textContent = "✅ 稳稳浮在海面！空心大船排开的海水重量 = 船体 + " + jetCnt + " 架战机总重量，浮力刚好托住它！（再多装几架看看红线会怎样？）";
+        if (jetCnt >= 4) markDone("float");
+      }
+    }
+    svg.innerHTML = html;
+  }
+
+  document.getElementById("btnSolidBall").addEventListener("click", function () { isShip = false; NemoCore.tone(240, 0.16); renderFloat(); });
+  document.getElementById("btnHollowShip").addEventListener("click", function () { isShip = true; NemoCore.tone(580, 0.1); renderFloat(); });
+  document.getElementById("btnAddJet").addEventListener("click", function () { if (jetCnt < 7) { jetCnt++; NemoCore.tone(520 + jetCnt * 35, 0.08); renderFloat(); } });
+  document.getElementById("btnSubJet").addEventListener("click", function () { if (jetCnt > 0) { jetCnt--; NemoCore.tone(420, 0.08); renderFloat(); } });
+
+  // ===== EXP 2: BERNOULLI LIFT =====
+  function renderLift() {
+    var thrust = parseInt(document.getElementById("rngThrust").value, 10);
+    var angle = parseInt(document.getElementById("rngAngle").value, 10);
+    document.getElementById("valThrust").textContent = thrust + "%";
+    document.getElementById("valAngle").textContent = angle + "°";
+
+    var stalled = angle > 24;
+    var lift = stalled ? Math.round(thrust * 0.25) : Math.round(thrust * (0.55 + angle * 0.045));
+    var gravity = 75;
+    var flying = (!stalled && lift > gravity);
+    var jetY = flying ? Math.max(70, 215 - (lift - gravity) * 1.9) : 235;
+
+    var svg = document.getElementById("liftSvg");
+    var html = '<rect width="540" height="330" fill="#DDEEFD"/>' +
+               '<rect x="0" y="275" width="540" height="55" fill="#475569"/>' +
+               '<line x1="0" y1="302" x2="540" y2="302" stroke="#FACC15" stroke-width="3" stroke-dasharray="18,14"/>';
+
+    // Wind streamlines
+    var windOp = Math.min(0.9, thrust / 100 + 0.15);
+    for (var wy = 55; wy <= 240; wy += 45) {
+      html += '<line x1="20" y1="' + wy + '" x2="520" y2="' + wy + '" stroke="#60A5FA" stroke-width="2" stroke-dasharray="12,10" opacity="' + windOp + '"/>';
+    }
+
+    // Jet + 4 Force Arrows
+    var liftLen = Math.min(95, Math.max(15, lift * 0.85));
+    var thrustLen = Math.min(95, Math.max(10, thrust * 0.9));
+    html += '<g transform="translate(270,' + jetY + ')">' +
+      // Lift arrow UP (green)
+      '<line x1="0" y1="-15" x2="0" y2="' + (-15 - liftLen) + '" stroke="#10B981" stroke-width="7" stroke-linecap="round"/>' +
+      '<text x="12" y="' + (-20 - liftLen * 0.5) + '" fill="#065F46" font-size="14" font-weight="900">↑ 升力 ' + lift + '</text>' +
+      // Gravity arrow DOWN (red)
+      '<line x1="0" y1="18" x2="0" y2="' + (18 + 64) + '" stroke="#DC2626" stroke-width="7" stroke-linecap="round"/>' +
+      '<text x="12" y="62" fill="#991B1B" font-size="14" font-weight="900">↓ 重力 ' + gravity + '</text>' +
+      // Thrust arrow RIGHT (orange)
+      '<line x1="55" y1="0" x2="' + (55 + thrustLen) + '" y2="0" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>' +
+      // Jet silhouette rotated by angle
+      '<g transform="rotate(' + (-angle * 0.8) + ')">' +
+        '<polygon points="-68,8 72,8 28,-12 -40,-10" fill="#16325C" stroke="#0F172A" stroke-width="2"/>' +
+        '<polygon points="-64,4 -48,-24 -32,4" fill="#2563EB"/>' +
+        '<ellipse cx="26" cy="-5" rx="18" ry="6" fill="#93C5FD"/>' +
+        (thrust > 20 ? '<polygon points="-68,-2 ' + (-68 - thrust * 0.45) + ',3 -68,8" fill="#F97316"/>' : '') +
+      '</g>' +
+    '</g>';
+    svg.innerHTML = html;
+
+    var st = document.getElementById("liftStatus");
+    if (stalled) {
+      st.style.background = "#FEF2F2"; st.style.color = "#B91C1C"; st.style.border = "2px solid #FCA5A5";
+      st.textContent = "⚠️ 失速警告（Stall）！机头抬得太陡（＞24°），空气在机翼上方变成乱流，升力突然暴跌！把迎角调低一点！";
+    } else if (flying) {
+      st.style.background = "#E6F7F0"; st.style.color = "#0D5942"; st.style.border = "2px solid #86EFAC";
+      st.textContent = "🚀 完美起飞！当前升力 (" + lift + ") ＞ 重力 (" + gravity + ")，歼-20 稳稳冲上云霄！";
+      markDone("lift");
+    } else {
+      st.style.background = "#FEF5E0"; st.style.color = "#8A5200"; st.style.border = "2px solid #FCD34D";
+      st.textContent = "🛫 还在跑道滑行！升力 (" + lift + ") 还不够大于重力 (" + gravity + ")，试试加大推力或抬高一点迎角！";
+    }
+  }
+  document.getElementById("rngThrust").addEventListener("input", renderLift);
+  document.getElementById("rngAngle").addEventListener("input", renderLift);
+
+  // ===== EXP 3: TRAIN YOUR OWN RADAR AI (k-NN / Centroid Classifier!) =====
+  var TRAIN_POINTS = [
+    { id: 0, name: "目标 A（速度 20，高度 15）", sx: 20, sy: 15, label: "bird" },
+    { id: 1, name: "目标 B（速度 30，高度 28）", sx: 30, sy: 28, label: "bird" },
+    { id: 2, name: "目标 C（速度 82，高度 80）", sx: 82, sy: 80, label: "jet" },
+    { id: 3, name: "目标 D（速度 90，高度 68）", sx: 90, sy: 68, label: "jet" }
+  ];
+  var mystery = { sx: 76, sy: 74 };
+
+  function toPx(sx, sy) {
+    return { x: 50 + sx * 3.9, y: 315 - sy * 2.75 };
+  }
+
+  function renderAiLab() {
+    var tl = document.getElementById("trainList");
+    tl.innerHTML = "";
+    TRAIN_POINTS.forEach(function (pt) {
+      var div = document.createElement("div");
+      div.className = "ai-item-card";
+      div.innerHTML = '<strong style="font-size:15px; color:var(--navy);">' + pt.name + '</strong>' +
+        '<div style="display:flex; gap:6px;">' +
+          '<button type="button" class="btn-outline js-b" style="' + (pt.label === "bird" ? "background:#D97706;color:#FFF;border-color:#D97706;" : "") + '">🕊️ 标为海鸥</button>' +
+          '<button type="button" class="btn-outline js-j" style="' + (pt.label === "jet" ? "background:#2563EB;color:#FFF;border-color:#2563EB;" : "") + '">✈️ 标为战机</button>' +
+        '</div>';
+      div.querySelector(".js-b").addEventListener("click", function () { pt.label = "bird"; NemoCore.tone(480, 0.06); renderAiLab(); });
+      div.querySelector(".js-j").addEventListener("click", function () { pt.label = "jet"; NemoCore.tone(620, 0.06); renderAiLab(); });
+      tl.appendChild(div);
+    });
+
+    // Compute centroids for bird & jet to draw live AI decision line!
+    var birds = TRAIN_POINTS.filter(function (p) { return p.label === "bird"; });
+    var jets = TRAIN_POINTS.filter(function (p) { return p.label === "jet"; });
+
+    var svg = document.getElementById("radarSvg");
+    var html = "";
+    // Radar grid
+    for (var g = 50; g <= 440; g += 65) html += '<line x1="' + g + '" y1="25" x2="' + g + '" y2="315" stroke="#1E3A5F" stroke-width="1"/>';
+    for (var h = 40; h <= 315; h += 55) html += '<line x1="50" y1="' + h + '" x2="440" y2="' + h + '" stroke="#1E3A5F" stroke-width="1"/>';
+    html += '<line x1="50" y1="315" x2="445" y2="315" stroke="#60A5FA" stroke-width="2.5"/>' +
+            '<line x1="50" y1="315" x2="50" y2="25" stroke="#60A5FA" stroke-width="2.5"/>' +
+            '<text x="415" y="338" fill="#93C5FD" font-size="13" font-weight="800">速度 →</text>' +
+            '<text x="12" y="38" fill="#93C5FD" font-size="13" font-weight="800">高度 ↑</text>';
+
+    // Draw perpendicular bisector line if both classes have points
+    if (birds.length && jets.length) {
+      var bx = birds.reduce(function (a, p) { return a + p.sx; }, 0) / birds.length;
+      var by = birds.reduce(function (a, p) { return a + p.sy; }, 0) / birds.length;
+      var jx = jets.reduce(function (a, p) { return a + p.sx; }, 0) / jets.length;
+      var jy = jets.reduce(function (a, p) { return a + p.sy; }, 0) / jets.length;
+      var mx = (bx + jx) / 2, my = (by + jy) / 2;
+      var dx = jx - bx, dy = jy - by;
+      if (Math.abs(dx) + Math.abs(dy) > 1) {
+        var p1 = toPx(mx - dy * 2, my + dx * 2);
+        var p2 = toPx(mx + dy * 2, my - dx * 2);
+        html += '<line x1="' + p1.x + '" y1="' + p1.y + '" x2="' + p2.x + '" y2="' + p2.y + '" stroke="#4ADE80" stroke-width="3" stroke-dasharray="8,6"/>';
+      }
+    }
+
+    // Plot training points
+    TRAIN_POINTS.forEach(function (p) {
+      var c = toPx(p.sx, p.sy);
+      html += '<circle cx="' + c.x + '" cy="' + c.y + '" r="16" fill="' + (p.label === "bird" ? "#F59E0B" : "#3B82F6") + '" stroke="#FFF" stroke-width="2.5"/>' +
+              '<text x="' + c.x + '" y="' + (c.y + 6) + '" font-size="16" text-anchor="middle">' + (p.label === "bird" ? "🕊️" : "✈️") + '</text>';
+    });
+
+    // Plot mystery point
+    var mc = toPx(mystery.sx, mystery.sy);
+    html += '<circle cx="' + mc.x + '" cy="' + mc.y + '" r="18" fill="#FACC15" stroke="#FFF" stroke-width="3"/>' +
+            '<text x="' + mc.x + '" y="' + (mc.y + 6) + '" fill="#16325C" font-size="20" font-weight="900" text-anchor="middle">?</text>';
+    svg.innerHTML = html;
+    document.getElementById("aiTestDesc").textContent = "神秘黄色问号点：速度 = " + mystery.sx + "，高度 = " + mystery.sy + "。绿色虚线就是你的 AI 自己学会的【分界线】！";
+  }
+
+  document.getElementById("btnPredictAi").addEventListener("click", function () {
+    var birds = TRAIN_POINTS.filter(function (p) { return p.label === "bird"; });
+    var jets = TRAIN_POINTS.filter(function (p) { return p.label === "jet"; });
+    var out = document.getElementById("aiPredResult");
+    if (!birds.length || !jets.length) {
+      out.style.color = "#B91C1C";
+      out.textContent = "⚠️ 至少要同时喂给 AI 1 个海鸥样本和 1 个战机样本，它才能学会区分两类目标哦！";
+      return;
+    }
+    var bx = birds.reduce(function (a, p) { return a + p.sx; }, 0) / birds.length;
+    var by = birds.reduce(function (a, p) { return a + p.sy; }, 0) / birds.length;
+    var jx = jets.reduce(function (a, p) { return a + p.sx; }, 0) / jets.length;
+    var jy = jets.reduce(function (a, p) { return a + p.sy; }, 0) / jets.length;
+    var db = Math.hypot(mystery.sx - bx, mystery.sy - by);
+    var dj = Math.hypot(mystery.sx - jx, mystery.sy - jy);
+    var pred = dj < db ? "✈️ 超音速战机" : "🕊️ 海鸥";
+    NemoCore.fanfare();
+    out.style.color = "#0D5942";
+    out.textContent = "🤖 你的雷达 AI 算出距离后判断：这个神秘点更靠近【" + pred + "】阵营！（现在试着故意把标签标反，看看 AI 会不会立刻被你教糊涂？）";
+    markDone("ai");
+  });
+
+  document.getElementById("btnNewBlip").addEventListener("click", function () {
+    mystery = { sx: 15 + Math.floor(Math.random() * 75), sy: 15 + Math.floor(Math.random() * 75) };
+    document.getElementById("aiPredResult").textContent = "";
+    NemoCore.tone(640, 0.08);
+    renderAiLab();
+  });
+
+  renderFloat();
+  renderLift();
+  renderAiLab();
+})();
+</script>
+</body>
+</html>

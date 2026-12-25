@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>单词总库与闪卡连线中心 | NEMO 秘密学习基地</title>
+<link rel="stylesheet" href="nemo_theme.css">
+<style>
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 780px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+
+  .stat-card {
+    background: #FFFFFF;
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 18px;
+    text-align: center;
+  }
+  .stat-val { font-size: 32px; font-weight: 900; color: var(--navy); line-height: 1.1; }
+  .stat-lbl { font-size: 14.5px; color: var(--muted); margin-top: 4px; font-weight: 700; }
+
+  .mode-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .mode-btn {
+    flex: 1;
+    min-width: 170px;
+    background: #FFFFFF;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--navy);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.18s;
+  }
+  .mode-btn:hover { border-color: var(--sky); }
+  .mode-btn.active { background: var(--sky-soft); border-color: var(--sky); color: #1E40AF; }
+
+  .view-pane { display: none; }
+  .view-pane.active { display: block; }
+
+  /* Filter Pills */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .filter-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .f-chip {
+    border: 1.5px solid #CBD5E1;
+    background: #F8FAFC;
+    color: var(--ink);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .f-chip.active { background: var(--navy); color: #FFF; border-color: var(--navy); }
+
+  /* Word Grid */
+  .word-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 920px) { .word-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .word-grid { grid-template-columns: 1fr; } }
+
+  .w-card {
+    background: #FAFBFD;
+    border: 1.5px solid #DCE5F0;
+    border-radius: 14px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .w-card.mastered { border-color: #86EFAC; background: #F4FBF7; }
+
+  .w-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .w-en { font-size: 23px; font-weight: 900; color: var(--navy); }
+  .w-cn { font-size: 16.5px; font-weight: 700; color: var(--gold); }
+  .w-tip { font-size: 14px; color: var(--muted); }
+  .w-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 13px; color: var(--muted); }
+
+  .tiny-btn {
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: var(--navy);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .tiny-btn:hover { border-color: var(--sky); color: var(--sky); }
+
+  /* 3D Flashcard */
+  .fc-stage {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .fc-scene {
+    perspective: 1100px;
+    height: 320px;
+    margin: 16px 0 20px;
+    cursor: pointer;
+  }
+  .fc-card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 22px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 12px 28px rgba(22, 50, 92, 0.1);
+  }
+  .fc-front {
+    background: linear-gradient(135deg, #FFFFFF 0%, #EDF5FF 100%);
+    border: 3px solid #93C5FD;
+  }
+  .fc-back {
+    background: linear-gradient(135deg, #FFFDF5 0%, #FEF3D7 100%);
+    border: 3px solid #F3C776;
+    transform: rotateY(180deg);
+  }
+  .fc-word { font-size: 46px; font-weight: 900; color: var(--navy); }
+  .fc-ipa { font-size: 19px; color: var(--muted); }
+  .fc-cn { font-size: 32px; font-weight: 900; color: #9A5308; }
+
+  /* Radar Match Game */
+  .match-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 880px;
+    margin: 18px auto 0;
+  }
+  @media (max-width: 640px) { .match-board { gap: 12px; } }
+  .match-col { display: flex; flex-direction: column; gap: 12px; }
+  .m-tile {
+    background: #FFFFFF;
+    border: 2.5px solid #CBD5E1;
+    border-radius: 14px;
+    padding: 16px 18px;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy);
+    cursor: pointer;
+    font-family: inherit;
+    text-align: center;
+    transition: all 0.16s;
+  }
+  .m-tile:hover { border-color: var(--sky); background: #F8FBFF; }
+  .m-tile.selected { border-color: #D97706; background: #FEF5E0; color: #7C4400; transform: scale(1.02); }
+  .m-tile.matched { border-color: #4ADE80; background: #E6F7F0; color: #13795B; opacity: 0.55; cursor: default; }
+  .m-tile.wrong { border-color: #EF4444; background: #FEF2F2; color: #B91C1C; }
+
+  /* Spelling Builder */
+  .spell-wrap { max-width: 720px; margin: 0 auto; text-align: center; }
+  .spell-slots {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0;
+    min-height: 62px;
+  }
+  .s-slot {
+    min-width: 52px;
+    height: 58px;
+    border-bottom: 4px solid var(--navy);
+    background: #F8FAFC;
+    border-radius: 10px 10px 0 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--sky);
+    padding: 0 12px;
+    cursor: pointer;
+  }
+  .tile-bank {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .l-tile {
+    min-width: 54px;
+    height: 56px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 2px solid #93C5FD;
+    background: #FFFFFF;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--navy);
+    cursor: pointer;
+    box-shadow: 0 4px 0 #BFDBFE;
+    font-family: inherit;
+  }
+  .l-tile:hover { background: #EBF3FF; }
+  .l-tile.used { opacity: 0.25; pointer-events: none; }
+
+  /* Printable A4 Flashcard Grid */
+  .print-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .p-card {
+    border: 2px dashed #94A3B8;
+    border-radius: 12px;
+    padding: 14px;
+    background: #FFFFFF;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .p-card .pc-en { font-size: 22px; font-weight: 900; color: #16325C; }
+  .p-card .pc-ipa { font-size: 13px; color: #64748B; }
+  .p-card .pc-cn { font-size: 17px; font-weight: 800; color: #B8650B; margin-top: 6px; padding-top: 6px; border-top: 1px solid #E2E8F0; }
+  .p-card .pc-tip { font-size: 12.5px; color: #334155; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<header class="nemo-topbar no-print">
+  <div class="top-left">
+    <a class="nav-pill-btn" href="../NEMO_学习基地.html">← 返回基地</a>
+    <div class="top-title">📚 NEMO 统一单词总库 · 闪卡、连线与纸质打印中心</div>
+  </div>
+  <div class="top-controls">
+    <div class="ctrl-group">
+      <button class="ctrl-btn" data-rate="0.72">慢速</button>
+      <button class="ctrl-btn" data-rate="0.88">舒适</button>
+      <button class="ctrl-btn" data-rate="1.0">标准</button>
+    </div>
+    <div class="ctrl-group">
+      <button class="ctrl-btn" data-lang="en-GB">英音 UK</button>
+      <button class="ctrl-btn" data-lang="en-US">美音 US</button>
+    </div>
+    <div class="timer-pill" id="timerPill">👁️ 护眼 00:00 / 15:00</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="stats-row no-print">
+    <div class="stat-card">
+      <div class="stat-val" id="stTotal">0</div>
+      <div class="stat-lbl">📥 累计收入单词</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="stMastered" style="color:var(--green);">0</div>
+      <div class="stat-lbl">😎 已彻底掌握</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="stReview" style="color:var(--gold);">0</div>
+      <div class="stat-lbl">🔁 待复习巩固</div>
+    </div>
+    <div class="stat-card" style="display:flex; flex-direction:column; justify-content:center; align-items:center; gap:8px;">
+      <button class="btn-primary green" id="btnSeedWords" type="button" style="padding:9px 14px; font-size:14.5px;">⚡ 导入 18 个精选核心词</button>
+      <span style="font-size:12.5px; color:var(--muted);">平时学过的新词也会自动飞进来！</span>
+    </div>
+  </div>
+
+  <div class="mode-tabs no-print">
+    <button class="mode-btn active" data-pane="paneBank">📖 单词总账本</button>
+    <button class="mode-btn" data-pane="paneFlash">🃏 3D 翻转闪卡</button>
+    <button class="mode-btn" data-pane="paneMatch">⚡ 雷达极速连线</button>
+    <button class="mode-btn" data-pane="paneSpell">💣 听音拆弹拼词</button>
+    <button class="mode-btn" data-pane="panePrint">🖨️ A4 护眼打印卡</button>
+  </div>
+
+  <!-- PANE 1: MASTER WORD BANK -->
+  <section class="panel view-pane active no-print" id="paneBank">
+    <div class="filter-bar">
+      <div class="filter-chips" id="catFilters"></div>
+      <div style="font-size:14.5px; color:var(--muted);">点 🔊 听发音 · 点状态切换“已掌握 / 待复习”</div>
+    </div>
+    <div class="word-grid" id="wordGrid"></div>
+  </section>
+
+  <!-- PANE 2: 3D FLIP FLASHCARDS -->
+  <section class="panel view-pane no-print" id="paneFlash">
+    <div class="fc-stage">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <strong id="fcProgress" style="font-size:17px; color:var(--navy);">闪卡 1 / 1</strong>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-outline" id="fcOnlyReview" type="button">只刷待复习词</button>
+          <button class="btn-outline" id="fcShuffle" type="button">🔀 随机打乱</button>
+        </div>
+      </div>
+
+      <div class="fc-scene" id="fcScene">
+        <div class="fc-card" id="fcCard">
+          <div class="fc-face fc-front">
+            <span id="fcCat" style="font-size:14px; font-weight:800; color:var(--sky); background:#FFF; padding:4px 12px; border-radius:999px;">航母战机</span>
+            <div class="fc-word" id="fcWord">radar</div>
+            <div class="fc-ipa" id="fcIpa">/ˈreɪdɑː/</div>
+            <button class="btn-primary" id="fcSpeakFront" type="button">🔊 听发音</button>
+            <div style="font-size:14px; color:var(--muted); margin-top:6px;">👆 点击卡片任意位置翻转看中文与巧记密码！</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-cn" id="fcCn">雷达</div>
+            <div id="fcTip" style="font-size:17px; color:var(--ink); max-width:520px; background:#FFF; padding:10px 14px; border-radius:12px; border:1px solid #F0D9A8;"></div>
+            <div id="fcExample" style="font-size:16px; color:var(--navy); font-weight:700;"></div>
+            <button class="btn-outline" id="fcSpeakEx" type="button">🔊 朗读例句</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+        <button class="btn-primary amber" id="fcNeedMore" type="button">🤔 还有点模糊（稍后再复习）</button>
+        <button class="btn-primary green" id="fcGotIt" type="button">😎 秒懂！标记已掌握 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANE 3: RADAR MATCH ARENA -->
+  <section class="panel view-pane no-print" id="paneMatch">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <h2 style="font-size:22px; color:var(--navy);">⚡ 雷达极速配对连线（每轮 6 组！）</h2>
+        <p style="font-size:15.5px; color:var(--muted);">先点左边的英文（会自动读音！），再点右边对应的中文，连对全部 6 组通关！</p>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span id="matchCombo" style="font-size:17px; font-weight:800; color:var(--green);">连击：0 🔥</span>
+        <button class="btn-primary" id="btnNewMatch" type="button">🔄 换一组新词</button>
+      </div>
+    </div>
+
+    <div class="match-board">
+      <div class="match-col" id="matchLeft"></div>
+      <div class="match-col" id="matchRight"></div>
+    </div>
+
+    <div id="matchWinMsg" style="display:none; margin-top:20px; text-align:center; background:var(--green-soft); border:2px solid #86EFAC; border-radius:14px; padding:16px; font-size:20px; font-weight:800; color:var(--green-dark);"></div>
+  </section>
+
+  <!-- PANE 4: AUDIO SPELLING BUILDER -->
+  <section class="panel view-pane no-print" id="paneSpell">
+    <div class="spell-wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+        <strong style="font-size:18px; color:var(--navy);">💣 听音拆弹拼词（不用打字，点积木拼单词！）</strong>
+        <button class="btn-outline" id="btnNextSpell" type="button">换下一个词 →</button>
+      </div>
+
+      <div style="background:var(--sky-soft); border:1.5px solid #BFDBFE; border-radius:16px; padding:18px;">
+        <div id="spCn" style="font-size:28px; font-weight:900; color:var(--navy);">雷达</div>
+        <div id="spHint" style="font-size:15.5px; color:var(--muted); margin:6px 0 12px;"></div>
+        <button class="btn-primary" id="spSpeakBtn" type="button">🔊 再听一遍读音</button>
+      </div>
+
+      <div class="spell-slots" id="spellSlots"></div>
+      <div class="tile-bank" id="tileBank"></div>
+
+      <div style="display:flex; justify-content:center; gap:12px;">
+        <button class="btn-outline" id="spClearBtn" type="button">↩️ 清空重拼</button>
+        <button class="btn-outline" id="spPeekBtn" type="button">👀 偷看首字母提示</button>
+      </div>
+      <div id="spMsg" style="margin-top:14px; font-size:18px; font-weight:800; min-height:28px;"></div>
+    </div>
+  </section>
+
+  <!-- PANE 5: A4 PRINTABLE CARDS -->
+  <section class="panel view-pane" id="panePrint">
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+      <div>
+        <h2 style="font-size:22px; color:var(--navy);">🖨️ A4 护眼纸质闪卡（周末带去长辈家玩桌面配对！）</h2>
+        <p style="font-size:15px; color:var(--muted);">点击右侧按钮即可直接打印或另存为 PDF，剪开就是 NEMO 的专属实体英语战机闪卡！</p>
+      </div>
+      <button class="btn-primary green" onclick="window.print()" type="button">🖨️ 一键打印 / 存 PDF</button>
+    </div>
+    <div class="print-grid" id="printGrid"></div>
+  </section>
+
+  <!-- Dual Rating Widget -->
+  <div id="ratingHost"></div>
+</div>
+
+<script src="nemo_core.js"></script>
+<script>
+(function () {
+  NemoCore.initTopControls();
+  NemoCore.mountRatingWidget("ratingHost", "mod_vocab");
+
+  // Auto-seed starter words if bank is completely empty on first visit
+  if (NemoCore.getVocabList().length === 0) {
+    NemoCore.seedStarterWords();
+  }
+
+  var activeCat = "全部";
+  var fcList = [];
+  var fcIdx = 0;
+  var fcOnlyReviewMode = false;
+
+  function refreshStats() {
+    var list = NemoCore.getVocabList();
+    var m = list.filter(function (w) { return w.mastery === 2; }).length;
+    document.getElementById("stTotal").textContent = list.length;
+    document.getElementById("stMastered").textContent = m;
+    document.getElementById("stReview").textContent = list.length - m;
+  }
+
+  // ===== Pane 1: Master Bank =====
+  function renderBank() {
+    refreshStats();
+    var list = NemoCore.getVocabList();
+    var cats = ["全部", "待复习", "已掌握"];
+    list.forEach(function (w) {
+      if (w.cat && cats.indexOf(w.cat) < 0) cats.push(w.cat);
+    });
+
+    var fBox = document.getElementById("catFilters");
+    fBox.innerHTML = "";
+    cats.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "f-chip" + (c === activeCat ? " active" : "");
+      b.textContent = c;
+      b.addEventListener("click", function () {
+        activeCat = c;
+        renderBank();
+      });
+      fBox.appendChild(b);
+    });
+
+    var filtered = list.filter(function (w) {
+      if (activeCat === "全部") return true;
+      if (activeCat === "待复习") return w.mastery < 2;
+      if (activeCat === "已掌握") return w.mastery === 2;
+      return w.cat === activeCat;
+    });
+
+    var grid = document.getElementById("wordGrid");
+    grid.innerHTML = "";
+    if (!filtered.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1; padding:30px; text-align:center; color:var(--muted);">这个分类下暂时还没有单词，去探索模块或点上方按钮导入精选词吧！</div>';
+      return;
+    }
+
+    filtered.forEach(function (w) {
+      var card = document.createElement("div");
+      card.className = "w-card" + (w.mastery === 2 ? " mastered" : "");
+      card.innerHTML =
+        '<div>' +
+          '<div class="w-top">' +
+            '<div><div class="w-en">' + w.word + '</div><div class="w-cn">' + (w.cn || "点模块补全释义") + '</div></div>' +
+            '<button class="tiny-btn js-spk" type="button">🔊 读</button>' +
+          '</div>' +
+          (w.ipa ? '<div style="font-size:13.5px; color:#64748B;">' + w.ipa + '</div>' : '') +
+          (w.tip ? '<div class="w-tip" style="margin-top:6px;">💡 ' + w.tip + '</div>' : '') +
+        '</div>' +
+        '<div class="w-meta">' +
+          '<span>' + (w.cat || "综合") + ' · 遇到 ' + (w.seen || 1) + ' 次</span>' +
+          '<button class="tiny-btn js-tog" type="button">' + (w.mastery === 2 ? '😎 已掌握' : '🔁 待复习') + '</button>' +
+        '</div>';
+      card.querySelector(".js-spk").addEventListener("click", function () { NemoCore.speak(w.word); });
+      card.querySelector(".js-tog").addEventListener("click", function () {
+        NemoCore.setWordMastery(w.word, w.mastery === 2 ? 1 : 2);
+        NemoCore.tone(600, 0.08);
+        renderBank();
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  // ===== Pane 2: 3D Flashcards =====
+  function buildFcDeck(shuffle) {
+    var all = NemoCore.getVocabList();
+    fcList = fcOnlyReviewMode ? all.filter(function (w) { return w.mastery < 2; }) : all.slice();
+    if (!fcList.length) fcList = all.slice();
+    if (shuffle) {
+      for (var i = fcList.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = fcList[i]; fcList[i] = fcList[j]; fcList[j] = t;
+      }
+    }
+    fcIdx = 0;
+    renderFlashcard();
+  }
+
+  function renderFlashcard() {
+    var card = document.getElementById("fcCard");
+    card.classList.remove("flipped");
+    if (!fcList.length) return;
+    if (fcIdx >= fcList.length) fcIdx = 0;
+    var w = fcList[fcIdx];
+    document.getElementById("fcProgress").textContent = "闪卡 " + (fcIdx + 1) + " / " + fcList.length + (w.mastery === 2 ? " · 😎 已掌握" : " · 🔁 巩固中");
+    document.getElementById("fcCat").textContent = w.cat || "探索收集";
+    document.getElementById("fcWord").textContent = w.word;
+    document.getElementById("fcIpa").textContent = w.ipa || "";
+    document.getElementById("fcCn").textContent = w.cn || "（待补全）";
+    document.getElementById("fcTip").textContent = w.tip ? "💡 记忆密码：" + w.tip : "多点喇叭听两遍读音，结合声音记！";
+    document.getElementById("fcExample").textContent = w.example || "";
+  }
+
+  document.getElementById("fcScene").addEventListener("click", function (e) {
+    if (e.target.tagName === "BUTTON") return;
+    document.getElementById("fcCard").classList.toggle("flipped");
+    NemoCore.tone(480, 0.06);
+  });
+  document.getElementById("fcSpeakFront").addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (fcList[fcIdx]) NemoCore.speak(fcList[fcIdx].word);
+  });
+  document.getElementById("fcSpeakEx").addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (fcList[fcIdx]) NemoCore.speak(fcList[fcIdx].example || fcList[fcIdx].word);
+  });
+  document.getElementById("fcNeedMore").addEventListener("click", function () {
+    if (!fcList[fcIdx]) return;
+    NemoCore.setWordMastery(fcList[fcIdx].word, 1);
+    NemoCore.tone(360, 0.08);
+    fcIdx = (fcIdx + 1) % fcList.length;
+    refreshStats();
+    renderFlashcard();
+  });
+  document.getElementById("fcGotIt").addEventListener("click", function () {
+    if (!fcList[fcIdx]) return;
+    NemoCore.setWordMastery(fcList[fcIdx].word, 2);
+    NemoCore.fanfare();
+    fcIdx = (fcIdx + 1) % fcList.length;
+    refreshStats();
+    renderFlashcard();
+  });
+  document.getElementById("fcShuffle").addEventListener("click", function () { buildFcDeck(true); });
+  document.getElementById("fcOnlyReview").addEventListener("click", function () {
+    fcOnlyReviewMode = !fcOnlyReviewMode;
+    this.textContent = fcOnlyReviewMode ? "显示全部闪卡" : "只刷待复习词";
+    buildFcDeck(false);
+  });
+
+  // ===== Pane 3: Radar Match Game =====
+  var matchSelLeft = null;
+  var matchMatched = 0;
+  var matchCombo = 0;
+  var matchTotal = 6;
+
+  function shuffleArr(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function startMatchGame() {
+    var pool = NemoCore.getVocabList().filter(function (w) { return w.cn; });
+    var chosen = shuffleArr(pool).slice(0, 6);
+    matchTotal = chosen.length;
+    matchMatched = 0;
+    matchCombo = 0;
+    matchSelLeft = null;
+    document.getElementById("matchCombo").textContent = "连击：0 🔥";
+    var winEl = document.getElementById("matchWinMsg");
+    winEl.style.display = "none";
+
+    var leftCol = document.getElementById("matchLeft");
+    var rightCol = document.getElementById("matchRight");
+    leftCol.innerHTML = "";
+    rightCol.innerHTML = "";
+
+    var leftItems = shuffleArr(chosen);
+    var rightItems = shuffleArr(chosen);
+
+    leftItems.forEach(function (w) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "m-tile";
+      b.textContent = "🔊 " + w.word;
+      b.setAttribute("data-key", w.word.toLowerCase());
+      b.addEventListener("click", function () {
+        if (b.classList.contains("matched")) return;
+        NemoCore.speak(w.word);
+        leftCol.querySelectorAll(".m-tile").forEach(function (x) { x.classList.remove("selected"); });
+        b.classList.add("selected");
+        matchSelLeft = b;
+      });
+      leftCol.appendChild(b);
+    });
+
+    rightItems.forEach(function (w) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "m-tile";
+      b.textContent = w.cn;
+      b.setAttribute("data-key", w.word.toLowerCase());
+      b.addEventListener("click", function () {
+        if (b.classList.contains("matched") || !matchSelLeft) return;
+        if (matchSelLeft.getAttribute("data-key") === b.getAttribute("data-key")) {
+          matchSelLeft.classList.remove("selected");
+          matchSelLeft.classList.add("matched");
+          b.classList.add("matched");
+          matchSelLeft = null;
+          matchMatched++;
+          matchCombo++;
+          NemoCore.tone(540 + matchCombo * 55, 0.12);
+          document.getElementById("matchCombo").textContent = "连击：" + matchCombo + " 🔥";
+          if (matchMatched === matchTotal) {
+            NemoCore.fanfare();
+            NemoCore.awardMedal("mod_vocab", "⚡ 单词雷达王勋章");
+            winEl.style.display = "block";
+            winEl.textContent = "🎉 全场 6 组秒连通关！最高连击 " + matchCombo + " 次！点“换一组新词”再来一局！";
+          }
+        } else {
+          matchCombo = 0;
+          document.getElementById("matchCombo").textContent = "连击：0 🔥";
+          b.classList.add("wrong");
+          NemoCore.tone(220, 0.14, "sawtooth");
+          setTimeout(function () { b.classList.remove("wrong"); }, 450);
+        }
+      });
+      rightCol.appendChild(b);
+    });
+  }
+  document.getElementById("btnNewMatch").addEventListener("click", startMatchGame);
+
+  // ===== Pane 4: Audio Tile Spelling Builder =====
+  var spPool = [];
+  var spIdx = 0;
+  var spTarget = "";
+  var spPicked = [];
+
+  function initSpellPool() {
+    spPool = shuffleArr(NemoCore.getVocabList().filter(function (w) {
+      return w.cn && /^[a-z]+$/i.test(w.word) && w.word.length >= 3 && w.word.length <= 10;
+    }));
+    spIdx = 0;
+    loadSpellWord();
+  }
+
+  function loadSpellWord() {
+    if (!spPool.length) return;
+    if (spIdx >= spPool.length) spIdx = 0;
+    var w = spPool[spIdx];
+    spTarget = w.word.toLowerCase();
+    spPicked = [];
+    document.getElementById("spCn").textContent = w.cn;
+    document.getElementById("spHint").textContent = w.tip ? "提示：" + w.tip : "先听读音，再按顺序点击字母积木！";
+    document.getElementById("spMsg").textContent = "";
+
+    renderSpellSlots();
+    var bank = document.getElementById("tileBank");
+    bank.innerHTML = "";
+    var letters = shuffleArr(spTarget.split(""));
+    letters.forEach(function (ch, idx) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "l-tile";
+      b.textContent = ch;
+      b.setAttribute("data-tid", idx);
+      b.addEventListener("click", function () {
+        if (spPicked.length >= spTarget.length) return;
+        b.classList.add("used");
+        spPicked.push({ ch: ch, btn: b });
+        NemoCore.tone(480 + spPicked.length * 40, 0.07);
+        renderSpellSlots();
+        checkSpellResult();
+      });
+      bank.appendChild(b);
+    });
+  }
+
+  function renderSpellSlots() {
+    var box = document.getElementById("spellSlots");
+    box.innerHTML = "";
+    for (var i = 0; i < spTarget.length; i++) {
+      (function (pos) {
+        var s = document.createElement("div");
+        s.className = "s-slot";
+        s.textContent = spPicked[pos] ? spPicked[pos].ch : "";
+        s.addEventListener("click", function () {
+          if (spPicked[pos]) {
+            spPicked[pos].btn.classList.remove("used");
+            spPicked.splice(pos, 1);
+            renderSpellSlots();
+          }
+        });
+        box.appendChild(s);
+      })(i);
+    }
+  }
+
+  function checkSpellResult() {
+    if (spPicked.length < spTarget.length) return;
+    var built = spPicked.map(function (x) { return x.ch; }).join("");
+    var msg = document.getElementById("spMsg");
+    if (built === spTarget) {
+      NemoCore.fanfare();
+      NemoCore.speak(spTarget);
+      NemoCore.setWordMastery(spTarget, 2);
+      refreshStats();
+      msg.style.color = "#13795B";
+      msg.textContent = "🎉 拆弹成功！拼出了 " + spTarget + "！已升级为【已掌握】！";
+      setTimeout(function () { spIdx++; loadSpellWord(); }, 1600);
+    } else {
+      NemoCore.tone(220, 0.16, "sawtooth");
+      msg.style.color = "#B91C1C";
+      msg.textContent = "差一点点！再听一遍读音，点上面的字母退回重排试试！";
+    }
+  }
+
+  document.getElementById("spSpeakBtn").addEventListener("click", function () { NemoCore.speak(spTarget); });
+  document.getElementById("btnNextSpell").addEventListener("click", function () { spIdx++; loadSpellWord(); });
+  document.getElementById("spClearBtn").addEventListener("click", function () {
+    spPicked.forEach(function (x) { x.btn.classList.remove("used"); });
+    spPicked = [];
+    document.getElementById("spMsg").textContent = "";
+    renderSpellSlots();
+  });
+  document.getElementById("spPeekBtn").addEventListener("click", function () {
+    var msg = document.getElementById("spMsg");
+    msg.style.color = "#8A5200";
+    msg.textContent = "💡 偷看提示：开头两个字母是【" + spTarget.slice(0, 2) + "...】，一共 " + spTarget.length + " 个字母！";
+  });
+
+  // ===== Pane 5: Print Cards =====
+  function renderPrintCards() {
+    var grid = document.getElementById("printGrid");
+    var list = NemoCore.getVocabList();
+    grid.innerHTML = list.map(function (w) {
+      return '<div class="p-card">' +
+        '<div class="pc-en">' + w.word + '</div>' +
+        '<div class="pc-ipa">' + (w.ipa || '') + ' · ' + (w.cat || '') + '</div>' +
+        '<div class="pc-cn">' + (w.cn || '') + '</div>' +
+        '<div class="pc-tip">' + (w.tip || '') + '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  // Tab switching
+  document.querySelectorAll(".mode-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".mode-btn").forEach(function (b) { b.classList.remove("active"); });
+      document.querySelectorAll(".view-pane").forEach(function (p) { p.classList.remove("active"); });
+      btn.classList.add("active");
+      var pid = btn.getAttribute("data-pane");
+      document.getElementById(pid).classList.add("active");
+      if (pid === "paneBank") renderBank();
+      if (pid === "paneFlash") buildFcDeck(false);
+      if (pid === "paneMatch") startMatchGame();
+      if (pid === "paneSpell") initSpellPool();
+      if (pid === "panePrint") renderPrintCards();
+    });
+  });
+
+  document.getElementById("btnSeedWords").addEventListener("click", function () {
+    NemoCore.seedStarterWords();
+    NemoCore.fanfare();
+    NemoCore.toast("✅ 已同步 18 个核心航空/侦探/航天词！");
+    renderBank();
+  });
+
+  renderBank();
+})();
+</script>
+</body>
+</html>

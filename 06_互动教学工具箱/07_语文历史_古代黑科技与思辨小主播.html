@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>语文历史 · 古代黑科技与 AI 抓虫思辨 | NEMO 基地</title>
+<link rel="stylesheet" href="nemo_theme.css">
+<style>
+  .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+  @media (max-width: 800px) { .mode-tabs { grid-template-columns: 1fr; } }
+  .m-tab {
+    background: #FFFFFF;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .m-tab.active { background: #FFF7ED; border-color: #C2410C; }
+  .m-tab strong { display: block; font-size: 17.5px; color: #7C2D12; }
+  .m-tab span { font-size: 13.5px; color: var(--muted); }
+
+  .pane { display: none; }
+  .pane.active { display: block; }
+
+  /* Reader */
+  .hist-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; align-items: start; }
+  @media (max-width: 900px) { .hist-grid { grid-template-columns: 1fr; } }
+
+  .story-p { font-size: 17.5px; line-height: 1.85; color: var(--ink); margin-bottom: 12px; }
+  .dad-talk {
+    background: #FFFBF0;
+    border-left: 5px solid #D97706;
+    border-radius: 0 12px 12px 0;
+    padding: 13px 16px;
+    font-size: 15.5px;
+    color: #5C4012;
+  }
+
+  /* AI Fact-Checker Game */
+  .ai-doc {
+    background: #F8FAFC;
+    border: 2px solid #CBD5E1;
+    border-radius: 16px;
+    padding: 20px 22px;
+    font-size: 19px;
+    line-height: 2.1;
+    margin: 14px 0;
+  }
+
+  .claim-span {
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: #FFFFFF;
+    border: 1.5px dashed #94A3B8;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--navy);
+    transition: all 0.16s;
+  }
+  .claim-span:hover { background: #FEF3C7; border-color: #D97706; }
+  .claim-span.caught { background: #DCFCE7; border: 2px solid #16A34A; color: #166534; text-decoration: line-through; }
+  .claim-span.truth-ok { background: #EBF3FF; border: 2px solid #60A5FA; color: #1E40AF; }
+
+  .bug-log {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bug-card {
+    background: #F0FDF4;
+    border: 1.5px solid #86EFAC;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 16px;
+    color: #065F46;
+  }
+
+  /* Story Anchor Workshop */
+  .picker-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0; }
+  @media (max-width: 780px) { .picker-grid { grid-template-columns: 1fr; } }
+  .pick-box {
+    background: #FAF8F5;
+    border: 1.5px solid #E2D6C5;
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .pick-box h4 { font-size: 16px; color: #7C2D12; margin-bottom: 10px; }
+  .p-opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #D6C7B2;
+    background: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .p-opt.selected { background: #9A3412; color: #FFFFFF; border-color: #9A3412; }
+
+  .script-card {
+    background: linear-gradient(135deg, #FFFDF7, #FEF3E2);
+    border: 2px solid #F0B872;
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-top: 14px;
+  }
+</style>
+</head>
+<body>
+
+<header class="nemo-topbar theme-history">
+  <div class="top-left">
+    <a class="nav-pill-btn" href="../NEMO_学习基地.html">← 返回基地</a>
+    <div class="top-title">🏛️ 语文历史思辨：古代中国黑科技 & “AI 说谎了？来抓虫！”</div>
+  </div>
+  <div class="top-controls">
+    <div class="timer-pill" id="timerPill">👁️ 护眼 00:00 / 15:00</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="mode-tabs">
+    <button class="m-tab active" data-pane="paneBug">
+      <strong>🐛 必玩王牌：AI 说谎了？来抓虫！</strong>
+      <span>AI 时代核心竞争力：给糊涂 AI 写的航母/历史作文挑出 3 处假话！</span>
+    </button>
+    <button class="m-tab" data-pane="paneRead">
+      <strong>📜 古代黑科技 vs 现代重器读本</strong>
+      <span>从漫画平滑过渡到科普精读：郑和宝船、司南、投石机、木牛流马！</span>
+    </button>
+    <button class="m-tab" data-pane="paneAnchor">
+      <strong>🎙️ 小小历史军事解说员（表达工坊）</strong>
+      <span>自己选角色与装备生成演讲大纲，30 秒讲给爸爸妈妈听！</span>
+    </button>
+  </div>
+
+  <!-- ========== PANE 1: AI FACT CHECKER (CRITICAL THINKING!) ========== -->
+  <section class="panel pane active" id="paneBug">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+      <div>
+        <h2 style="font-size:22px; color:#7C2D12;">🐛 糊涂 AI 写了一篇科普文，里面藏着 3 个大漏洞！你能抓出来吗？</h2>
+        <p style="font-size:15.5px; color:var(--muted);">AI 时代最重要本领：<strong>绝不盲信 AI 说的话，用知识和逻辑亲自查证！</strong>点击文中带虚线框的句子，把假话抓出来！</p>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-outline" data-case="0" type="button">案件 1：福建舰与歼-20</button>
+        <button class="btn-outline" data-case="1" type="button">案件 2：郑和下西洋历史</button>
+      </div>
+    </div>
+
+    <div style="font-size:16px; font-weight:800; color:var(--green);" id="bugProg">已抓出漏洞：0 / 3</div>
+    <div class="ai-doc" id="aiDoc"></div>
+    <div id="bugHint" style="font-size:15.5px; font-weight:700; color:#B45309; min-height:24px;"></div>
+    <div class="bug-log" id="bugLog"></div>
+  </section>
+
+  <!-- ========== PANE 2: ANCIENT TECH READER ========== -->
+  <section class="panel pane" id="paneRead">
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+      <button class="btn-outline" data-art="0" type="button">⛵ 郑和宝船与古代司南</button>
+      <button class="btn-outline" data-art="1" type="button">⚓ 古代投石机 vs 福建舰电磁弹射</button>
+      <button class="btn-outline" data-art="2" type="button">🐂 诸葛亮木牛流马 vs 现代挖掘机</button>
+    </div>
+
+    <div class="hist-grid">
+      <div class="art-stage">
+        <img id="histImg" src="assets/images/zhenghe_compass.jpg" alt="历史黑科技配图">
+        <div class="art-caption" id="histCap">⛵ 明朝郑和宝船与古代指南针</div>
+      </div>
+
+      <div>
+        <h2 id="histTitle" style="font-size:24px; color:#7C2D12; margin-bottom:10px;"></h2>
+        <div id="histBody"></div>
+        <div class="dad-talk" id="histTalk"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PANE 3: MINI STORY ANCHOR WORKSHOP ========== -->
+  <section class="panel pane" id="paneAnchor">
+    <h2 style="font-size:22px; color:#7C2D12; margin-bottom:6px;">🎙️ 小小历史军事解说员（语文口头成段表达训练）</h2>
+    <p style="font-size:15.5px; color:var(--muted);">NEMO 挑一个穿越主角、一件超级装备和一个紧急危机，系统生成专属“3 句话小主播提词卡”，用自己的话绘声绘色讲给爸爸妈妈听！</p>
+
+    <div class="picker-grid">
+      <div class="pick-box">
+        <h4>① 选主角</h4>
+        <button class="p-opt selected" data-g="hero" data-v="明朝航海家郑和">⛵ 明朝航海家郑和</button>
+        <button class="p-opt" data-g="hero" data-v="蜀国军师诸葛亮">🪶 蜀国军师诸葛亮</button>
+        <button class="p-opt" data-g="hero" data-v="机长侦探 NEMO">🕵️ 机长侦探 NEMO</button>
+      </div>
+      <div class="pick-box">
+        <h4>② 选穿越黑科技</h4>
+        <button class="p-opt selected" data-g="gear" data-v="福建舰 CV-18 电磁弹射器">⚓ 福建舰电磁弹射器</button>
+        <button class="p-opt" data-g="gear" data-v="歼-20 隐身战斗机">✈️ 歼-20 隐身战机</button>
+        <button class="p-opt" data-g="gear" data-v="巨型钢铁履带挖掘机">🚜 巨型履带挖掘机</button>
+      </div>
+      <div class="pick-box">
+        <h4>③ 选要解决的大难题</h4>
+        <button class="p-opt selected" data-g="prob" data-v="大雾笼罩大海、找不到航向">🌫️ 大雾笼罩大海迷路了</button>
+        <button class="p-opt" data-g="prob" data-v="高山塌方挡住了运粮山路">⛰️ 山路塌方堵住粮草</button>
+        <button class="p-opt" data-g="prob" data-v="暴风雨中需要紧急起飞救援">⛈️ 暴风雨中紧急起飞</button>
+      </div>
+    </div>
+
+    <div class="script-card">
+      <h3 style="font-size:19px; color:#7C2D12; margin-bottom:10px;">🎬 NEMO 的 3 句话超级故事提词卡：</h3>
+      <div id="anchorScript" style="font-size:18px; line-height:1.9; color:var(--ink);"></div>
+      <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <span style="font-size:14.5px; color:#7C4400;">💡 表达小妙招：讲的时候尽量用上<strong>“首先……突然……最后……”</strong>三个连接词！</span>
+        <button class="btn-primary green" id="btnAnchorDone" type="button">🎤 我已经讲给爸爸妈妈听啦！</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="ratingHost"></div>
+</div>
+
+<script src="nemo_core.js"></script>
+<script>
+(function () {
+  NemoCore.initTopControls();
+  NemoCore.mountRatingWidget("ratingHost", "mod_g");
+
+  // Tabs
+  document.querySelectorAll(".m-tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      document.querySelectorAll(".m-tab").forEach(function (x) { x.classList.remove("active"); });
+      document.querySelectorAll(".pane").forEach(function (p) { p.classList.remove("active"); });
+      t.classList.add("active");
+      document.getElementById(t.getAttribute("data-pane")).classList.add("active");
+    });
+  });
+
+  // ===== PANE 1: AI BUG HUNT =====
+  var CASES = [
+    {
+      segments: [
+        { t: "大家好，我是糊涂 AI！今天介绍一下中国海军：", bug: false },
+        { t: "福建舰的舷号是 18 号", bug: false, okNote: "这条是真的！16 辽宁舰、17 山东舰、18 福建舰。" },
+        { t: "，它是中国第一艘采用", bug: false },
+        { t: "滑跃翘头甲板", bug: true, fix: "漏洞 1 抓到了！辽宁舰(16)和山东舰(17)才是滑跃甲板，福建舰(18)采用的是【平直甲板 + 电磁弹射】！" },
+        { t: "的航空母舰。", bug: false },
+        { t: "再说说歼-20 战机，它最明显的特征是机头前面长着一对灵活的", bug: false },
+        { t: "鸭翼", bug: false, okNote: "这条没错！鸭翼（canard）确实是歼-20 的标志！" },
+        { t: "，为了隐身，它把导弹", bug: false },
+        { t: "全部挂在机翼最外面晒太阳", bug: true, fix: "漏洞 2 抓到了！外挂导弹会反射强烈雷达波，歼-20 是把导弹藏在机身肚子的【内置弹舱】里隐身的！" },
+        { t: "。而且，歼-20 是用", bug: false },
+        { t: "木头螺旋桨慢慢飞的", bug: true, fix: "漏洞 3 抓到了！哈哈，歼-20 是装备【双台喷气发动机】的超音速第五代隐身战机！" },
+        { t: "。", bug: false }
+      ]
+    },
+    {
+      segments: [
+        { t: "糊涂 AI 历史播报：600 多年前的", bug: false },
+        { t: "明朝", bug: false, okNote: "时间对啦！郑和七下西洋发生在明朝永乐年间！" },
+        { t: "，大航海家郑和率领庞大的宝船舰队七下西洋。", bug: false },
+        { t: "当年没有现代卫星，中国水手靠", bug: false },
+        { t: "手机导航和相控阵雷达", bug: true, fix: "漏洞 1 抓到了！600 年前哪来的手机和雷达呀！古代靠的是【指南针（水罗盘）】和看星星（牵星术）！" },
+        { t: "在大洋中辨别方向。郑和的宝船是", bug: false },
+        { t: "巨大的木制多桅帆船", bug: false, okNote: "这条是对的！明代福船和宝船是当时世界顶级的木制远洋帆船。" },
+        { t: "，船队出发前还要靠", bug: false },
+        { t: "福建舰电磁弹射器把木船弹到海里", bug: true, fix: "漏洞 2 抓到了！时空大穿越啦！电磁弹射是现代航母黑科技，古代宝船是靠风帆和海流航行的！" },
+        { t: "。最后郑和一路向西最远到达了", bug: false },
+        { t: "火星和月球表面", bug: true, fix: "漏洞 3 抓到了！郑和船队最远抵达了【红海沿岸和非洲东海岸】，飞向太空是现代中国航天的任务！" },
+        { t: "！", bug: false }
+      ]
+    }
+  ];
+
+  var curCase = 0, caughtMap = {};
+
+  function renderBugCase(idx) {
+    curCase = idx;
+    caughtMap = {};
+    var cs = CASES[idx];
+    document.getElementById("bugProg").textContent = "已抓出漏洞：0 / 3";
+    document.getElementById("bugHint").textContent = "";
+    document.getElementById("bugLog").innerHTML = "";
+
+    var doc = document.getElementById("aiDoc");
+    doc.innerHTML = "";
+    cs.segments.forEach(function (seg, i) {
+      if (!seg.bug && !seg.okNote) {
+        doc.appendChild(document.createTextNode(seg.t));
+      } else {
+        var sp = document.createElement("span");
+        sp.className = "claim-span";
+        sp.textContent = seg.t;
+        sp.addEventListener("click", function () {
+          if (seg.bug) {
+            if (!caughtMap[i]) {
+              caughtMap[i] = true;
+              sp.classList.add("caught");
+              NemoCore.fanfare();
+              var cnt = Object.keys(caughtMap).length;
+              document.getElementById("bugProg").textContent = "已抓出漏洞：" + cnt + " / 3" + (cnt === 3 ? " 🎉 全部抓获！" : "");
+              document.getElementById("bugHint").textContent = "✅ 火眼金睛！抓到一个 AI 编造的漏洞！";
+              var card = document.createElement("div");
+              card.className = "bug-card";
+              card.textContent = "🛠️ " + seg.fix;
+              document.getElementById("bugLog").appendChild(card);
+              if (cnt === 3) {
+                NemoCore.awardMedal("mod_g", "🐛 AI 时代真相抓虫官勋章");
+              }
+            }
+          } else {
+            sp.classList.add("truth-ok");
+            NemoCore.tone(420, 0.08);
+            document.getElementById("bugHint").textContent = "💡 " + seg.okNote + " 再找找真正不对劲的地方！";
+          }
+        });
+        doc.appendChild(sp);
+      }
+    });
+  }
+
+  document.querySelectorAll("[data-case]").forEach(function (b) {
+    b.addEventListener("click", function () { renderBugCase(parseInt(b.getAttribute("data-case"), 10)); });
+  });
+
+  // ===== PANE 2: ANCIENT TECH READER =====
+  var ARTICLES = [
+    {
+      title: "⛵ 600 年前的“海上超级舰队”：郑和宝船与指南针",
+      img: "assets/images/zhenghe_compass.jpg",
+      cap: "明朝郑和宝船与古代司南（指南针前身）",
+      paras: [
+        "你知道吗？早在 600 多年前的明朝，中国就拥有一支震动世界的超级远洋舰队——由郑和率领的“下西洋”船队！一次出航就有上百艘木船、两万多名水手，就像古代的“海上航母战斗群”。",
+        "当时的大海茫茫无边，没有 GPS 也没有福建舰上的雷达，水手靠什么不迷路？全靠中国古代四大发明之一的指南针！早在战国时期，古人就用天然磁石磨成勺子做成“司南”；到了宋朝和明朝，水手把磁针放进水碗做成“水罗盘”，再配合观察星星高度的“牵星板”，稳稳穿越了印度洋！"
+      ],
+      talk: "💬 【给爸爸和 NEMO 的延伸话题】：为什么明朝之后的欧洲大航海也离不开中国的指南针？如果让郑和坐上今天的福建舰，他最惊讶的会是哪一项技术？"
+    },
+    {
+      title: "⚓ 从古代“投石机”到福建舰“电磁弹射”：都是 Catapult！",
+      img: "assets/images/fujian_cv18.jpg",
+      cap: "跨越两千年的工程巧合：同一个英语词 catapult",
+      paras: [
+        "在英文里，古代攻城用的巨型木头投石机叫 catapult，而今天中国最先进的福建舰 CV-18 上把几十吨重战斗机瞬间弹上天空的电磁弹射器，竟然也叫 catapult！",
+        "它们的科学原理本质上都是“短时间把巨大的能量集中释放出来，瞬间加速一个很重的物体”。古代靠扭紧的粗绳子或重石头配重（重力势能与弹性势能），而福建舰靠的是超强电流产生的电磁力（直线感应电机），精确到连轻型无人机和重型歼-15 都能平稳弹射！"
+      ],
+      talk: "💬 【给爸爸和 NEMO 的延伸话题】：中国古代三国时期就有“霹雳车”（发石车），曹操在官渡之战用它打败了袁绍的高楼！爸爸可以讲讲官渡之战的故事哦！"
+    },
+    {
+      title: "🐂 三国“木牛流马”、古代投石机与都江堰：古人的超级工程黑科技！",
+      img: "assets/images/ancient_inventions.jpg",
+      cap: "古代中国工程黑科技全景：木牛流马 + 重力投石机 + 都江堰水利",
+      paras: [
+        "三国时期，蜀国军师诸葛亮要带兵翻越险峻的秦岭栈道去北伐，最大难题不是打仗，而是“粮食怎么运上山”。于是他发明了神秘的“木牛流马”——用精巧木齿轮与杠杆造出的省力运粮机关车！",
+        "再看右边这架古代重力投石机（catapult）和远处不筑大坝就能自动分水灌溉千年的都江堰！一千八百年后的今天，工程师造出履带挖掘机和福建舰电磁弹射器，不管古代还是现代，伟大的工程师做的都是同一件事：用科学原理解决现实世界的大难题！"
+      ],
+      talk: "💬 【给爸爸和 NEMO 的延伸话题】：仔细看左边这幅全景大图，找出图里的 3 大古代中国工程奇迹（木牛流马、重力投石机、都江堰竹笼鱼嘴与水车），NEMO 最想亲手用乐高拼出哪一个？"
+    }
+  ];
+
+  function renderArticle(idx) {
+    var a = ARTICLES[idx];
+    document.getElementById("histTitle").textContent = a.title;
+    document.getElementById("histImg").src = a.img;
+    document.getElementById("histCap").textContent = a.cap;
+    document.getElementById("histBody").innerHTML = a.paras.map(function (p) {
+      return '<p class="story-p">' + p + '</p>';
+    }).join("");
+    document.getElementById("histTalk").textContent = a.talk;
+  }
+  document.querySelectorAll("[data-art]").forEach(function (b) {
+    b.addEventListener("click", function () { renderArticle(parseInt(b.getAttribute("data-art"), 10)); });
+  });
+
+  // ===== PANE 3: STORY ANCHOR =====
+  var pick = {
+    hero: "明朝航海家郑和",
+    gear: "福建舰 CV-18 电磁弹射器",
+    prob: "大雾笼罩大海、找不到航向"
+  };
+
+  function renderScript() {
+    document.getElementById("anchorScript").innerHTML =
+      '<div><strong>① 首先（背景）：</strong>今天我要讲一个超燃的穿越故事！主角是【<span style="color:#B45309;">' + pick.hero + '</span>】，他手里竟然多了一件来自未来的黑科技——【<span style="color:#1D4ED8;">' + pick.gear + '</span>】！</div>' +
+      '<div style="margin-top:8px;"><strong>② 突然（危机）：</strong>正准备出发时，突然遇到了大麻烦：【<span style="color:#DC2626;">' + pick.prob + '</span>】！所有人都急得团团转！</div>' +
+      '<div style="margin-top:8px;"><strong>③ 最后（你的创意结局！）：</strong>请 NEMO 自己发挥想象力讲下去——<strong>主角是怎么开动脑筋、用这件装备化解危机的？</strong></div>';
+  }
+
+  document.querySelectorAll(".p-opt").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var g = btn.getAttribute("data-g");
+      pick[g] = btn.getAttribute("data-v");
+      document.querySelectorAll('.p-opt[data-g="' + g + '"]').forEach(function (x) { x.classList.remove("selected"); });
+      btn.classList.add("selected");
+      NemoCore.tone(540, 0.07);
+      renderScript();
+    });
+  });
+
+  document.getElementById("btnAnchorDone").addEventListener("click", function () {
+    NemoCore.fanfare();
+    NemoCore.awardMedal("mod_g", "🎙️ 历史思辨小主播勋章");
+    NemoCore.toast("👏 太棒了！能把故事讲清楚，就是顶级的语文表达力！");
+  });
+
+  renderBugCase(0);
+  renderArticle(0);
+  renderScript();
+})();
+</script>
+</body>
+</html>

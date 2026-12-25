@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语套组 4 · 超级词根与拼读造词工厂 | NEMO 基地</title>
+<link rel="stylesheet" href="nemo_theme.css">
+<style>
+  .mode-bar { display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+  .m-tab {
+    flex: 1;
+    min-width: 240px;
+    background: #FFFFFF;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 18px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .m-tab.active { background: var(--purple-soft); border-color: var(--purple); }
+  .m-tab strong { display: block; font-size: 18px; color: var(--navy); }
+  .m-tab span { font-size: 14px; color: var(--muted); }
+
+  .factory-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+  @media (max-width: 900px) { .factory-grid { grid-template-columns: 1fr; } }
+
+  .part-col {
+    background: #F8FAFC;
+    border: 2px solid #DCE5F2;
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .part-col h3 { font-size: 17px; color: var(--navy); margin-bottom: 12px; text-align: center; }
+
+  .lego-btn {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    border: 2px solid #CBD5E1;
+    background: #FFFFFF;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .lego-btn:hover { border-color: var(--purple); background: #FAF5FF; }
+  .lego-btn.selected { background: var(--purple); color: #FFFFFF; border-color: var(--purple); }
+  .lego-btn .l-en { font-size: 22px; font-weight: 900; display: block; }
+  .lego-btn .l-cn { font-size: 14px; opacity: 0.85; }
+
+  .forge-chamber {
+    background: linear-gradient(180deg, #FAF5FF 0%, #FFFFFF 100%);
+    border: 2.5px solid #C4B5FD;
+    border-radius: 18px;
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .eq-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 26px;
+    font-weight: 900;
+  }
+  .slot-box {
+    min-width: 112px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2.5px dashed #A78BFA;
+    background: #FFFFFF;
+    color: var(--purple);
+  }
+  .slot-box.filled { border-style: solid; background: #EDE9FE; }
+
+  .result-box {
+    width: 100%;
+    background: #FFFFFF;
+    border: 2px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 16px;
+    min-height: 150px;
+  }
+  .result-box.hit { border-color: #4ADE80; background: #F0FDF4; }
+
+  .dex-grid {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 820px) { .dex-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .dex-item {
+    background: #F8FAFC;
+    border: 1.5px dashed #CBD5E1;
+    border-radius: 12px;
+    padding: 11px;
+    text-align: center;
+    font-size: 15px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .dex-item.unlocked {
+    background: var(--green-soft);
+    border: 1.5px solid #86EFAC;
+    color: var(--navy);
+    font-weight: 800;
+  }
+
+  /* Phonics Wheel */
+  .phonics-wrap { display: none; }
+  .phonics-wrap.active { display: block; }
+  .rhyme-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 16px 0; }
+  .onset-btn {
+    min-width: 68px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 2px solid #93C5FD;
+    background: #FFFFFF;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--navy);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .onset-btn:hover, .onset-btn.active { background: var(--sky); color: #FFF; border-color: var(--sky); }
+</style>
+</head>
+<body>
+
+<header class="nemo-topbar theme-purple">
+  <div class="top-left">
+    <a class="nav-pill-btn" href="../NEMO_学习基地.html">← 返回基地</a>
+    <a class="nav-pill-btn vocab-link" href="00_单词总库与闪卡连线中心.html">📚 单词本 (<span class="js-vocab-count">0</span>)</a>
+    <div class="top-title">⚙️ 英语套组 4：超级词根与自然拼读造词工厂</div>
+  </div>
+  <div class="top-controls">
+    <div class="ctrl-group">
+      <button class="ctrl-btn" data-rate="0.72">慢速</button>
+      <button class="ctrl-btn" data-rate="0.88">舒适</button>
+      <button class="ctrl-btn" data-rate="1.0">标准</button>
+    </div>
+    <div class="ctrl-group">
+      <button class="ctrl-btn" data-lang="en-GB">英音 UK</button>
+      <button class="ctrl-btn" data-lang="en-US">美音 US</button>
+    </div>
+    <div class="timer-pill" id="timerPill">👁️ 护眼 00:00 / 15:00</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="mode-bar">
+    <button class="m-tab active" data-mode="root">
+      <strong>🔧 车间 1：乐高词根造词机（未来托福超强记忆法！）</strong>
+      <span>左边选前缀 + 右边选词根，像造机器一样拼出 8 个酷炫长单词！</span>
+    </button>
+    <button class="m-tab" data-mode="phonics">
+      <strong>🎵 车间 2：自然拼读押韵发射台（见词能读！）</strong>
+      <span>换一个声母零件，瞬间读出整个押韵单词家族（-ight / -ing / -ack / -oom）！</span>
+    </button>
+  </div>
+
+  <!-- WORKSHOP 1: ROOT LEGO FACTORY -->
+  <section class="panel" id="rootWorkshop">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+      <h2 style="font-size:21px; color:var(--navy);">🔧 把【前缀零件】和【核心零件】拼在一起，点亮 8 个隐藏高科技单词！</h2>
+      <strong id="dexCounter" style="color:var(--purple); font-size:16px;">已造出：0 / 8 词</strong>
+    </div>
+
+    <div class="factory-grid">
+      <div class="part-col">
+        <h3>① 选一个前缀（方向/特点）</h3>
+        <div id="prefixCol"></div>
+      </div>
+
+      <div class="forge-chamber">
+        <div style="font-size:15px; font-weight:800; color:var(--purple);">⚡ 单词装配反应炉</div>
+        <div class="eq-display">
+          <span class="slot-box" id="slotPre">选左边</span>
+          <span>+</span>
+          <span class="slot-box" id="slotRoot">选右边</span>
+        </div>
+        <button class="btn-primary purple" id="btnForge" type="button" style="font-size:18px; padding:13px 26px;">⚡ 启动拼装！</button>
+        <div class="result-box" id="forgeResult">
+          <div style="color:var(--muted); font-size:16px; margin-top:24px;">👈 先在左边点一个前缀，再在右边点一个词根，然后点“启动拼装”试试看！<br>提示：比如 <strong>sub-（在下面）+ marine（大海）</strong> 会造出什么军舰？</div>
+        </div>
+      </div>
+
+      <div class="part-col">
+        <h3>② 选一个核心词根（本体）</h3>
+        <div id="rootCol"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px; font-size:16px; font-weight:800; color:var(--navy);">📦 已解锁高科技单词图鉴（点已解锁卡片随时听发音！）：</div>
+    <div class="dex-grid" id="dexGrid"></div>
+  </section>
+
+  <!-- WORKSHOP 2: PHONICS FAMILY LAUNCHER -->
+  <section class="panel phonics-wrap" id="phonicsWorkshop">
+    <h2 style="font-size:22px; color:var(--navy); margin-bottom:10px;">🎵 自然拼读押韵发射台（掌握 1 个结尾，秒读 1 排词！）</h2>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;" id="familyBtns"></div>
+
+    <div style="background:#F4F9FD; border:2px solid #BFDBFE; border-radius:18px; padding:24px; text-align:center;">
+      <div style="font-size:16px; color:var(--muted); margin-bottom:10px;">点击下面的开头字母，自动发射拼合出完整英语单词并朗读！</div>
+      <div class="rhyme-row" id="onsetRow"></div>
+      <div style="margin:20px 0;">
+        <span id="phWordBig" style="font-size:56px; font-weight:900; color:var(--navy); letter-spacing:2px;">fl<span style="color:var(--sky);">ight</span></span>
+      </div>
+      <div id="phWordCn" style="font-size:24px; font-weight:800; color:var(--gold); margin-bottom:12px;">飞行（flight deck 飞行甲板！）</div>
+      <button class="btn-primary" id="phSpeakBtn" type="button">🔊 再听一遍拼读</button>
+    </div>
+  </section>
+
+  <div id="ratingHost"></div>
+</div>
+
+<script src="nemo_core.js"></script>
+<script>
+(function () {
+  NemoCore.initTopControls();
+  NemoCore.mountRatingWidget("ratingHost", "mod_e");
+
+  var PREFIXES = [
+    { id:"sub", label:"sub-", cn:"在下面 / 潜入" },
+    { id:"tele", label:"tele-", cn:"远距离" },
+    { id:"auto", label:"auto-", cn:"自动 / 自己" },
+    { id:"micro", label:"micro-", cn:"极小 / 微观" },
+    { id:"astro", label:"astro-", cn:"星星 / 太空" },
+    { id:"super", label:"super-", cn:"超级 / 超越" }
+  ];
+
+  var ROOTS = [
+    { id:"marine", label:"marine", cn:"大海 / 海洋" },
+    { id:"way", label:"way", cn:"道路" },
+    { id:"scope", label:"scope", cn:"看 / 观察镜" },
+    { id:"phone", label:"phone", cn:"声音" },
+    { id:"pilot", label:"pilot", cn:"飞行员" },
+    { id:"mobile", label:"mobile", cn:"能移动的车" },
+    { id:"naut", label:"naut", cn:"水手 / 航行者" },
+    { id:"sonic", label:"sonic", cn:"声音 / 音速" }
+  ];
+
+  var RECIPES = {
+    "sub+marine": { word:"submarine", cn:"潜水艇 🚤", tip:"sub(下面) + marine(大海) = 潜入海底深处的潜水艇！", ex:"A submarine dives deep under the ocean." },
+    "sub+way": { word:"subway", cn:"地铁 🚇", tip:"sub(下面) + way(道路) = 修在地底下的上海地铁！", ex:"We take the subway in Shanghai." },
+    "tele+scope": { word:"telescope", cn:"望远镜 🔭", tip:"tele(遥远) + scope(看) = 看向遥远星空的望远镜！", ex:"Nemo sees craters on the moon with a telescope." },
+    "tele+phone": { word:"telephone", cn:"电话 ☎️", tip:"tele(遥远) + phone(声音) = 把声音传到远方的电话！", ex:"The telephone carries your voice far away." },
+    "auto+pilot": { word:"autopilot", cn:"自动驾驶仪 ✈️", tip:"auto(自动) + pilot(飞行员) = 飞机自己开自己的自动驾驶！", ex:"Modern jets use smart autopilot systems." },
+    "auto+mobile": { word:"automobile", cn:"汽车 🚗", tip:"auto(自己) + mobile(能移动) = 不用马拉、自己跑的汽车！", ex:"An automobile has four wheels and an engine." },
+    "micro+scope": { word:"microscope", cn:"显微镜 🔬", tip:"micro(极小) + scope(看) = 看细菌和细胞用的显微镜！", ex:"Scientists watch tiny cells with a microscope." },
+    "astro+naut": { word:"astronaut", cn:"宇航员 👨‍🚀", tip:"astro(星星) + naut(水手) = 在浩瀚星海里航行的水手！", ex:"Chinese astronauts live on Tiangong station." },
+    "super+sonic": { word:"supersonic", cn:"超音速的 ⚡", tip:"super(超越) + sonic(音速) = 像歼-20 一样飞得比声音还快！", ex:"The J-20 is a supersonic stealth fighter!" }
+  };
+
+  var selPre = null, selRoot = null;
+  var unlocked = {};
+  var targetKeys = Object.keys(RECIPES);
+
+  function renderParts() {
+    var pc = document.getElementById("prefixCol");
+    pc.innerHTML = "";
+    PREFIXES.forEach(function (p) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "lego-btn" + (selPre === p.id ? " selected" : "");
+      b.innerHTML = '<span class="l-en">' + p.label + '</span><span class="l-cn">' + p.cn + '</span>';
+      b.addEventListener("click", function () {
+        selPre = p.id;
+        NemoCore.tone(480, 0.06);
+        document.getElementById("slotPre").textContent = p.label;
+        document.getElementById("slotPre").classList.add("filled");
+        renderParts();
+      });
+      pc.appendChild(b);
+    });
+
+    var rc = document.getElementById("rootCol");
+    rc.innerHTML = "";
+    ROOTS.forEach(function (r) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "lego-btn" + (selRoot === r.id ? " selected" : "");
+      b.innerHTML = '<span class="l-en">' + r.label + '</span><span class="l-cn">' + r.cn + '</span>';
+      b.addEventListener("click", function () {
+        selRoot = r.id;
+        NemoCore.tone(560, 0.06);
+        document.getElementById("slotRoot").textContent = r.label;
+        document.getElementById("slotRoot").classList.add("filled");
+        renderParts();
+      });
+      rc.appendChild(b);
+    });
+  }
+
+  function renderDex() {
+    var cnt = Object.keys(unlocked).length;
+    document.getElementById("dexCounter").textContent = "已造出：" + cnt + " / " + targetKeys.length + " 词";
+    var g = document.getElementById("dexGrid");
+    g.innerHTML = "";
+    targetKeys.forEach(function (k) {
+      var rec = RECIPES[k];
+      var d = document.createElement("div");
+      d.className = "dex-item" + (unlocked[k] ? " unlocked" : "");
+      if (unlocked[k]) {
+        d.innerHTML = '<div style="font-size:19px;">🔊 ' + rec.word + '</div><div style="font-size:14px; color:#13795B;">' + rec.cn + '</div>';
+        d.addEventListener("click", function () { NemoCore.speak(rec.word); });
+      } else {
+        var hint = k.split("+")[0] + "- + ???";
+        d.innerHTML = '<div>🔒 待拼装</div><div style="font-size:13px;">线索：' + hint + '</div>';
+      }
+      g.appendChild(d);
+    });
+    if (cnt >= 5) NemoCore.awardMedal("mod_e", "⚙️ 超级词根架构师勋章");
+  }
+
+  document.getElementById("btnForge").addEventListener("click", function () {
+    var box = document.getElementById("forgeResult");
+    if (!selPre || !selRoot) {
+      box.className = "result-box";
+      box.innerHTML = '<div style="color:#B45309; font-weight:700; margin-top:28px;">请先在左边选一个前缀，右边选一个词根，再启动拼装哦！</div>';
+      return;
+    }
+    var key = selPre + "+" + selRoot;
+    var hit = RECIPES[key];
+    if (hit) {
+      unlocked[key] = true;
+      NemoCore.fanfare();
+      NemoCore.speak(hit.word);
+      NemoCore.recordWord({ word: hit.word, cn: hit.cn, tip: hit.tip, example: hit.ex, cat: "词根工厂", force: true });
+      box.className = "result-box hit";
+      box.innerHTML =
+        '<div style="font-size:34px; font-weight:900; color:#16325C;">✨ ' + hit.word + '</div>' +
+        '<div style="font-size:22px; font-weight:800; color:#13795B; margin:4px 0;">' + hit.cn + '</div>' +
+        '<div style="font-size:15px; color:#334155; margin-top:6px;">💡 ' + hit.tip + '</div>' +
+        '<div style="font-size:14.5px; color:#1E40AF; margin-top:6px; font-weight:700;">例句：' + hit.ex + '</div>';
+      renderDex();
+    } else {
+      NemoCore.tone(240, 0.14, "sawtooth");
+      box.className = "result-box";
+      box.innerHTML = '<div style="font-size:20px; font-weight:800; color:#B91C1C; margin-top:16px;">🤔 ' + selPre + selRoot + ' 不是常见词哦！</div>' +
+        '<div style="font-size:15px; color:#52637A; margin-top:8px;">想一想意思搭不搭：比如 <strong>' + selPre + '-</strong> 跟右边哪一个词根合起来最合理？（偷偷看下方图鉴线索！）</div>';
+    }
+  });
+
+  // ===== Workshop 2: Phonics Families =====
+  var FAMILIES = [
+    {
+      ending: "ight", label: "-ight 家族 (读 /aɪt/)",
+      words: [
+        { on:"fl", w:"flight", cn:"飞行（flight deck 飞行甲板）" },
+        { on:"l", w:"light", cn:"灯光 / 手电筒 flashlight" },
+        { on:"n", w:"night", cn:"夜晚" },
+        { on:"br", w:"bright", cn:"明亮的" },
+        { on:"f", w:"fight", cn:"战斗（fighter 战斗机！）" },
+        { on:"r", w:"right", cn:"右边 / 正确" }
+      ]
+    },
+    {
+      ending: "ing", label: "-ing 家族 (读 /ɪŋ/)",
+      words: [
+        { on:"w", w:"wing", cn:"机翼 / 翅膀" },
+        { on:"k", w:"king", cn:"国王" },
+        { on:"r", w:"ring", cn:"圆环 / 铃响" },
+        { on:"s", w:"sing", cn:"唱歌" },
+        { on:"br", w:"bring", cn:"带来" }
+      ]
+    },
+    {
+      ending: "ack", label: "-ack 家族 (读 /æk/)",
+      words: [
+        { on:"tr", w:"track", cn:"履带 / 轨道" },
+        { on:"bl", w:"black", cn:"黑色" },
+        { on:"b", w:"back", cn:"后面 / 返回" },
+        { on:"sn", w:"snack", cn:"小零食（海鸥最爱！）" },
+        { on:"p", w:"pack", cn:"打包 / 背包" }
+      ]
+    },
+    {
+      ending: "oom", label: "-oom 家族 (读 /uːm/)",
+      words: [
+        { on:"b", w:"boom", cn:"机械大臂 / 轰隆" },
+        { on:"r", w:"room", cn:"舱室 / 房间" },
+        { on:"z", w:"zoom", cn:"嗖地疾飞！" },
+        { on:"br", w:"broom", cn:"扫帚" }
+      ]
+    }
+  ];
+
+  var curFamIdx = 0, curPhWord = FAMILIES[0].words[0];
+
+  function renderPhonics() {
+    var fb = document.getElementById("familyBtns");
+    fb.innerHTML = "";
+    FAMILIES.forEach(function (f, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn-outline";
+      if (i === curFamIdx) { b.style.background = "#16325C"; b.style.color = "#FFF"; b.style.borderColor = "#16325C"; }
+      b.textContent = f.label;
+      b.addEventListener("click", function () {
+        curFamIdx = i;
+        curPhWord = f.words[0];
+        renderPhonics();
+      });
+      fb.appendChild(b);
+    });
+
+    var fam = FAMILIES[curFamIdx];
+    var row = document.getElementById("onsetRow");
+    row.innerHTML = "";
+    fam.words.forEach(function (item) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "onset-btn" + (curPhWord.w === item.w ? " active" : "");
+      b.textContent = item.on + "-";
+      b.addEventListener("click", function () {
+        curPhWord = item;
+        NemoCore.tone(560, 0.07);
+        NemoCore.speak(item.w);
+        NemoCore.recordWord({ word: item.w, cn: item.cn, tip: "自然拼读 -" + fam.ending + " 家族", cat: "词根工厂" }, true);
+        renderPhonics();
+      });
+      row.appendChild(b);
+    });
+
+    document.getElementById("phWordBig").innerHTML = curPhWord.on + '<span style="color:var(--sky);">' + fam.ending + '</span>';
+    document.getElementById("phWordCn").textContent = curPhWord.cn;
+  }
+
+  document.getElementById("phSpeakBtn").addEventListener("click", function () { NemoCore.speak(curPhWord.w); });
+
+  document.querySelectorAll(".m-tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      document.querySelectorAll(".m-tab").forEach(function (x) { x.classList.remove("active"); });
+      t.classList.add("active");
+      var m = t.getAttribute("data-mode");
+      document.getElementById("rootWorkshop").style.display = m === "root" ? "block" : "none";
+      document.getElementById("phonicsWorkshop").classList.toggle("active", m === "phonics");
+    });
+  });
+
+  renderParts();
+  renderDex();
+  renderPhonics();
+})();
+</script>
+</body>
+</html>

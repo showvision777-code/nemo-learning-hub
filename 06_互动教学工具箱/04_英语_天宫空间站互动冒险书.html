@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语套组 3 · 天宫空间站互动冒险书 | NEMO 基地</title>
+<link rel="stylesheet" href="nemo_theme.css">
+<style>
+  .adv-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+  @media (max-width: 960px) { .adv-grid { grid-template-columns: 1fr; } }
+
+  .scene-badge-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ending-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .end-pill {
+    font-size: 13px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #F1F5F9;
+    color: var(--muted);
+  }
+  .end-pill.got { background: var(--green-soft); color: var(--green); }
+
+  .dict-bar {
+    background: #FFFBF2;
+    border: 2px solid #F0C475;
+    border-radius: 14px;
+    padding: 12px 15px;
+    margin-bottom: 14px;
+    min-height: 58px;
+    font-size: 16px;
+  }
+
+  .story-box {
+    background: #F6F9FE;
+    border: 1.5px solid #C8DCF6;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+
+  .choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .adv-choice {
+    background: #FFFFFF;
+    border: 2px solid #BFDBFE;
+    border-radius: 16px;
+    padding: 16px 18px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.18s;
+  }
+  .adv-choice:hover {
+    border-color: var(--sky);
+    background: #EBF3FF;
+    transform: translateX(4px);
+  }
+  .adv-choice .ac-en { font-size: 19px; font-weight: 800; color: var(--navy); display: block; }
+  .adv-choice .ac-cn { font-size: 14.5px; color: var(--muted); margin-top: 4px; display: block; }
+
+  .courage-note {
+    margin-top: 14px;
+    background: #F0FDF4;
+    border-left: 5px solid var(--green);
+    padding: 12px 15px;
+    border-radius: 0 12px 12px 0;
+    font-size: 15.5px;
+    color: #065F46;
+  }
+</style>
+</head>
+<body>
+
+<header class="nemo-topbar theme-space">
+  <div class="top-left">
+    <a class="nav-pill-btn" href="../NEMO_学习基地.html">← 返回基地</a>
+    <a class="nav-pill-btn vocab-link" href="00_单词总库与闪卡连线中心.html">📚 单词本 (<span class="js-vocab-count">0</span>)</a>
+    <div class="top-title">🛰️ 英语套组 3：《天宫空间站大冒险》由你决定剧情走向！</div>
+  </div>
+  <div class="top-controls">
+    <div class="ctrl-group">
+      <button class="ctrl-btn" data-rate="0.72">慢速</button>
+      <button class="ctrl-btn" data-rate="0.88">舒适</button>
+      <button class="ctrl-btn" data-rate="1.0">标准</button>
+    </div>
+    <div class="ctrl-group">
+      <button class="ctrl-btn" data-lang="en-GB">英音 UK</button>
+      <button class="ctrl-btn" data-lang="en-US">美音 US</button>
+    </div>
+    <div class="timer-pill" id="timerPill">👁️ 护眼 00:00 / 15:00</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="adv-grid">
+    <!-- Left Visual Stage -->
+    <div class="panel">
+      <div class="scene-badge-row">
+        <h2 id="sceneTitle" style="font-size:21px; color:var(--navy);">序幕：欢迎来到天宫空间站！</h2>
+        <div class="ending-pills" id="endingPills">
+          <span class="end-pill" id="ep-1">🏅 结局1：电力英雄</span>
+          <span class="end-pill" id="ep-2">🔦 结局2：勇敢探秘者</span>
+          <span class="end-pill" id="ep-3">🚀 结局3：太空神射手</span>
+        </div>
+      </div>
+
+      <div class="art-stage">
+        <img id="sceneImg" src="assets/images/tiangong_station.jpg" alt="中国天宫空间站高清插画">
+        <div class="art-caption" id="sceneCap">🛰️ 中国天宫空间站 · 距地球 400 公里轨道</div>
+      </div>
+
+      <div class="courage-note" id="sceneTip">
+        💡 <strong>全新玩法（互动选择冒险书）</strong>：每次选择不同的英文行动，都会走向完全不同的故事！一共有 <strong>3 个隐藏结局</strong>，看看你能集齐几个！
+      </div>
+    </div>
+
+    <!-- Right Story & Branch Choices -->
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-primary" id="btnReadScene" type="button">🔊 朗读这一段</button>
+          <button class="btn-outline" id="btnToggleSceneCn" type="button">👀 显示/隐藏中文</button>
+        </div>
+        <button class="btn-outline" id="btnRestartStory" type="button">🔄 回到开头重选</button>
+      </div>
+
+      <div class="dict-bar" id="dictBar">
+        👆 <strong>点词即译</strong>：故事里任何一个英语单词点一下就出中文 + 读音，还会自动收录进你的闪卡单词本！
+      </div>
+
+      <div class="story-box">
+        <div class="token-line" id="storyTokens"></div>
+        <div id="storyCn" style="display:none; margin-top:10px; padding-top:8px; border-top:1px dashed #93C5FD; font-size:15.5px; color:#334155;"></div>
+      </div>
+
+      <div style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:10px;" id="choicePrompt">👉 NEMO 宇航员，你决定怎么做？（点选项进入下一幕）</div>
+      <div class="choice-list" id="choiceList"></div>
+    </div>
+  </div>
+
+  <div id="ratingHost"></div>
+</div>
+
+<script src="nemo_core.js"></script>
+<script>
+(function () {
+  NemoCore.initTopControls();
+  NemoCore.mountRatingWidget("ratingHost", "mod_d");
+
+  var DICT = {
+    "welcome": ["欢迎", "感叹词"], "astronaut": ["宇航员", "astro(星星)+naut(水手)"],
+    "nemo": ["NEMO", "名字"], "you": ["你", "代词"], "are": ["是", "be动词"],
+    "on": ["在……上", "介词"], "china's": ["中国的", "所有格"], "tiangong": ["天宫空间站", "专有名词"],
+    "space": ["太空", "名词"], "station": ["空间站/站点", "名词"], "high": ["高高地", "副词"],
+    "above": ["在……上方", "介词"], "blue": ["蓝色的", "形容词"], "earth": ["地球", "名词"],
+    "beep": ["哔哔！(警报声)", "拟声词"], "suddenly": ["突然", "副词"], "two": ["两个", "数词"],
+    "alerts": ["警报(复数)", "alert+s"], "flash": ["闪烁", "动词"], "screen": ["屏幕", "名词"],
+    "one": ["一个", "数词"], "solar": ["太阳的", "形容词"], "panel": ["电池板/面板", "名词"],
+    "needs": ["需要", "三单：need+s"], "repair": ["修理", "名词/动词"], "and": ["和", "连词"],
+    "a": ["一个", "冠词"], "dark": ["黑黑的/暗的", "形容词"], "storage": ["储藏/储存", "名词"],
+    "room": ["舱室/房间", "名词"], "makes": ["发出", "三单：make+s"], "funny": ["奇怪又好笑的", "形容词"],
+    "knocking": ["敲击的", "动词ing"], "sound": ["声音", "名词"], "put": ["穿上(put on)", "动词"],
+    "white": ["白色的", "形容词"], "spacesuit": ["宇航服", "space+suit"], "float": ["漂浮", "动词"],
+    "outside": ["在外面", "副词"], "with": ["带着/用", "介词"], "robotic": ["机械的/机器人的", "形容词"],
+    "arm": ["机械臂/手臂", "名词"], "bright": ["明亮的", "形容词"], "sunlight": ["阳光", "sun+light"],
+    "shines": ["照耀", "三单：shine+s"], "golden": ["金色的", "形容词"], "wings": ["机翼/电池翼", "wing+s"],
+    "look": ["看", "动词"], "loose": ["松掉的", "形容词"], "wire": ["电线", "名词"],
+    "is": ["是", "be动词"], "floating": ["正在漂浮", "float+ing"], "near": ["在……附近", "介词"],
+    "small": ["小小的", "形容词"], "spacecraft": ["宇宙飞船", "space+craft"],
+    "tiny": ["微小的", "形容词"], "meteor": ["小陨石", "名词"], "flies": ["飞来", "fly三单→flies"],
+    "past": ["经过", "介词"], "window": ["窗户", "名词"], "brave": ["勇敢的", "形容词"],
+    "turn": ["打开(turn on)", "动词"], "strong": ["强力的", "形容词"], "flashlight": ["手电筒", "flash+light"],
+    "step": ["迈步/飘进", "动词"], "into": ["进入", "介词"], "calmly": ["冷静地", "副词"],
+    "when": ["当……时候", "连词"], "light": ["灯光", "名词"], "turns": ["照亮/打开", "三单"],
+    "laugh": ["大笑", "动词"], "it": ["它", "代词"], "no": ["没有", "副词"],
+    "monster": ["怪物", "名词"], "just": ["只是", "副词"], "floating": ["漂浮着的", "形容词"],
+    "wrench": ["扳手", "名词"], "bumping": ["轻轻碰撞", "bump+ing"], "wall": ["墙壁", "名词"],
+    "because": ["因为", "连词"], "zero": ["零", "数词"], "gravity": ["重力(zero gravity=失重!)", "名词"],
+    "amazing": ["太了不起的", "形容词"], "connected": ["接好了", "过去式：connect+ed"],
+    "power": ["电力/能量", "名词"], "jumps": ["跃升", "三单：jump+s"], "back": ["回到", "副词"],
+    "to": ["到", "介词"], "100%": ["百分之百", "数字"],
+    "control": ["控制中心", "名词"], "cheers": ["欢呼", "三单：cheer+s"], "for": ["为……", "介词"],
+    "hero": ["英雄", "名词"], "used": ["使用了", "use过去式"], "smart": ["聪明的", "形容词"],
+    "radar": ["雷达", "名词"], "shield": ["护盾", "名词"], "guided": ["引导了", "guide过去式"],
+    "shenzhou": ["神舟飞船", "专有名词"], "safely": ["安全地", "副词"], "dock": ["对接", "动词"],
+    "your": ["你的", "代词"], "courage": ["勇气", "名词"], "beat": ["战胜了", "beat过去式"],
+    "fear": ["害怕/恐惧", "名词"], "of": ["的", "介词"], "darkness": ["黑暗", "dark+ness"],
+    "found": ["找到了", "find过去式"], "lost": ["丢失的", "形容词"], "tool": ["工具", "名词"],
+    "the": ["这个/那个", "冠词"], "made": ["使/让", "make过去式"], "safe": ["安全的", "形容词"],
+    "quiet": ["安静的", "形容词"], "again": ["再次/又", "副词"], "great": ["绝佳的/很棒的", "形容词"],
+    "choice": ["选择", "名词"]
+  };
+
+  var SCENES = {
+    start: {
+      title: "序幕：天宫空间站双警报！",
+      img: "assets/images/tiangong_station.jpg",
+      cap: "🛰️ 中国天宫空间站 · 400公里轨道",
+      en: "Welcome, Astronaut Nemo! You are on China's Tiangong space station high above the blue earth. Beep! Beep! Suddenly, two alerts flash on the screen: one solar panel needs repair, and a dark storage room makes a funny knocking sound!",
+      cn: "欢迎你，NEMO 宇航员！你正在蓝色地球高空的中国天宫空间站上。哔哔！突然屏幕闪起两个警报：一块太阳能电池板需要修理，而且黑黑的储藏舱里发出了奇怪的敲击声！",
+      tip: "💡 两个神秘任务同时亮起！你会先去太空漫步修电池板，还是打开手电筒去探秘黑黑的储藏舱？",
+      choices: [
+        { en: "A. Put on the white spacesuit and repair the solar panel outside!", cn: "穿上白色宇航服，出舱修理太阳能电池板！", next: "spacewalk" },
+        { en: "B. Turn on a bright flashlight and check the dark storage room!", cn: "打开超亮手电筒，勇敢探查黑暗储藏舱！", next: "darkroom" }
+      ]
+    },
+    spacewalk: {
+      title: "第 2 幕：太空漫步！发现松脱电线与小陨石",
+      img: "assets/images/tiangong_station.jpg",
+      cap: "👨‍🚀 机械臂出舱 · 俯瞰蓝色地球",
+      en: "You float outside with the robotic arm. Bright sunlight shines on the golden wings! Look! A loose wire is floating near the solar panel, and a tiny meteor flies past the Shenzhou spacecraft!",
+      cn: "你乘着机械臂漂浮到舱外。明亮的阳光照在金色的太阳能翼上！快看！一根松掉的电线漂在电池板旁边，同时一颗小陨石飞过了神舟飞船！",
+      tip: "🚀 关键抉择：先接电线恢复全站电力，还是立刻启动雷达保护神舟飞船对接？",
+      choices: [
+        { en: "A. Connect the loose wire fast to save station power!", cn: "立刻接好松掉的电线，拯救空间站电力！", next: "end_power" },
+        { en: "B. Turn on the smart radar shield to guide Shenzhou spacecraft!", cn: "启动智能雷达护盾，引导神舟飞船安全对接！", next: "end_dock" }
+      ]
+    },
+    darkroom: {
+      title: "第 2 幕：勇敢点亮黑暗储藏舱！",
+      img: "assets/images/rocket_launcher.jpg",
+      cap: "🔦 战术手电照亮未知 · 零重力秘密",
+      en: "You are brave! You turn on your strong flashlight and float into the dark storage room calmly. When the bright light turns on, you laugh! It is no monster! It is just a floating wrench bumping the wall because of zero gravity!",
+      cn: "你太勇敢了！你打开强力手电筒，冷静地飘进黑黑的储藏舱。明亮的灯光一亮，你哈哈大笑起来！根本不是什么怪物！只是一把因为太空失重而漂浮撞墙的扳手！",
+      tip: "🌟 太空冷知识：很多听起来吓人的黑夜声音，拿手电筒冷静一看，背后往往都有超有趣的科学原因！",
+      choices: [
+        { en: "Catch the floating wrench and celebrate! (Unlock Courage Ending)", cn: "抓回漂浮的扳手，解锁【勇敢探秘者】结局！", next: "end_courage" }
+      ]
+    },
+    end_power: {
+      endingId: 1,
+      title: "🏅 结局 1 达成：天宫电力英雄！",
+      img: "assets/images/tiangong_station.jpg",
+      cap: "⚡ 电力恢复 100% · 地球指挥中心欢呼！",
+      en: "Amazing! You connected the wire and the solar panel power jumps back to 100%! Earth control cheers for Astronaut Nemo, the space hero!",
+      cn: "太了不起了！你接好了电线，太阳能电池板电力瞬间恢复到 100%！地球控制中心齐声为太空英雄 NEMO 欢呼！",
+      tip: "🎉 太棒了！试试点“回到开头重选”，去探索另外 2 个完全不同的太空结局吧！",
+      choices: [
+        { en: "🔄 Play again to unlock another secret ending!", cn: "回到开头，试试另一条路线解锁新结局！", next: "start" }
+      ]
+    },
+    end_courage: {
+      endingId: 2,
+      title: "🔦 结局 2 达成：无畏的勇敢探秘者！",
+      img: "assets/images/tiangong_station.jpg",
+      cap: "🔦 用手电与科学好奇心战胜未知！",
+      en: "Your courage beat the fear of darkness! You found the lost tool and made the space station safe and quiet again!",
+      cn: "你的勇气战胜了对黑暗的害怕！你找回了丢失的工具，让空间站重新变得安全又安静！",
+      tip: "🏆 爸爸妈妈可以夸夸 NEMO：面对黑漆漆的环境，带上手电筒用科学眼光一照，害怕就变成哈哈大笑啦！",
+      choices: [
+        { en: "🔄 Play again to try the Spacewalk adventure!", cn: "回到开头，去试试太空漫步修电池板！", next: "start" }
+      ]
+    },
+    end_dock: {
+      endingId: 3,
+      title: "🚀 结局 3 达成：太空神舟领航员！",
+      img: "assets/images/rocket_launcher.jpg",
+      cap: "🛸 神舟飞船完美对接天宫！",
+      en: "Great choice! You used the smart radar shield and guided the Shenzhou spacecraft to dock safely with Tiangong!",
+      cn: "绝佳的选择！你启动智能雷达护盾，引导神舟飞船与天宫空间站安全完美对接！",
+      tip: "🎉 恭喜！你用英语亲手指挥了一次太空对接任务！",
+      choices: [
+        { en: "🔄 Play again to collect all 3 endings!", cn: "回到开头，集齐全部 3 个隐藏结局！", next: "start" }
+      ]
+    }
+  };
+
+  var curKey = "start";
+  var unlockedEndings = {};
+  var showCn = false;
+
+  function renderScene(key) {
+    curKey = key;
+    var sc = SCENES[key];
+    document.getElementById("sceneTitle").textContent = sc.title;
+    document.getElementById("sceneImg").src = sc.img;
+    document.getElementById("sceneCap").textContent = sc.cap;
+    document.getElementById("sceneTip").innerHTML = sc.tip;
+
+    if (sc.endingId) {
+      unlockedEndings[sc.endingId] = true;
+      var ep = document.getElementById("ep-" + sc.endingId);
+      if (ep) ep.classList.add("got");
+      NemoCore.fanfare();
+      NemoCore.awardMedal("mod_d", "🛰️ 天宫小宇航员勋章");
+    }
+
+    var tokenBox = document.getElementById("storyTokens");
+    tokenBox.innerHTML = "";
+    sc.en.split(/\s+/).forEach(function (raw) {
+      var clean = raw.replace(/^[.,!?;:"'()]+|[.,!?;:"'()]+$/g, "").toLowerCase();
+      var sp = document.createElement("span");
+      sp.className = "w-token";
+      sp.textContent = raw;
+      sp.addEventListener("click", function () {
+        tokenBox.querySelectorAll(".w-token").forEach(function (x) { x.classList.remove("picked"); });
+        sp.classList.add("picked");
+        NemoCore.speak(clean || raw);
+        var info = DICT[clean];
+        var bar = document.getElementById("dictBar");
+        if (info) {
+          bar.innerHTML = '🔊 <strong style="font-size:20px; color:#16325C;">' + raw.replace(/[.,!?:]/g,'') + '</strong> ＝ <strong style="font-size:19px; color:#B8650B;">' + info[0] + '</strong> <span style="color:#64748B;">（' + info[1] + '）</span>';
+          NemoCore.recordWord({ word: clean, cn: info[0], tip: info[1], example: sc.en, cat: "天宫航天" }, true);
+        } else {
+          bar.innerHTML = '🔊 <strong>' + raw + '</strong>';
+        }
+      });
+      tokenBox.appendChild(sp);
+    });
+
+    var cnEl = document.getElementById("storyCn");
+    cnEl.textContent = "中文：" + sc.cn;
+    cnEl.style.display = showCn ? "block" : "none";
+
+    var cList = document.getElementById("choiceList");
+    cList.innerHTML = "";
+    sc.choices.forEach(function (ch) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "adv-choice";
+      b.innerHTML = '<span class="ac-en">' + ch.en + '</span><span class="ac-cn">' + ch.cn + '</span>';
+      b.addEventListener("click", function () {
+        NemoCore.tone(600, 0.08);
+        renderScene(ch.next);
+      });
+      cList.appendChild(b);
+    });
+  }
+
+  document.getElementById("btnReadScene").addEventListener("click", function () { NemoCore.speak(SCENES[curKey].en); });
+  document.getElementById("btnToggleSceneCn").addEventListener("click", function () {
+    showCn = !showCn;
+    document.getElementById("storyCn").style.display = showCn ? "block" : "none";
+  });
+  document.getElementById("btnRestartStory").addEventListener("click", function () { renderScene("start"); });
+
+  renderScene("start");
+})();
+</script>
+</body>
+</html>

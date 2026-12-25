@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学套组 2 · 舰队空间几何与一笔画工程 | NEMO 基地</title>
+<link rel="stylesheet" href="nemo_theme.css">
+<style>
+  .lab-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+  @media (max-width: 780px) { .lab-tabs { grid-template-columns: 1fr; } }
+  .lab-tab {
+    background: #FFFFFF;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .lab-tab.active { background: var(--green-soft); border-color: var(--green); }
+  .lab-tab strong { display: block; font-size: 17.5px; color: var(--navy); }
+  .lab-tab span { font-size: 13.5px; color: var(--muted); }
+
+  .sec-pane { display: none; }
+  .sec-pane.active { display: block; }
+
+  .euler-wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 880px) { .euler-wrap { grid-template-columns: 1fr; } }
+
+  .svg-board {
+    background: #F4F9FD;
+    border: 2px solid #C8DCF2;
+    border-radius: 16px;
+    padding: 12px;
+  }
+  .svg-board svg { width: 100%; height: auto; display: block; }
+
+  .node-g { cursor: pointer; }
+  .node-g:hover circle { stroke: #D97706; stroke-width: 5; }
+
+  .msg-box { margin-top: 14px; padding: 13px 16px; border-radius: 12px; font-size: 16.5px; font-weight: 700; display: none; }
+  .msg-box.show { display: block; }
+  .msg-box.ok { background: var(--green-soft); color: var(--green-dark); border: 1.5px solid #86EFAC; }
+  .msg-box.err { background: #FEF2F2; color: #B91C1C; border: 1.5px solid #FCA5A5; }
+  .msg-box.info { background: var(--gold-soft); color: #7C4400; border: 1.5px solid #FCD34D; }
+
+  .feynman {
+    margin-top: 16px;
+    background: #FFFBF0;
+    border-left: 5px solid var(--gold);
+    padding: 12px 16px;
+    border-radius: 0 12px 12px 0;
+    font-size: 15.5px;
+    color: #5C4012;
+  }
+
+  .num-grid { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+  .num-btn {
+    min-width: 68px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #FFF;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--navy);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .num-btn:hover { border-color: var(--sky); background: var(--sky-soft); }
+
+  .view-trio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .view-card {
+    background: #FFFFFF;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+  .view-card h4 { font-size: 14.5px; color: var(--navy); margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<header class="nemo-topbar theme-green">
+  <div class="top-left">
+    <a class="nav-pill-btn" href="../NEMO_学习基地.html">← 返回基地</a>
+    <div class="top-title">📐 数学套组 2：舰队空间几何与“一笔画”调度工程</div>
+  </div>
+  <div class="top-controls">
+    <div class="timer-pill" id="timerPill">👁️ 护眼 00:00 / 15:00</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="lab-tabs">
+    <button class="lab-tab active" data-sec="secEuler">
+      <strong>✏️ 实验 1：航母补给“一笔画”（欧拉图论）</strong>
+      <span>亲手连线走遍所有跑道不重复，自己发现奇偶点秘密！</span>
+    </button>
+    <button class="lab-tab" data-sec="secCube">
+      <strong>🧊 实验 2：立体导弹箱三视图（3D 空间）</strong>
+      <span>只看正面、侧面和俯视图，推算藏在后面的积木有几块！</span>
+    </button>
+    <button class="lab-tab" data-sec="secArea">
+      <strong>✂️ 实验 3：装甲板割补面积实验（几何守恒）</strong>
+      <span>动手切一刀拼成长方形，秒懂“不规则图形面积”奥秘！</span>
+    </button>
+  </div>
+
+  <!-- ========== EXPERIMENT 1: EULER PATH ========== -->
+  <section class="panel sec-pane active" id="secEuler">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+      <h2 style="font-size:22px; color:var(--navy);">✏️ 实验 1：航母补给车“一笔画”路线规划</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-outline" data-el="0" id="elBtn0" type="button">第 1 关：小房子甲板（可一笔）</button>
+        <button class="btn-outline" data-el="1" id="elBtn1" type="button">第 2 关：双三角雷达网（可一笔）</button>
+        <button class="btn-outline" data-el="2" id="elBtn2" type="button">第 3 关：哥尼斯堡陷阱（考眼力！）</button>
+      </div>
+    </div>
+
+    <div class="euler-wrap">
+      <div class="svg-board">
+        <svg id="eulerSvg" viewBox="0 0 520 340"></svg>
+      </div>
+
+      <div>
+        <h3 id="eulerTitle" style="font-size:20px; color:var(--navy); margin-bottom:8px;"></h3>
+        <p id="eulerDesc" style="font-size:15.5px; color:var(--muted); margin-bottom:12px;"></p>
+
+        <div style="background:#F8FAFC; border:1.5px solid #DCE5F2; border-radius:12px; padding:12px 14px; margin-bottom:12px; font-size:15.5px;">
+          <div>当前进度：已走过 <strong id="eulerProg" style="color:var(--green); font-size:20px;">0 / 0</strong> 条通道</div>
+          <div style="margin-top:4px; color:var(--muted); font-size:14px;">操作方法：点击任意一个蓝色节点作为起点，接着依次点击相邻节点，让补给车走遍<strong>每一条线且不走回头重复路</strong>！</div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn-outline" id="btnEulerUndo" type="button">↩️ 退回一步</button>
+          <button class="btn-outline" id="btnEulerReset" type="button">🔄 清空重走</button>
+          <button class="btn-primary amber" id="btnEulerImpossible" type="button" style="display:none;">🚫 我证明它不可能一笔画完！</button>
+        </div>
+
+        <div class="msg-box" id="eulerMsg"></div>
+
+        <div class="feynman">
+          <strong>🧠 数学家欧拉的惊人秘密：</strong>数一数每个圆点连着几条线（单数叫“奇点”，双数叫“偶点”）。如果奇点有 <strong>0 个或 2 个</strong>，一定能一笔画（且必须从奇点出发！）；如果奇点<strong>超过 2 个</strong>（比如第 3 关有 4 个奇点！），全世界最聪明的人也画不出来！
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EXPERIMENT 2: 3D CUBE VIEWS ========== -->
+  <section class="panel sec-pane" id="secCube">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+      <h2 style="font-size:22px; color:var(--navy);">🧊 实验 2：隐身机库积木塔 · 三视图空间侦探</h2>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-outline" data-cl="0" type="button">第 1 关：阶梯导弹塔</button>
+        <button class="btn-outline" data-cl="1" type="button">第 2 关：隐身转角堡垒</button>
+        <button class="btn-outline" data-cl="2" type="button">第 3 关：双峰发射台</button>
+      </div>
+    </div>
+
+    <div class="euler-wrap">
+      <div class="svg-board">
+        <div style="font-size:15px; font-weight:800; color:var(--navy); margin-bottom:6px;">📐 立体透视图（注意：背后被挡住的底层也有支撑方块，不会悬空哦！）</div>
+        <svg id="cube3dSvg" viewBox="0 0 460 260"></svg>
+        <div class="view-trio" id="viewTrio"></div>
+      </div>
+
+      <div>
+        <h3 id="cubeTitle" style="font-size:20px; color:var(--navy); margin-bottom:8px;"></h3>
+        <p id="cubeDesc" style="font-size:15.5px; color:var(--muted); margin-bottom:10px;"></p>
+
+        <div style="font-size:16px; font-weight:800; color:var(--navy);">👇 这座导弹积木塔一共用了多少块正方体？</div>
+        <div class="num-grid" id="cubeChoices"></div>
+        <button class="btn-outline" id="btnCubeLayerHint" type="button">✨ 看“逐层解剖”提示</button>
+        <div class="msg-box" id="cubeMsg"></div>
+
+        <div class="feynman">
+          <strong>🗣️ 空间思维秘诀（标数法）：</strong>看懂“从上面往下看（俯视图）”的格子，在每个格子里写上这一摞有几层高，然后全加起来，再复杂的立体图形也一块都不会漏数！
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EXPERIMENT 3: AREA CUT & TRANSFORM ========== -->
+  <section class="panel sec-pane" id="secArea">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+      <h2 style="font-size:22px; color:var(--navy);">✂️ 实验 3：航母装甲板“割补变形”面积实验</h2>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-outline" data-al="0" type="button">实验 A：斜角装甲（平行四边形）</button>
+        <button class="btn-outline" data-al="1" type="button">实验 B：L 型飞行甲板</button>
+      </div>
+    </div>
+
+    <div class="euler-wrap">
+      <div class="svg-board">
+        <svg id="areaSvg" viewBox="0 0 500 300"></svg>
+        <div style="text-align:center; margin-top:10px;">
+          <button class="btn-primary amber" id="btnToggleMorph" type="button">✂️ 点击执行“激光切割平移”！</button>
+        </div>
+      </div>
+
+      <div>
+        <h3 id="areaTitle" style="font-size:20px; color:var(--navy); margin-bottom:8px;"></h3>
+        <p id="areaDesc" style="font-size:15.5px; color:var(--muted); margin-bottom:10px;"></p>
+
+        <div style="font-size:16px; font-weight:800; color:var(--navy);">👇 每个小方格是 1 平方米，这块装甲板的总面积是多少平方米？</div>
+        <div class="num-grid" id="areaChoices"></div>
+        <div class="msg-box" id="areaMsg"></div>
+
+        <div class="feynman">
+          <strong>🧠 几何大发现：</strong>不用背什么“底 × 高”公式！拿激光把斜出来的三角形切下来平移到另一边，它瞬间变成一个整整齐齐的长方形——面积一点没变！
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="ratingHost"></div>
+</div>
+
+<script src="nemo_core.js"></script>
+<script>
+(function () {
+  NemoCore.initTopControls();
+  NemoCore.mountRatingWidget("ratingHost", "mod_f");
+
+  var doneSet = {};
+  function markDone(k) {
+    doneSet[k] = true;
+    if (Object.keys(doneSet).length >= 2) {
+      NemoCore.awardMedal("mod_f", "📐 舰队空间几何大师勋章");
+    }
+  }
+
+  // Tab switch
+  document.querySelectorAll(".lab-tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      document.querySelectorAll(".lab-tab").forEach(function (x) { x.classList.remove("active"); });
+      document.querySelectorAll(".sec-pane").forEach(function (p) { p.classList.remove("active"); });
+      t.classList.add("active");
+      document.getElementById(t.getAttribute("data-sec")).classList.add("active");
+    });
+  });
+
+  // =========================================================
+  // EXP 1: EULER PATH
+  // =========================================================
+  var EULER_LEVELS = [
+    {
+      title: "第 1 关：小房子甲板（经典一笔画！）",
+      desc: "观察下面 5 个补给站和 6 条通道。悄悄数一数：底下左右两个点（D、E）各连着 3 条线（奇点），其他点连着双数条线。试试从 D 或 E 出发！",
+      impossible: false,
+      nodes: [
+        { id:"A", x:260, y:55 },
+        { id:"B", x:145, y:145 },
+        { id:"C", x:375, y:145 },
+        { id:"D", x:145, y:275 },
+        { id:"E", x:375, y:275 }
+      ],
+      edges: [["A","B"],["A","C"],["B","C"],["B","D"],["C","E"],["D","E"]]
+    },
+    {
+      title: "第 2 关：双翼雷达站（沙漏 + 交叉！）",
+      desc: "一共 7 条通道！先数一数每个点连着几条线，找到奇点作为起点，一口气走完 7 条通道不重复！",
+      impossible: false,
+      nodes: [
+        { id:"A", x:120, y:75 },
+        { id:"B", x:400, y:75 },
+        { id:"C", x:260, y:170 },
+        { id:"D", x:120, y:265 },
+        { id:"E", x:400, y:265 }
+      ],
+      edges: [["A","B"],["A","C"],["B","C"],["C","D"],["C","E"],["D","E"],["A","D"]]
+    },
+    {
+      title: "第 3 关：著名的“四奇点陷阱”（先试走，再思考！）",
+      desc: "这是数学史上著名的难题！你可以先试着走几遍看看能不能一笔画完 8 条线。如果发现无论怎么走都差一条，数数有几个奇点，然后点击橙色按钮证明它！",
+      impossible: true,
+      nodes: [
+        { id:"A", x:260, y:55 },
+        { id:"B", x:120, y:170 },
+        { id:"C", x:260, y:170 },
+        { id:"D", x:400, y:170 },
+        { id:"E", x:260, y:285 }
+      ],
+      edges: [["A","B"],["A","C"],["A","D"],["B","C"],["C","D"],["B","E"],["C","E"],["D","E"]]
+    }
+  ];
+
+  var curEL = 0, pathNodes = [], usedEdges = [];
+
+  function edgeKey(u, v) { return u < v ? u + "-" + v : v + "-" + u; }
+
+  function renderEuler() {
+    var lv = EULER_LEVELS[curEL];
+    document.getElementById("eulerTitle").textContent = lv.title;
+    document.getElementById("eulerDesc").textContent = lv.desc;
+    document.getElementById("eulerProg").textContent = usedEdges.length + " / " + lv.edges.length;
+    document.getElementById("btnEulerImpossible").style.display = lv.impossible ? "inline-flex" : "none";
+
+    // Calculate degree of each node for helpful display
+    var deg = {};
+    lv.nodes.forEach(function (n) { deg[n.id] = 0; });
+    lv.edges.forEach(function (e) { deg[e[0]]++; deg[e[1]]++; });
+
+    var svg = document.getElementById("eulerSvg");
+    var html = "";
+
+    // Edges
+    lv.edges.forEach(function (e) {
+      var n1 = lv.nodes.find(function (n) { return n.id === e[0]; });
+      var n2 = lv.nodes.find(function (n) { return n.id === e[1]; });
+      var k = edgeKey(e[0], e[1]);
+      var used = usedEdges.indexOf(k) >= 0;
+      html += '<line x1="' + n1.x + '" y1="' + n1.y + '" x2="' + n2.x + '" y2="' + n2.y + '" stroke="' + (used ? "#13795B" : "#94A3B8") + '" stroke-width="' + (used ? 9 : 6) + '" stroke-linecap="round"/>';
+    });
+
+    // Nodes
+    var curNodeId = pathNodes.length ? pathNodes[pathNodes.length - 1] : null;
+    lv.nodes.forEach(function (n) {
+      var isCur = (n.id === curNodeId);
+      var isOdd = (deg[n.id] % 2 === 1);
+      html += '<g class="node-g" data-nid="' + n.id + '">' +
+        '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + (isCur ? 26 : 22) + '" fill="' + (isCur ? "#D97706" : (isOdd ? "#DBEAFE" : "#FFFFFF")) + '" stroke="' + (isCur ? "#16325C" : "#2563EB") + '" stroke-width="4"/>' +
+        '<text x="' + n.x + '" y="' + (n.y + 6) + '" fill="' + (isCur ? "#FFF" : "#16325C") + '" font-size="18" font-weight="900" text-anchor="middle">' + n.id + '</text>' +
+        '<text x="' + n.x + '" y="' + (n.y - 28) + '" fill="' + (isOdd ? "#B45309" : "#64748B") + '" font-size="13" font-weight="800" text-anchor="middle">' + deg[n.id] + '条线' + (isOdd ? '(奇)' : '(偶)') + '</text>' +
+      '</g>';
+    });
+    svg.innerHTML = html;
+
+    svg.querySelectorAll(".node-g").forEach(function (g) {
+      g.addEventListener("click", function () {
+        var nid = g.getAttribute("data-nid");
+        var msg = document.getElementById("eulerMsg");
+        msg.className = "msg-box";
+        if (!pathNodes.length) {
+          pathNodes.push(nid);
+          NemoCore.tone(520, 0.08);
+          renderEuler();
+          return;
+        }
+        var last = pathNodes[pathNodes.length - 1];
+        if (last === nid) return;
+        var k = edgeKey(last, nid);
+        var exists = lv.edges.some(function (e) { return edgeKey(e[0], e[1]) === k; });
+        if (!exists) {
+          NemoCore.tone(220, 0.12, "sawtooth");
+          msg.className = "msg-box show info";
+          msg.textContent = "节点 " + last + " 和 " + nid + " 之间没有直接通道哦，请选择连着线的相邻节点！";
+          return;
+        }
+        if (usedEdges.indexOf(k) >= 0) {
+          NemoCore.tone(220, 0.12, "sawtooth");
+          msg.className = "msg-box show err";
+          msg.textContent = "这条通道已经走过啦！不能走重复路，试试别的通道或点“退回一步”！";
+          return;
+        }
+        usedEdges.push(k);
+        pathNodes.push(nid);
+        NemoCore.tone(540 + usedEdges.length * 40, 0.09);
+        renderEuler();
+        if (usedEdges.length === lv.edges.length) {
+          NemoCore.fanfare();
+          msg.className = "msg-box show ok";
+          msg.textContent = "🎉 完美一笔画通关！你把所有 " + lv.edges.length + " 条航母补给通道一条不漏走完了！";
+          markDone("euler");
+        }
+      });
+    });
+  }
+
+  document.getElementById("btnEulerUndo").addEventListener("click", function () {
+    if (usedEdges.length) usedEdges.pop();
+    if (pathNodes.length) pathNodes.pop();
+    document.getElementById("eulerMsg").className = "msg-box";
+    renderEuler();
+  });
+  document.getElementById("btnEulerReset").addEventListener("click", function () {
+    pathNodes = []; usedEdges = [];
+    document.getElementById("eulerMsg").className = "msg-box";
+    renderEuler();
+  });
+  document.getElementById("btnEulerImpossible").addEventListener("click", function () {
+    NemoCore.fanfare();
+    var msg = document.getElementById("eulerMsg");
+    msg.className = "msg-box show ok";
+    msg.textContent = "🏆 数学家级证明！你看图上标注：A、B、D、E 一共有【4 个奇点】！一笔画最多只能有 1 个起点和 1 个终点（最多 2 个奇点），所以 4 个奇点绝对不可能一笔画完！";
+    markDone("euler");
+  });
+  document.querySelectorAll("[data-el]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      curEL = parseInt(b.getAttribute("data-el"), 10);
+      pathNodes = []; usedEdges = [];
+      document.getElementById("eulerMsg").className = "msg-box";
+      renderEuler();
+    });
+  });
+
+  // =========================================================
+  // EXP 2: 3D CUBE STACKS (Isometric Projection + Top/Front/Side Views)
+  // =========================================================
+  // heightMap[row][col] where row=0 is back, row=2 is front; col=0 is left, col=2 is right
+  var CUBE_LEVELS = [
+    {
+      title: "第 1 关：阶梯导弹塔（隐藏在后排底下有方块！）",
+      desc: "看仔细！后排高的方块下面一定踩着底层的方块，不会浮在空中。数一数总共有几块积木？",
+      map: [[2,1,0],[1,1,0],[1,0,0]], // total = 2+1+1+1+1 = 6
+      choices: [5, 6, 7, 8],
+      hint: "✨ 标数法（从上往下看）：后排左边叠了 2 块、中间 1 块；中排 1 块、1 块；前排 1 块。总计 2+1+1+1+1 = 6 块！"
+    },
+    {
+      title: "第 2 关：隐身转角堡垒（3 层高塔！）",
+      desc: "角落里有一根高达 3 层的导弹柱，别忘了把它被遮住的最底层也算上哦！",
+      map: [[3,2,1],[1,1,0],[1,0,0]], // total = 3+2+1+1+1+1 = 9
+      choices: [7, 8, 9, 10],
+      hint: "✨ 逐层数：第 1 层（最底层）铺了 6 块，第 2 层有 2 块，第 3 层塔尖 1 块。6 + 2 + 1 = 9 块！"
+    },
+    {
+      title: "第 3 关：双峰发射台（高手空间考验！）",
+      desc: "左右两边各有一座高台，中间连着通道！结合下方俯视图标数法算算总数吧！",
+      map: [[2,1,3],[1,0,2],[1,0,1]], // total = 2+1+3+1+2+1+1 = 11
+      choices: [9, 10, 11, 12],
+      hint: "✨ 逐层解剖：最底层铺了 7 块，第 2 层有 3 块，第 3 层最高峰 1 块。7 + 3 + 1 = 11 块！"
+    }
+  ];
+
+  var curCL = 0;
+  function drawIsoCube(cx, cy, size) {
+    var dx = size * 0.866, dy = size * 0.5;
+    // Top face
+    var top = (cx)+","+(cy-size)+" "+(cx+dx)+","+(cy-dy)+" "+(cx)+","+(cy)+" "+(cx-dx)+","+(cy-dy);
+    // Left face
+    var left = (cx-dx)+","+(cy-dy)+" "+(cx)+","+(cy)+" "+(cx)+","+(cy+size)+" "+(cx-dx)+","+(cy+dy);
+    // Right face
+    var right = (cx)+","+(cy)+" "+(cx+dx)+","+(cy-dy)+" "+(cx+dx)+","+(cy+dy)+" "+(cx)+","+(cy+size);
+    return '<polygon points="'+top+'" fill="#93C5FD" stroke="#16325C" stroke-width="1.8"/>' +
+           '<polygon points="'+left+'" fill="#3B82F6" stroke="#16325C" stroke-width="1.8"/>' +
+           '<polygon points="'+right+'" fill="#1D4ED8" stroke="#16325C" stroke-width="1.8"/>';
+  }
+
+  function renderCubeLevel(idx) {
+    curCL = idx;
+    var lv = CUBE_LEVELS[idx];
+    document.getElementById("cubeTitle").textContent = lv.title;
+    document.getElementById("cubeDesc").textContent = lv.desc;
+    document.getElementById("cubeMsg").className = "msg-box";
+
+    var map = lv.map;
+    var size = 28, ox = 230, oy = 115;
+    var svgHtml = "";
+    for (var r = 0; r < 3; r++) {
+      for (var c = 0; c < 3; c++) {
+        var h = map[r][c];
+        for (var z = 0; z < h; z++) {
+          var sx = ox + (c - r) * size * 0.866;
+          var sy = oy + (c + r) * size * 0.5 - z * size;
+          svgHtml += drawIsoCube(sx, sy, size);
+        }
+      }
+    }
+    document.getElementById("cube3dSvg").innerHTML = svgHtml;
+
+    // Render Top View (with ? numbers) + Front View + Side View
+    var topHtml = '<svg viewBox="0 0 96 96" width="84">';
+    for (var r = 0; r < 3; r++) {
+      for (var c = 0; c < 3; c++) {
+        var has = map[r][c] > 0;
+        topHtml += '<rect x="'+(6+c*28)+'" y="'+(6+r*28)+'" width="26" height="26" rx="4" fill="'+(has?'#DBEAFE':'#F1F5F9')+'" stroke="#64748B" stroke-width="1.5"/>';
+        if (has) topHtml += '<text x="'+(19+c*28)+'" y="'+(24+r*28)+'" font-size="14" font-weight="900" fill="#16325C" text-anchor="middle">'+map[r][c]+'</text>';
+      }
+    }
+    topHtml += '</svg>';
+
+    var frontCols = [0,1,2].map(function (c) { return Math.max(map[0][c], map[1][c], map[2][c]); });
+    var frontHtml = '<svg viewBox="0 0 96 96" width="84">';
+    frontCols.forEach(function (h, c) {
+      for (var z = 0; z < h; z++) {
+        frontHtml += '<rect x="'+(6+c*28)+'" y="'+(64-z*28)+'" width="26" height="26" rx="3" fill="#3B82F6" stroke="#16325C" stroke-width="1.5"/>';
+      }
+    });
+    frontHtml += '</svg>';
+
+    var sideRows = [0,1,2].map(function (r) { return Math.max(map[r][0], map[r][1], map[r][2]); });
+    var sideHtml = '<svg viewBox="0 0 96 96" width="84">';
+    sideRows.forEach(function (h, r) {
+      for (var z = 0; z < h; z++) {
+        sideHtml += '<rect x="'+(6+r*28)+'" y="'+(64-z*28)+'" width="26" height="26" rx="3" fill="#1D4ED8" stroke="#16325C" stroke-width="1.5"/>';
+      }
+    });
+    sideHtml += '</svg>';
+
+    document.getElementById("viewTrio").innerHTML =
+      '<div class="view-card"><h4>俯视图（每摞层数）</h4>' + topHtml + '</div>' +
+      '<div class="view-card"><h4>正面视角</h4>' + frontHtml + '</div>' +
+      '<div class="view-card"><h4>侧面视角</h4>' + sideHtml + '</div>';
+
+    var total = 0;
+    map.forEach(function (row) { row.forEach(function (v) { total += v; }); });
+
+    var chBox = document.getElementById("cubeChoices");
+    chBox.innerHTML = "";
+    lv.choices.forEach(function (val) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "num-btn";
+      b.textContent = val + " 块";
+      b.addEventListener("click", function () {
+        var msg = document.getElementById("cubeMsg");
+        if (val === total) {
+          NemoCore.fanfare();
+          msg.className = "msg-box show ok";
+          msg.textContent = "🎉 空间想象力满分！正确答案就是 " + total + " 块！" + lv.hint;
+          markDone("cube");
+        } else {
+          NemoCore.tone(220, 0.14, "sawtooth");
+          msg.className = "msg-box show err";
+          msg.textContent = "再数数看！把左下角“俯视图”里标出来的每一摞高度全加起来，答案就在眼前！";
+        }
+      });
+      chBox.appendChild(b);
+    });
+  }
+
+  document.getElementById("btnCubeLayerHint").addEventListener("click", function () {
+    var msg = document.getElementById("cubeMsg");
+    msg.className = "msg-box show info";
+    msg.textContent = CUBE_LEVELS[curCL].hint;
+  });
+  document.querySelectorAll("[data-cl]").forEach(function (b) {
+    b.addEventListener("click", function () { renderCubeLevel(parseInt(b.getAttribute("data-cl"), 10)); });
+  });
+
+  // =========================================================
+  // EXP 3: AREA CUT & MORPH
+  // =========================================================
+  var AREA_LEVELS = [
+    {
+      title: "实验 A：斜角装甲板（平行四边形变长方形！）",
+      desc: "这块斜着的装甲板底边长 6 米、高 4 米。点“激光切割平移”，看看左边切下的三角形飞到右边后变成了什么图形！",
+      answer: 24,
+      choices: [20, 22, 24, 28],
+      explain: "切下来平移过去，瞬间变成一个 6 × 4 的标准长方形！6 × 4 = 24 平方米！"
+    },
+    {
+      title: "实验 B：L 型飞行甲板（分割成两个长方形！）",
+      desc: "点“激光切割平移”，把不规则的 L 型甲板沿虚线切成两块整齐的长方形，分别算面积再相加！",
+      answer: 22,
+      choices: [18, 20, 22, 24],
+      explain: "左竖条是 2 × 5 = 10 平方米，右横条是 4 × 3 = 12 平方米，10 + 12 = 22 平方米！"
+    }
+  ];
+
+  var curAL = 0, morphed = false;
+  function renderArea() {
+    var lv = AREA_LEVELS[curAL];
+    document.getElementById("areaTitle").textContent = lv.title;
+    document.getElementById("areaDesc").textContent = lv.desc;
+
+    var svg = document.getElementById("areaSvg");
+    var grid = "";
+    for (var x = 40; x <= 460; x += 40) grid += '<line x1="'+x+'" y1="20" x2="'+x+'" y2="280" stroke="#DCE8F5" stroke-width="1"/>';
+    for (var y = 20; y <= 280; y += 40) grid += '<line x1="40" y1="'+y+'" x2="460" y2="'+y+'" stroke="#DCE8F5" stroke-width="1"/>';
+
+    var shape = "";
+    if (curAL === 0) {
+      // Base = 6 cells (240px), Height = 4 cells (160px), slant = 2 cells (80px)
+      // Main trapezoid: (160,60)-(400,60)-(320,220)-(160,220)
+      shape += '<polygon points="160,60 400,60 320,220 160,220" fill="#93C5FD" stroke="#16325C" stroke-width="2.5"/>';
+      // Movable triangle: original (80,220)-(160,220)-(160,60) -> morphed +240px right!
+      var tx = morphed ? 240 : 0;
+      shape += '<g style="transform:translateX('+tx+'px); transition:transform 0.8s ease;">' +
+        '<polygon points="80,220 160,220 160,60" fill="#FCD34D" stroke="#B45309" stroke-width="2.5"/>' +
+      '</g>';
+      shape += '<line x1="160" y1="60" x2="160" y2="220" stroke="#DC2626" stroke-width="3" stroke-dasharray="6,4"/>';
+      shape += '<text x="280" y="255" font-size="16" font-weight="900" fill="#16325C" text-anchor="middle">' + (morphed ? "变身 6 格 × 4 格 标准长方形！" : "底 = 6 格，高 = 4 格（点下方按钮切一刀！）") + '</text>';
+    } else {
+      // L-shape: Left rect 2x5 (80x200) at x=120..200, y=40..240; Right rect 4x3 (160x120) at x=200..360, y=120..240
+      var shift = morphed ? 28 : 0;
+      shape += '<rect x="120" y="40" width="80" height="200" fill="#93C5FD" stroke="#16325C" stroke-width="2.5"/>';
+      shape += '<text x="160" y="146" font-size="17" font-weight="900" fill="#16325C" text-anchor="middle">2×5</text>';
+      shape += '<g style="transform:translateX('+shift+'px); transition:transform 0.6s ease;">' +
+        '<rect x="200" y="120" width="160" height="120" fill="#86EFAC" stroke="#13795B" stroke-width="2.5"/>' +
+        '<text x="280" y="186" font-size="17" font-weight="900" fill="#065F46" text-anchor="middle">4×3</text>' +
+      '</g>';
+      shape += '<text x="250" y="272" font-size="16" font-weight="900" fill="#16325C" text-anchor="middle">' + (morphed ? "切开成两块：10 + 12 = ?" : "点下方激光按钮把 L 型切成两块！") + '</text>';
+    }
+    svg.innerHTML = grid + shape;
+
+    var ch = document.getElementById("areaChoices");
+    ch.innerHTML = "";
+    lv.choices.forEach(function (val) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "num-btn";
+      b.textContent = val + " ㎡";
+      b.addEventListener("click", function () {
+        var msg = document.getElementById("areaMsg");
+        if (val === lv.answer) {
+          NemoCore.fanfare();
+          msg.className = "msg-box show ok";
+          msg.textContent = "🎉 算得又快又准！" + lv.explain;
+          markDone("area");
+        } else {
+          NemoCore.tone(220, 0.14, "sawtooth");
+          msg.className = "msg-box show err";
+          msg.textContent = "再点一下左边的【激光切割平移】按钮，数一数长和宽各有几格！";
+        }
+      });
+      ch.appendChild(b);
+    });
+  }
+
+  document.getElementById("btnToggleMorph").addEventListener("click", function () {
+    morphed = !morphed;
+    NemoCore.tone(620, 0.12);
+    renderArea();
+  });
+  document.querySelectorAll("[data-al]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      curAL = parseInt(b.getAttribute("data-al"), 10);
+      morphed = false;
+      document.getElementById("areaMsg").className = "msg-box";
+      renderArea();
+    });
+  });
+
+  renderEuler();
+  renderCubeLevel(0);
+  renderArea();
+})();
+</script>
+</body>
+</html>

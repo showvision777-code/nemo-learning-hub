@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语套组 6 · 机长侦探第 2 集：复兴号高铁谜案 | NEMO 基地</title>
+<link rel="stylesheet" href="nemo_theme.css">
+<style>
+  body { background: var(--bg-warm); }
+  .chapter-bar { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .chap-pill {
+    flex: 1; min-width: 118px; border: 2px solid #E6DAC4; background: #FFF; color: var(--muted);
+    border-radius: 12px; padding: 10px 12px; font-size: 14.5px; font-weight: 800;
+    cursor: pointer; font-family: inherit; text-align: center;
+  }
+  .chap-pill.active { background: var(--gold-soft); border-color: var(--gold); color: #7C4400; }
+  .chap-pill.done { border-color: var(--green); color: var(--green); }
+
+  .spread { display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; align-items: start; }
+  @media (max-width: 960px) { .spread { grid-template-columns: 1fr; } }
+
+  .comic-stage { position: relative; border: 3px solid #2C3E50; border-radius: 16px; overflow: hidden; background: #E6F0FA; }
+  .comic-stage img { display: block; width: 100%; height: auto; user-select: none; }
+
+  .clue-hit {
+    position: absolute; border-radius: 18px; cursor: pointer; border: 4px dashed transparent;
+    transition: all 0.25s; background: transparent;
+  }
+  .clue-hit:hover { border-color: rgba(245, 158, 11, 0.8); background: rgba(254, 243, 199, 0.2); }
+  .clue-hit.found { border: 4px solid #10B981; background: rgba(16, 185, 129, 0.18); box-shadow: 0 0 18px rgba(16, 185, 129, 0.55); }
+  .clue-hit.hinting { border: 4px dashed #F59E0B; background: rgba(250, 204, 21, 0.24); }
+
+  .clue-bar {
+    margin-top: 14px; background: var(--gold-soft); border: 1.5px solid #F0CFA0; border-radius: 12px;
+    padding: 12px 15px; display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px; font-size: 15.5px; color: #6B3F06;
+  }
+
+  .dict-banner {
+    background: #FFFBF2; border: 2px solid #F0C475; border-radius: 14px;
+    padding: 12px 15px; margin-bottom: 14px; min-height: 64px; display: flex; align-items: center; font-size: 16px;
+  }
+  .dict-badge { display: inline-block; background: var(--sky-soft); color: #1E40AF; font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 8px; margin-left: 6px; }
+  .grammar-badge { display: inline-block; background: var(--green-soft); color: var(--green); font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 8px; margin-left: 6px; }
+
+  .bubble-list { display: flex; flex-direction: column; gap: 13px; }
+  .bubble { background: #F8FAFC; border: 1.5px solid #D9E2EC; border-radius: 16px; padding: 14px 16px; }
+  .bubble.speaking { border-color: var(--gold); background: #FFFDF7; box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16); }
+  .bubble-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .speaker-tag { font-size: 14px; font-weight: 800; padding: 3px 10px; border-radius: 8px; }
+  .sp-nemo { background: #DBEAFE; color: #1E3A8A; }
+  .sp-cond { background: #E2E8F0; color: #334155; }
+  .sp-byte { background: #D1FAE5; color: #065F46; }
+  .sp-bot  { background: #CFFAFE; color: #155E75; }
+  .sp-cat  { background: #FFEDD5; color: #9A3412; }
+
+  .say-line-btn { border: none; background: #EBF3FF; color: #1D4ED8; padding: 5px 11px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .cn-line { margin-top: 8px; font-size: 15.5px; color: var(--muted); padding-top: 6px; border-top: 1px dashed #CBD5E1; display: none; }
+  .cn-line.show { display: block; }
+
+  .suspect-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  .suspect-card { border: 2px solid #E6DAC4; border-radius: 14px; padding: 12px 8px; text-align: center; cursor: pointer; background: #FFF; font-family: inherit; }
+  .suspect-card:hover { border-color: var(--gold); background: var(--gold-soft); }
+  .suspect-card.ok { border-color: var(--green); background: var(--green-soft); }
+  .suspect-card.no { border-color: var(--coral); background: #FEF2F2; }
+
+  .puzzle-msg { margin-top: 12px; padding: 12px 15px; border-radius: 12px; font-size: 15.5px; font-weight: 700; display: none; }
+  .puzzle-msg.show { display: block; }
+  .puzzle-msg.ok { background: var(--green-soft); color: var(--green); }
+  .puzzle-msg.err { background: #FEF2F2; color: #B91C1C; }
+
+  .history-card { margin-top: 14px; background: linear-gradient(135deg, #FEF9EE, #F7EFE0); border: 2px solid #D9A75A; border-radius: 16px; padding: 15px 17px; }
+  .nav-footer { margin-top: 18px; display: flex; justify-content: space-between; gap: 12px; }
+</style>
+</head>
+<body>
+
+<header class="nemo-topbar theme-amber">
+  <div class="top-left">
+    <a class="nav-pill-btn" href="../NEMO_学习基地.html">← 返回基地</a>
+    <a class="nav-pill-btn vocab-link" href="00_单词总库与闪卡连线中心.html">📚 单词本 (<span class="js-vocab-count">0</span>)</a>
+    <div class="top-title">🚄 英语套组 6：机长侦探第 2 集 · 上海复兴号高铁谜案！</div>
+  </div>
+  <div class="top-controls">
+    <div class="ctrl-group">
+      <button class="ctrl-btn" data-rate="0.72">慢速</button>
+      <button class="ctrl-btn" data-rate="0.88">舒适</button>
+      <button class="ctrl-btn" data-rate="1.0">标准</button>
+    </div>
+    <div class="ctrl-group">
+      <button class="ctrl-btn" data-lang="en-GB">英音 UK</button>
+      <button class="ctrl-btn" data-lang="en-US">美音 US</button>
+    </div>
+    <div class="timer-pill" id="timerPill">👁️ 护眼 00:00 / 15:00</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="chapter-bar" id="chapterBar"></div>
+
+  <div class="spread">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px; flex-wrap:wrap;">
+        <h2 id="pageTitle" style="font-size:21px; color:var(--navy);">第 1 幕：上海高铁站紧急报案！</h2>
+        <span id="pageTag" style="font-size:14px; font-weight:800; color:var(--gold);">EPISODE 02 · 第 1 / 6 页</span>
+      </div>
+
+      <div class="comic-stage" id="comicStage"></div>
+
+      <div class="clue-bar">
+        <div id="clueText">🕵️ 侦探提示：点击任意英语单词秒出翻译+发音，自动存入单词本！</div>
+        <button class="btn-outline" id="btnClueHint" type="button" style="display:none; border-color:#C27803; color:#8A5200;">💡 提示线索在哪</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; padding-bottom:10px; border-bottom:1.5px solid var(--line);">
+        <button class="btn-primary amber" id="btnPlayPage" type="button">🔊 播放本页配音</button>
+        <button class="btn-outline" id="btnToggleAllCn" type="button">👀 显示 / 隐藏整页中文</button>
+      </div>
+
+      <div class="dict-banner" id="dictBanner">
+        <span>👆 <strong>点词即译区</strong>：点击下方任意英语单词立刻发声 + 翻译 + 绿底线时态提示！</span>
+      </div>
+
+      <div class="bubble-list" id="bubbleList"></div>
+      <div id="interactiveZone"></div>
+
+      <div class="nav-footer">
+        <button class="btn-primary navy" id="btnPrev" type="button">← 上一页</button>
+        <button class="btn-primary green" id="btnNext" type="button">下一页 →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ratingHost"></div>
+</div>
+
+<script src="nemo_core.js"></script>
+<script>
+(function () {
+  NemoCore.initTopControls();
+  NemoCore.mountRatingWidget("ratingHost", "mod_i");
+
+  var DICT = {
+    "oh": ["哦！", "感叹词"], "no": ["不！", "副词"], "detective": ["侦探", "名词", ""],
+    "nemo": ["NEMO", "名字", ""], "the": ["这个/那辆", "冠词", ""], "warm": ["暖暖的", "形容词", ""],
+    "silver": ["银色的", "形容词", ""], "battery": ["电池", "名词", ""], "is": ["是", "be动词", ""],
+    "missing": ["失踪了/不见了", "形容词", ""], "from": ["从……", "介词", ""], "our": ["我们的", "代词", ""],
+    "fuxing": ["复兴号", "中国高铁", ""], "train": ["高铁/列车", "名词", ""], "in": ["在……里", "介词", ""],
+    "shanghai": ["上海（就是我们家！）", "城市名", ""], "don't": ["不要(=do not)", "缩写", ""],
+    "worry": ["担心", "动词", ""], "i": ["我", "代词", ""], "smell": ["闻到", "动词", ""],
+    "another": ["又一个", "形容词", ""], "mystery": ["谜案", "名词", ""], "byte": ["机械犬Byte", "名字", ""],
+    "let's": ["让我们", "缩写", ""], "check": ["检查", "动词", ""], "carriage": ["车厢", "名词", ""],
+    "look": ["看", "动词", ""], "at": ["向/在", "介词", ""], "floor": ["地板", "名词", ""],
+    "and": ["和", "连词", ""], "luggage": ["行李", "名词", ""], "rack": ["行李架", "名词", ""],
+    "find": ["找到", "动词", ""], "two": ["两个", "数词", ""], "clues": ["线索(复数)", "clue+s", ""],
+    "woof": ["汪汪！", "拟声词", ""], "something": ["某样东西", "代词", ""], "red": ["红色的", "形容词", ""],
+    "lies": ["躺着/放着", "lie的三单", "时态彩蛋：something 当单数，lie 变 lies！"], "near": ["在……附近", "介词", ""],
+    "seat": ["座位", "名词", ""], "did": ["助动词(过去提问)", "do的过去式", "时态彩蛋：问刚才发生的事用 Did！"],
+    "you": ["你", "代词", ""], "see": ["看见", "动词原形", "时态彩蛋：前面有 Did，see 保持原形！"],
+    "anyone": ["任何人", "代词", ""], "take": ["拿走", "动词", ""], "box": ["盒子", "名词", ""],
+    "yes": ["是的", "副词", ""], "saw": ["看见了", "see过去式", "时态彩蛋：see 的过去式是不规则变化 saw！"],
+    "a": ["一个/一只", "冠词", ""], "fluffy": ["毛茸茸的", "形容词", ""], "orange": ["橘色的", "形容词", ""],
+    "tail": ["尾巴", "名词", ""], "jump": ["跳", "动词", ""], "onto": ["到……上面", "介词", ""],
+    "blue": ["蓝色的", "形容词", ""], "suitcase": ["行李箱", "suit+case", ""],
+    "read": ["读一读", "动词", ""], "three": ["三条", "数词", ""], "who": ["谁", "疑问词", ""],
+    "took": ["拿走了", "take过去式", "时态彩蛋：take 的过去式是 took！"], "clue": ["线索", "名词", ""],
+    "1": ["1", "数字", ""], "2": ["2", "数字", ""], "3": ["3", "数字", ""], "it": ["它", "代词", ""],
+    "plays": ["玩耍", "play三单", "时态彩蛋：It 后面 play 加 s → plays！"], "with": ["用/和", "介词", ""],
+    "yarn": ["毛线球", "名词", ""], "climbs": ["攀爬", "climb三单", "时态彩蛋：注意 b 不发音！三单加 s！"],
+    "up": ["向上", "副词", ""], "soft": ["软软的", "形容词", ""], "paws": ["小爪子(复数)", "paw+s", ""],
+    "loves": ["最喜欢", "love三单", "时态彩蛋：It + loves！"], "sleeping": ["睡觉", "sleep+ing", ""],
+    "on": ["在……上", "介词", ""], "things": ["东西(复数)", "复数", ""], "haha": ["哈哈！", "拟声词", ""],
+    "we": ["我们", "代词", ""], "found": ["找到了", "find过去式", "时态彩蛋：find 的过去式是 found！"],
+    "cute": ["可爱的", "形容词", ""], "cat": ["小猫", "名词", ""], "thought": ["以为", "think过去式", "时态彩蛋：think 过去式 thought！"],
+    "was": ["是(过去)", "is过去式", ""], "pillow": ["枕头", "名词", ""], "meow": ["喵呜～", "拟声词", ""],
+    "so": ["如此/真", "副词", ""], "cozy": ["暖和舒服的", "形容词", ""], "thank": ["谢谢", "动词", ""],
+    "now": ["现在", "副词", ""], "speeds": ["飞速出发", "speed三单", "时态彩蛋：单数 train + speeds！"],
+    "through": ["穿过", "介词", ""], "tunnel": ["隧道", "名词", ""], "long": ["很久", "副词", ""],
+    "ago": ["以前", "副词", ""], "before": ["在……之前", "介词", ""], "fast": ["快速的", "形容词", ""],
+    "trains": ["火车(复数)", "复数", ""], "chinese": ["中国的", "形容词", ""], "messengers": ["信使/驿卒(复数)", "messenger+s", ""],
+    "rode": ["骑着", "ride过去式", "时态彩蛋：ride(骑马) 的过去式是 rode！"], "swift": ["飞快的", "形容词", ""],
+    "horses": ["骏马(复数)", "horse+s", ""], "along": ["沿着", "介词", ""], "silk": ["丝绸", "名词", ""],
+    "road": ["之路/道路", "名词", ""]
+  };
+
+  function safeImg(src, fallback, alt) {
+    return '<img src="' + src + '" onerror="this.onerror=null;this.src=\'' + fallback + '\'" alt="' + alt + '">';
+  }
+
+  var PAGES = [
+    {
+      nav: "1. 虹桥站报案", title: "第 1 幕：上海复兴号高铁站紧急报案！",
+      clueTip: "🚄 新故事发生在上海高铁站！点击任意英语单词查翻译，自动记进你的单词本！",
+      renderStage: function () { return safeImg("assets/images/ep2_p1_station.jpg", "assets/images/comic_p1_alarm.jpg", "上海高铁站报案"); },
+      lines: [
+        { speaker:"Train Conductor（高铁列车长）", cls:"sp-cond", en:"Oh no, Detective Nemo! The warm silver battery is missing from our Fuxing train in Shanghai!", cn:"糟了，NEMO 侦探！我们上海这辆复兴号高铁上暖暖的银色模型电池不见了！" },
+        { speaker:"Detective Nemo（NEMO）", cls:"sp-nemo", en:"Don't worry! I smell another mystery! Byte, let's check the carriage!", cn:"别担心！我又闻到了谜案的味道！Byte，我们去检查车厢！" }
+      ]
+    },
+    {
+      nav: "2. 车厢找线索", title: "第 2 幕：车厢大搜查！找出 2 个隐藏线索",
+      interactive: "clueHunt",
+      clueTip: "🔎 互动任务：在左侧高铁车厢里点出【2 个隐藏线索】（红毛线球 + 橘色小爪印）！（已找到 0 / 2）",
+      renderStage: function () {
+        return safeImg("assets/images/ep2_p2_carriage_clues.jpg", "assets/images/comic_p2_hangar_clues.jpg", "高铁车厢找线索") +
+          '<button type="button" class="clue-hit" id="hitYarn" title="线索1" style="left:19%; top:81%; width:14%; height:15%;"></button>' +
+          '<button type="button" class="clue-hit" id="hitPaws1" title="线索2" style="left:55%; top:48%; width:30%; height:36%;"></button>' +
+          '<button type="button" class="clue-hit" id="hitPaws2" title="线索2" style="left:75%; top:10%; width:22%; height:40%;"></button>';
+      },
+      lines: [
+        { speaker:"Detective Nemo（NEMO）", cls:"sp-nemo", en:"Look at the floor and the luggage rack! Find two clues!", cn:"看看地板和行李架！找出两个线索！" },
+        { speaker:"Byte（机械小狗）", cls:"sp-byte", en:"Woof! Something red lies near the seat!", cn:"汪汪！有个红红的东西躺在座位附近！" }
+      ]
+    },
+    {
+      nav: "3. 询问机器人", title: "第 3 幕：车厢服务机器人的目击证言",
+      clueTip: "💡 语法彩蛋：点一下绿底线的 Did / see / saw，看过去时怎么提问和回答！",
+      renderStage: function () { return safeImg("assets/images/ep2_p3_conductor.jpg", "assets/images/comic_p3_robot_witness.jpg", "列车服务机器人作证"); },
+      lines: [
+        { speaker:"Detective Nemo（NEMO）", cls:"sp-nemo", en:"Did you see anyone take the silver battery box?", cn:"你看见有人拿走银色电池盒吗？" },
+        { speaker:"Train-Bot（车厢服务机器人）", cls:"sp-bot", en:"Yes! I saw a fluffy orange tail jump onto the blue suitcase!", cn:"看见了！我看见一条毛茸茸的橘色尾巴跳上了蓝色行李箱！" }
+      ]
+    },
+    {
+      nav: "4. 推理抓真凶", title: "第 4 幕：车厢里的秘密“偷暖高手”是谁？",
+      interactive: "deduction",
+      clueTip: "🧠 读懂右边 3 条英文线索，选出把电池盒叼走的萌系“犯人”！",
+      renderStage: function () { return safeImg("assets/images/fuxing_train.jpg", "assets/images/fujian_cv18.jpg", "复兴号高铁谜案推理"); },
+      lines: [
+        { speaker:"Detective Nemo（NEMO）", cls:"sp-nemo", en:"Read the three clues! Who took the warm battery?", cn:"读读这三条线索！是谁拿走了暖暖的电池？" },
+        { speaker:"Clue Card（线索卡）", cls:"sp-byte", en:"Clue 1: It plays with red yarn. Clue 2: It climbs up with soft paws. Clue 3: It loves sleeping on warm things!", cn:"线索1：它爱玩红毛线球。线索2：它用软软的爪子往上爬。线索3：它最爱睡在暖暖的东西上！" }
+      ]
+    },
+    {
+      nav: "5. 搞笑大结局", title: "第 5 幕：哈哈！当成暖手小枕头啦！",
+      clueTip: "😂 破案成功！原来是一只怕冷爱睡觉的肥橘猫！",
+      renderStage: function () { return safeImg("assets/images/ep2_p5_cat_caught.jpg", "assets/images/comic_p5_seagull_caught.jpg", "小橘猫抱着电池睡着啦"); },
+      lines: [
+        { speaker:"Detective Nemo（NEMO）", cls:"sp-nemo", en:"Haha! We found you! The cute cat thought the warm battery was a pillow!", cn:"哈哈！找到你啦！可爱的小猫把暖暖的电池当成枕头啦！" },
+        { speaker:"Orange Cat（胖橘猫）", cls:"sp-cat", en:"Meow! So warm and cozy!", cn:"喵呜～好暖和好舒服呀！" },
+        { speaker:"Train Conductor（列车长）", cls:"sp-cond", en:"Thank you, Detective Nemo! Now our Fuxing train speeds through the tunnel!", cn:"谢谢你，NEMO 侦探！现在我们的复兴号高铁飞速穿过隧道出发啦！" }
+      ]
+    },
+    {
+      nav: "6. 古代驿站彩蛋", title: "第 6 幕：结案！+ 古代“八百里加急”历史彩蛋",
+      interactive: "ending",
+      clueTip: "🏆 解锁【🚄 高铁神探勋章】！和爸爸聊聊：没有高铁的唐朝和明朝怎么送紧急情报？",
+      renderStage: function () { return safeImg("assets/images/silk_road_relay.jpg", "assets/images/zhenghe_compass.jpg", "古代丝绸之路驿站八百里加急"); },
+      lines: [
+        { speaker:"🏛️ 历史时光机（给 NEMO 和爸爸）", cls:"sp-cond", en:"Long ago, before fast trains, Chinese messengers rode swift horses along the Silk Road!", cn:"很久以前，在还没有高铁的时代，中国古代的驿卒骑着快马沿着丝绸之路昼夜接力送信（八百里加急）！" }
+      ]
+    }
+  ];
+
+  var pageIdx = 0, showAllCn = false, found = { yarn: false, paws: false }, solvedDed = false, visited = { 0: true };
+
+  function renderChapters() {
+    var bar = document.getElementById("chapterBar");
+    bar.innerHTML = "";
+    PAGES.forEach(function (p, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chap-pill" + (i === pageIdx ? " active" : "") + (visited[i] && i < pageIdx ? " done" : "");
+      b.textContent = p.nav;
+      b.addEventListener("click", function () { pageIdx = i; visited[i] = true; renderPage(); });
+      bar.appendChild(b);
+    });
+  }
+
+  function renderPage() {
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    var p = PAGES[pageIdx];
+    visited[pageIdx] = true;
+    renderChapters();
+
+    document.getElementById("pageTitle").textContent = p.title;
+    document.getElementById("pageTag").textContent = "EPISODE 02 · 第 " + (pageIdx + 1) + " / " + PAGES.length + " 页";
+    document.getElementById("comicStage").innerHTML = p.renderStage();
+    document.getElementById("clueText").textContent = p.clueTip;
+    document.getElementById("btnClueHint").style.display = p.interactive === "clueHunt" ? "inline-block" : "none";
+    document.getElementById("dictBanner").innerHTML = '<span>👆 <strong>点词即译区</strong>：点击下方任意英语单词秒出中文+发音，自动存入单词本！</span>';
+
+    var list = document.getElementById("bubbleList");
+    list.innerHTML = "";
+    p.lines.forEach(function (ln, li) {
+      var b = document.createElement("div");
+      b.className = "bubble"; b.id = "bubble-" + li;
+      var top = document.createElement("div");
+      top.className = "bubble-top";
+      top.innerHTML = '<span class="speaker-tag ' + ln.cls + '">' + ln.speaker + '</span>';
+      var say = document.createElement("button");
+      say.type = "button"; say.className = "say-line-btn"; say.textContent = "🔊 读这句";
+      say.addEventListener("click", function () {
+        document.querySelectorAll(".bubble").forEach(function (x) { x.classList.remove("speaking"); });
+        b.classList.add("speaking");
+        NemoCore.speak(ln.en, function () { b.classList.remove("speaking"); });
+      });
+      top.appendChild(say); b.appendChild(top);
+
+      var tl = document.createElement("div"); tl.className = "token-line";
+      ln.en.split(/\s+/).forEach(function (raw) {
+        var clean = raw.replace(/^[.,!?;:"'()]+|[.,!?;:"'()]+$/g, "").toLowerCase();
+        var info = DICT[clean];
+        var chip = document.createElement("span");
+        chip.className = "w-token" + (info && info[2] ? " has-grammar" : "");
+        chip.textContent = raw;
+        chip.addEventListener("click", function () {
+          document.querySelectorAll(".w-token").forEach(function (x) { x.classList.remove("picked"); });
+          chip.classList.add("picked");
+          NemoCore.speak(clean || raw);
+          var banner = document.getElementById("dictBanner");
+          if (info) {
+            var html = '<span>🔊 <strong style="font-size:20px; color:#16325C;">' + raw.replace(/[.,!?:]/g,'') + '</strong> ＝ <strong style="font-size:19px; color:#B8650B;">' + info[0] + '</strong><span class="dict-badge">' + info[1] + '</span>';
+            if (info[2]) html += '<span class="grammar-badge">✨ ' + info[2] + '</span>';
+            html += '</span>';
+            banner.innerHTML = html;
+            NemoCore.recordWord({ word: clean, cn: info[0], tip: info[2] || info[1], example: ln.en, cat: "高铁侦探" }, true);
+          }
+        });
+        tl.appendChild(chip);
+      });
+      b.appendChild(tl);
+      var cn = document.createElement("div"); cn.className = "cn-line" + (showAllCn ? " show" : ""); cn.textContent = "中文：" + ln.cn;
+      b.appendChild(cn); list.appendChild(b);
+    });
+
+    var iz = document.getElementById("interactiveZone");
+    iz.innerHTML = "";
+    if (p.interactive === "clueHunt") setupClues();
+    else if (p.interactive === "deduction") setupDed(iz);
+    else if (p.interactive === "ending") setupEnd(iz);
+
+    document.getElementById("btnPrev").disabled = pageIdx === 0;
+    document.getElementById("btnNext").textContent = pageIdx === PAGES.length - 1 ? "🃏 去闪卡中心复习本集新词 →" : "下一页 →";
+  }
+
+  function setupClues() {
+    var hy = document.getElementById("hitYarn");
+    var hp1 = document.getElementById("hitPaws1"), hp2 = document.getElementById("hitPaws2");
+    if (found.yarn && hy) hy.classList.add("found");
+    if (found.paws) { if (hp1) hp1.classList.add("found"); if (hp2) hp2.classList.add("found"); }
+    updClueTxt();
+    if (hy) hy.addEventListener("click", function () {
+      if (!found.yarn) { found.yarn = true; hy.classList.add("found"); NemoCore.tone(660, 0.14); NemoCore.speak("Clue one! Red yarn!"); updClueTxt(); }
+    });
+    function hitPaws() {
+      if (!found.paws) {
+        found.paws = true;
+        if (hp1) hp1.classList.add("found");
+        if (hp2) hp2.classList.add("found");
+        NemoCore.tone(780, 0.16); NemoCore.speak("Clue two! Cute paw prints!"); updClueTxt();
+      }
+    }
+    if (hp1) hp1.addEventListener("click", hitPaws);
+    if (hp2) hp2.addEventListener("click", hitPaws);
+  }
+
+  function updClueTxt() {
+    var c = (found.yarn ? 1 : 0) + (found.paws ? 1 : 0);
+    var el = document.getElementById("clueText");
+    if (c === 0) el.textContent = "🔎 互动任务：在左侧车厢画面里点出【2 个隐藏线索】！（已找到 0 / 2）";
+    else if (c === 1) el.textContent = "👏 找到 1 个啦！再仔细找找另一个在哪？（已找到 1 / 2）";
+    else { el.innerHTML = '<strong style="color:#13795B;">🎉 2 个线索全部找到！（红毛线球 + 通往行李架的橘色小爪印）点击“下一页”！</strong>'; NemoCore.fanfare(); }
+  }
+
+  document.getElementById("btnClueHint").addEventListener("click", function () {
+    document.querySelectorAll(".clue-hit:not(.found)").forEach(function (el) { el.classList.add("hinting"); });
+    document.getElementById("clueText").textContent = "💡 已经用黄色虚线框圈出线索区啦，快点左下角和右侧行李架附近！";
+  });
+
+  function setupDed(container) {
+    var wrap = document.createElement("div"); wrap.style.marginTop = "14px";
+    wrap.innerHTML = '<div style="font-size:15.5px; font-weight:800; color:#7C4400;">👉 谁把暖暖的电池盒当成了枕头？</div>';
+    var grid = document.createElement("div"); grid.className = "suspect-grid";
+    var msg = document.createElement("div"); msg.className = "puzzle-msg";
+    [
+      { id:"turtle", e:"🐢", n:"A. Turtle", s:"慢吞吞小乌龟" },
+      { id:"cat", e:"🐱", n:"B. Orange Cat", s:"贪睡胖橘猫" },
+      { id:"robot", e:"🤖", n:"C. Train-Bot", s:"服务机器人" }
+    ].forEach(function (s) {
+      var b = document.createElement("button"); b.type = "button";
+      b.className = "suspect-card" + (solvedDed && s.id === "cat" ? " ok" : "");
+      b.innerHTML = '<div style="font-size:34px;">' + s.e + '</div><div style="font-weight:900; color:#16325C;">' + s.n + '</div><div style="font-size:13px; color:#52637A;">' + s.s + '</div>';
+      b.addEventListener("click", function () {
+        if (s.id === "cat") {
+          solvedDed = true; b.classList.add("ok"); NemoCore.fanfare(); NemoCore.speak("Aha! It is the cute orange cat!");
+          msg.className = "puzzle-msg show ok"; msg.textContent = "🎉 推理满分！爱玩红毛线球、会爬行李架、最爱睡在暖暖的东西上的，就是贪睡胖橘猫！点下一页看搞笑结局！";
+        } else {
+          b.classList.add("no"); NemoCore.tone(220, 0.14, "sawtooth");
+          msg.className = "puzzle-msg show err"; msg.textContent = "嗯哼～再看看 Clue 1（plays with red yarn 玩红毛线）和 Clue 2（soft paws 软爪子），" + s.s + "符合吗？";
+        }
+      });
+      grid.appendChild(b);
+    });
+    wrap.appendChild(grid); wrap.appendChild(msg); container.appendChild(wrap);
+  }
+
+  function setupEnd(container) {
+    NemoCore.awardMedal("mod_i", "🚄 上海高铁神探勋章");
+    var card = document.createElement("div"); card.className = "history-card";
+    card.innerHTML = '<h3 style="font-size:18.5px; color:#7C4400; margin-bottom:6px;">🏆 恭喜解锁【🚄 上海高铁神探勋章】！</h3>' +
+      '<p style="font-size:15px; color:#5A4624;"><strong>💬 睡前历史话题（问爸爸）：</strong>唐朝的“八百里加急”为什么每隔二三十里就要设一个驿站换马？跟今天上海复兴号高铁时速 350 公里比，差了多少倍？</p>';
+    container.appendChild(card);
+  }
+
+  document.getElementById("btnPlayPage").addEventListener("click", function () {
+    var lines = PAGES[pageIdx].lines, idx = 0;
+    function next() {
+      document.querySelectorAll(".bubble").forEach(function (x) { x.classList.remove("speaking"); });
+      if (idx >= lines.length) return;
+      var el = document.getElementById("bubble-" + idx); if (el) el.classList.add("speaking");
+      var txt = lines[idx].en; idx++;
+      NemoCore.speak(txt, function () { setTimeout(next, 350); });
+    }
+    next();
+  });
+  document.getElementById("btnToggleAllCn").addEventListener("click", function () {
+    showAllCn = !showAllCn;
+    document.querySelectorAll(".cn-line").forEach(function (x) { x.classList.toggle("show", showAllCn); });
+  });
+  document.getElementById("btnPrev").addEventListener("click", function () { if (pageIdx > 0) { pageIdx--; renderPage(); } });
+  document.getElementById("btnNext").addEventListener("click", function () {
+    if (pageIdx < PAGES.length - 1) { pageIdx++; renderPage(); }
+    else window.location.href = "00_单词总库与闪卡连线中心.html";
+  });
+
+  renderPage();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEMO 秘密学习基地 v3.0 · 12 大主题指挥中心</title>
+<link rel="stylesheet" href="06_互动教学工具箱/nemo_theme.css">
+<style>
+  body { padding: 26px 22px 54px; }
+  .wrap { max-width: 1260px; margin: 0 auto; }
+
+  .hero {
+    background: linear-gradient(135deg, #16325C 0%, #234E8C 60%, #2C67AC 100%);
+    color: #FFFFFF;
+    border-radius: 22px;
+    padding: 26px 32px;
+    display: grid;
+    grid-template-columns: 1.35fr auto;
+    gap: 24px;
+    align-items: center;
+    box-shadow: 0 12px 30px rgba(22, 50, 92, 0.16);
+  }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .hero-pill { background: rgba(255, 255, 255, 0.16); padding: 4px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 700; }
+  .hero h1 { font-size: 30px; margin-bottom: 8px; }
+  .hero p { font-size: 16px; color: #DCE8FA; max-width: 740px; }
+
+  .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; min-width: 280px; }
+  .h-stat { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 14px; padding: 12px 14px; text-align: center; }
+  .h-stat .num { font-size: 30px; font-weight: 900; color: #FFD166; line-height: 1.1; }
+  .h-stat .lbl { font-size: 13px; color: #E2EEFF; margin-top: 4px; font-weight: 700; }
+
+  .quick-bar { margin-top: 18px; display: grid; grid-template-columns: 1.15fr 1.25fr; gap: 16px; }
+  @media (max-width: 880px) { .quick-bar { grid-template-columns: 1fr; } }
+
+  .q-card {
+    background: #FFFFFF; border: 2px solid #CFE0F2; border-radius: 16px; padding: 18px 20px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .q-card.vocab-card { background: linear-gradient(135deg, #FFFDF5 0%, #FEF5DF 100%); border-color: #EBC982; }
+  .q-card h3 { font-size: 18.5px; color: var(--navy); }
+  .q-card p { font-size: 14.5px; color: var(--muted); margin-top: 3px; }
+
+  .sec-head { margin: 28px 0 14px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; }
+  .sec-head h2 { font-size: 22px; color: var(--navy); }
+  .sec-head span { font-size: 14.5px; color: var(--muted); }
+
+  .mod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .mod-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 1020px) { .mod-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 680px) { .mod-grid, .mod-grid.cols-2 { grid-template-columns: 1fr; } }
+
+  .m-card {
+    background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 18px; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+  .m-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(22, 50, 92, 0.1); border-color: var(--sky); }
+
+  .m-thumb { height: 158px; background: #E8F1FC; position: relative; overflow: hidden; }
+  .m-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .m-thumb-badge {
+    position: absolute; left: 10px; top: 10px; padding: 4px 10px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 800; background: rgba(22, 50, 92, 0.86); color: #FFF;
+  }
+  .m-thumb-rating {
+    position: absolute; right: 10px; top: 10px; padding: 4px 10px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 800; background: rgba(255, 255, 255, 0.92); color: #16325C;
+  }
+
+  .m-body { padding: 16px 18px 18px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
+  .m-body h3 { font-size: 18.5px; color: var(--navy); margin-bottom: 6px; }
+  .m-body p { font-size: 14.5px; color: var(--muted); margin-bottom: 14px; }
+
+  .m-btn {
+    display: block; text-align: center; text-decoration: none; padding: 11px 14px;
+    border-radius: 12px; font-size: 15.5px; font-weight: 800; color: #FFF; background: var(--navy);
+  }
+  .m-btn:hover { filter: brightness(1.1); }
+  .m-btn.amber { background: #B8650B; }
+  .m-btn.space { background: #26428B; }
+  .m-btn.purple { background: #6D28D9; }
+  .m-btn.green { background: #13795B; }
+  .m-btn.history { background: #9A3412; }
+
+  .fb-panel { margin-top: 28px; background: #FFF; border: 2px solid #CFE0F2; border-radius: 20px; padding: 22px 24px; }
+  .fb-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 14.5px; }
+  .fb-table th, .fb-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+  .fb-table th { background: #F4F8FD; color: var(--navy); font-weight: 800; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="pill-row">
+        <span class="hero-pill">⚓ 舰长编号：NEMO-2018</span>
+        <span class="hero-pill">🚀 12 大主题任务舱全矩阵 v3.0</span>
+        <span class="hero-pill">👁️ 零依赖纯网页 · 大屏 15 分钟护眼提醒</span>
+      </div>
+      <h1>NEMO 秘密学习基地 · 12 大探索舱</h1>
+      <p>涵盖<strong>6 套多形态英语</strong>、<strong>3 套非应试数学逻辑</strong>、<strong>1 套航母物理 &amp; AI 训练实验室</strong>、<strong>2 套大历史与语文思辨馆</strong>！建议每 2–3 天只给 NEMO 开 1 个新舱，玩完后点右上角把进度存档另存进谷歌网盘，换任何电脑永不丢记录！</p>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat"><div class="num" id="hubVocabCount">0</div><div class="lbl">📚 单词本累计</div></div>
+      <div class="h-stat"><div class="num" id="hubMasteredCount" style="color:#86EFAC;">0</div><div class="lbl">😎 已掌握单词</div></div>
+      <div class="h-stat"><div class="num" id="hubMedalCount">0 / 13</div><div class="lbl">🏆 已解锁勋章</div></div>
+      <div class="h-stat"><div class="num" id="hubRatedCount">0</div><div class="lbl">⭐ 已填评分套数</div></div>
+    </div>
+  </header>
+
+  <!-- Quick Access Row -->
+  <section class="quick-bar">
+    <div class="q-card vocab-card">
+      <div>
+        <h3>📚 统一单词总库 · 3D 闪卡 · 极速连线 · A4 打印</h3>
+        <p>所有 6 套英语点过的词自动汇总！工作日写作业晚了，用 <strong>5 分钟闪卡/连线</strong> 保底不断档！</p>
+      </div>
+      <a class="btn-primary amber" style="text-decoration:none;" href="06_互动教学工具箱/00_单词总库与闪卡连线中心.html">打开单词复习中心 →</a>
+    </div>
+    <div class="q-card">
+      <div style="width:100%;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+          <h3>☁️ 谷歌网盘存档（纯网页免装软件 · 换电脑永不丢！）</h3>
+          <span class="js-sync-pill" style="font-size:13px; font-weight:800; padding:3px 10px; border-radius:999px; border:1.5px solid #BFDBFE;">📁 纯网页模式</span>
+        </div>
+        <p style="margin-bottom:10px;">学完点<strong>【保存存档】</strong>存入 <code>NEMO_云端进度存档\NEMO_进度存档.json</code>；换新电脑点<strong>【导入网盘存档】</strong>一键无损合并恢复！</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button class="btn-primary" id="btnSaveJson" type="button">☁️ 保存存档到网盘 (.json)</button>
+          <label class="btn-outline" style="cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
+            📂 导入网盘存档 (.json)
+            <input type="file" id="inputLoadJson" accept=".json" style="display:none;">
+          </label>
+          <button class="btn-primary green" id="btnExportMd" type="button">💾 导出报告 (.md)</button>
+          <button class="btn-outline" id="btnCopyMd" type="button">📋 复制报告给 AI</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: ENGLISH (6 ANGLES) -->
+  <div class="sec-head">
+    <h2>✈️ 一、英语兴趣突破矩阵（6 套不同玩法：图鉴 / 侦探连载 / 太空分支 / 词根乐高 / 时态变形！）</h2>
+    <span>全部支持：逐词点译 + 英/美慢速发音 + 自动进统一单词本</span>
+  </div>
+
+  <section class="mod-grid">
+    <article class="m-card">
+      <div class="m-thumb">
+        <img src="06_互动教学工具箱/assets/images/fujian_cv18.jpg" alt="福建舰高清图鉴">
+        <span class="m-thumb-badge">英语 1 · 高清写实图鉴</span>
+        <span class="m-thumb-rating" id="rt-mod_a">待测试</span>
+      </div>
+      <div class="m-body">
+        <div>
+          <h3>航母、歼-20、挖掘机与长征火箭</h3>
+          <p>4 张高清写实大图（23 个部件热点），拆音节、拆词根，通关触发电磁弹射起飞考核！</p>
+        </div>
+        <a class="m-btn" href="06_互动教学工具箱/01_英语_中国航母与战机图鉴拆解.html">进入英语套组 1 →</a>
+      </div>
+    </article>
+
+    <article class="m-card">
+      <div class="m-thumb">
+        <img src="06_互动教学工具箱/assets/images/comic_p1_alarm.jpg" alt="机长侦探第1集">
+        <span class="m-thumb-badge">英语 2 · 侦探漫画第 1 集</span>
+        <span class="m-thumb-rating" id="rt-mod_b">待测试</span>
+      </div>
+      <div class="m-body">
+        <div>
+          <h3>机长侦探①：《福建舰雷达芯片》</h3>
+          <p>《屁股侦探》幽默风！高清画面找线索 + 英文推理抓贪吃海鸥 + 郑和司南彩蛋。</p>
+        </div>
+        <a class="m-btn amber" href="06_互动教学工具箱/02_英语_机长侦探漫画配音书.html">进入英语套组 2 →</a>
+      </div>
+    </article>
+
+    <article class="m-card">
+      <div class="m-thumb">
+        <img src="06_互动教学工具箱/assets/images/ep2_p1_station.jpg" onerror="this.onerror=null;this.src='06_互动教学工具箱/assets/images/comic_p3_robot_witness.jpg'" alt="机长侦探第2集">
+        <span class="m-thumb-badge">英语 6 · 侦探漫画第 2 集 NEW</span>
+        <span class="m-thumb-rating" id="rt-mod_i">待测试</span>
+      </div>
+      <div class="m-body">
+        <div>
+          <h3>机长侦探②：《上海复兴号高铁谜案》</h3>
+          <p>故事来到上海高铁站！车厢找毛线球与小爪印线索 + Did/saw 过去时彩蛋 + 古代八百里加急驿站！</p>
+        </div>
+        <a class="m-btn amber" href="06_互动教学工具箱/09_英语_机长侦探第2集_复兴号高铁谜案.html">进入英语套组 6 →</a>
+      </div>
+    </article>
+
+    <article class="m-card">
+      <div class="m-thumb">
+        <img src="06_互动教学工具箱/assets/images/tiangong_station.jpg" alt="天宫空间站冒险">
+        <span class="m-thumb-badge">英语 3 · 互动分支冒险书</span>
+        <span class="m-thumb-rating" id="rt-mod_d">待测试</span>
+      </div>
+      <div class="m-body">
+        <div>
+          <h3>《天宫空间站大冒险》3 结局</h3>
+          <p>由 NEMO 自己选剧情！修电池板还是拿手电探秘黑暗储藏舱（温和练勇气战胜怕黑）？</p>
+        </div>
+        <a class="m-btn space" href="06_互动教学工具箱/04_英语_天宫空间站互动冒险书.html">进入英语套组 3 →</a>
+      </div>
+    </article>
+
+    <article class="m-card">
+      <div class="m-thumb">
+        <img src="06_互动教学工具箱/assets/images/rocket_launcher.jpg" alt="超级词根造词工厂">
+        <span class="m-thumb-badge">英语 4 · 词根与拼读工厂</span>
+        <span class="m-thumb-rating" id="rt-mod_e">待测试</span>
+      </div>
+      <div class="m-body">
+        <div>
+          <h3>超级词根 &amp; 自然拼读造词工厂</h3>
+          <p>乐高式拼装 <code>sub-/tele-/auto-/micro-</code> 造长词（未来托福思维），外加押韵发射台！</p>
+        </div>
+        <a class="m-btn purple" href="06_互动教学工具箱/05_英语_超级词根与拼读造词工厂.html">进入英语套组 4 →</a>
+      </div>
+    </article>
+
+    <article class="m-card">
+      <div class="m-thumb">
+        <img src="06_互动教学工具箱/assets/images/fuxing_train.jpg" onerror="this.onerror=null;this.src='06_互动教学工具箱/assets/images/j20_fighter.jpg'" alt="时态变形器">
+        <span class="m-thumb-badge">英语 5 · 时态拉杆变形器 NEW</span>
+        <span class="m-thumb-rating" id="rt-mod_h">待测试</span>
+      </div>
+      <div class="m-body">
+        <div>
+          <h3>超跑、高铁、运-20 与山东舰时态器</h3>
+          <p>专为解决二年级 <code>do/does</code>、三单与过去时枯燥痛点！拨动数量/时间拉杆亲眼看动词变形！</p>
+        </div>
+        <a class="m-btn" href="06_互动教学工具箱/08_英语_超级汽车与高铁时态变形器.html">进入英语套组 5 →</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- SECTION 2: MATH LOGIC + SCIENCE & AI LABS (4 SETS) -->
+  <div class="sec-head">
+    <h2>🧠 二、非应试数学逻辑、密码概率、航母物理与 AI 训练实验室（4 套硬核 STEM）</h2>
+    <span>对标国外 Beast Academy / Brilliant / MIT 动手探究风格 · 零套路死背</span>
+  </div>
+
+  <section class="mod-grid cols-2">
+    <article class="m-card">
+      <div class="m-thumb">
+        <img src="06_互动教学工具箱/assets/images/j20_fighter.jpg" alt="思维实验室">
+        <span class="m-thumb-badge">数学 1 · 方程 / 逻辑 / 二进制 / 博弈</span>
+        <span class="m-thumb-rating" id="rt-mod_c">待测试</span>
+      </div>
+      <div class="m-body">
+        <div>
+          <h3>思维实验室与航母调度（4 大实验）</h3>
+          <p>物理倾斜天平（代换方程）+ 机库逻辑与真假机器人反证法 + AI 二进制密码灯 + 12 枚信号弹必胜博弈。</p>
+        </div>
+        <a class="m-btn green" href="06_互动教学工具箱/03_数学_思维实验室与航母调度.html">进入数学套组 1 →</a>
+      </div>
+    </article>
+
+    <article class="m-card">
+      <div class="m-thumb">
+        <img src="06_互动教学工具箱/assets/images/heavy_excavator.jpg" alt="空间几何与一笔画">
+        <span class="m-thumb-badge">数学 2 · 空间几何与图论工程</span>
+        <span class="m-thumb-rating" id="rt-mod_f">待测试</span>
+      </div>
+      <div class="m-body">
+        <div>
+          <h3>舰队空间几何与“一笔画”调度工程</h3>
+          <p>欧拉一笔画奇偶点证明 + 立体导弹塔三视图数隐藏方块 + 装甲板激光割补面积实验！</p>
+        </div>
+        <a class="m-btn green" href="06_互动教学工具箱/06_数学_舰队空间几何与一笔画工程.html">进入数学套组 2 →</a>
+      </div>
+    </article>
+
+    <article class="m-card">
+      <div class="m-thumb">
+        <img src="06_互动教学工具箱/assets/images/supercar_cutaway.jpg" onerror="this.onerror=null;this.src='06_互动教学工具箱/assets/images/rocket_launcher.jpg'" alt="密码破译与概率直觉">
+        <span class="m-thumb-badge">数学 3 · 密码学 / 数列 / 概率 NEW</span>
+        <span class="m-thumb-rating" id="rt-mod_j">待测试</span>
+      </div>
+      <div class="m-body">
+        <div>
+          <h3>凯撒密码破译、斐波那契与 100 次概率实验</h3>
+          <p>旋转古罗马密码轮破译密电 + 给爸爸写密信 + 炮弹三角数与斐波那契 + 100 次极速概率模拟！</p>
+        </div>
+        <a class="m-btn green" href="06_互动教学工具箱/10_数学_密码破译与概率直觉实验室.html">进入数学套组 3 →</a>
+      </div>
+    </article>
+
+    <article class="m-card">
+      <div class="m-thumb">
+        <img src="06_互动教学工具箱/assets/images/physics_jet_ship.jpg" onerror="this.onerror=null;this.src='06_互动教学工具箱/assets/images/fujian_cv18.jpg'" alt="航母物理与 AI 训练">
+        <span class="m-thumb-badge">科学 &amp; AI · 物理模拟 + 亲手训 AI NEW</span>
+        <span class="m-thumb-rating" id="rt-mod_k">待测试</span>
+      </div>
+      <div class="m-body">
+        <div>
+          <h3>航母浮力、歼-20 升力与“训练雷达 AI”</h3>
+          <p>8 万吨钢铁航母为何不沉？歼-20 风洞四力模拟！还能亲手给雷达 AI 喂数据画分界线，悟透 AI 原理！</p>
+        </div>
+        <a class="m-btn space" href="06_互动教学工具箱/11_科学AI_航母浮力与飞机升力互动实验室.html">进入科学 AI 实验室 →</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- SECTION 3: CHINESE, HISTORY & CRITICAL THINKING (2 SETS) -->
+  <div class="sec-head">
+    <h2>🏛️ 三、大历史、策略成语、口头表达与 AI 时代批判性思维（2 套爸爸主场！）</h2>
+    <span>把爸爸热爱的历史变成 NEMO 的人文深度、思辨力与表达力</span>
+  </div>
+
+  <section class="mod-grid cols-2">
+    <article class="m-card">
+      <div class="m-thumb">
+        <img src="06_互动教学工具箱/assets/images/ancient_inventions.jpg" alt="古代中国黑科技">
+        <span class="m-thumb-badge">语文历史 1 · 黑科技 &amp; AI 抓虫</span>
+        <span class="m-thumb-rating" id="rt-mod_g">待测试</span>
+      </div>
+      <div class="m-body">
+        <div>
+          <h3>古代中国黑科技 &amp; “AI 说谎了？来抓虫！”</h3>
+          <p>精读木牛流马/郑和宝船/投石机，专门抓出糊涂 AI 科普文里的 3 处假话（防盲信 AI），再变身小主播！</p>
+        </div>
+        <a class="m-btn history" href="06_互动教学工具箱/07_语文历史_古代黑科技与思辨小主播.html">进入语文历史 1 →</a>
+      </div>
+    </article>
+
+    <article class="m-card">
+      <div class="m-thumb">
+        <img src="06_互动教学工具箱/assets/images/silk_road_relay.jpg" onerror="this.onerror=null;this.src='06_互动教学工具箱/assets/images/zhenghe_compass.jpg'" alt="东西方历史对照与成语破案">
+        <span class="m-thumb-badge">语文历史 2 · 全球史与成语兵法 NEW</span>
+        <span class="m-thumb-rating" id="rt-mod_l">待测试</span>
+      </div>
+      <div class="m-body">
+        <div>
+          <h3>东西方时空对照、军事成语破案与父子辩论</h3>
+          <p>破译《草船借箭》《围魏救赵》《纸上谈兵》5 大策略兵法，对照汉朝 vs 罗马、郑和 vs 哥伦布，再开父子辩论赛！</p>
+        </div>
+        <a class="m-btn history" href="06_互动教学工具箱/12_历史语文_东西方时空对照与成语破案.html">进入语文历史 2 →</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- Live Feedback Summary Table -->
+  <section class="fb-panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <h2 style="font-size:21px; color:var(--navy);">📋 实时评分反馈汇总面板（NEMO &amp; 家长双视角）</h2>
+        <p style="font-size:14.5px; color:var(--muted);">在任意模块页面最底部提交打分后，这里会自动汇总。玩完点上方<strong>【保存存档到网盘】</strong>或<strong>【复制报告给 AI】</strong>即可持续进化！</p>
+      </div>
+      <button class="btn-outline" id="btnResetAll" type="button" style="border-color:#CBD5E1; color:#64748B;">重置本机缓存</button>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table class="fb-table">
+        <thead>
+          <tr>
+            <th>模块名称</th><th>NEMO 感受</th><th>难度反馈</th><th>家长兴趣/效果</th><th>专注时长</th><th>家长笔记</th>
+          </tr>
+        </thead>
+        <tbody id="fbTbody"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script src="06_互动教学工具箱/nemo_core.js"></script>
+<script>
+(function () {
+  function renderHubData() {
+    var vocab = NemoCore.getVocabList();
+    var mastered = vocab.filter(function (w) { return w.mastery === 2; }).length;
+    var medals = NemoCore.getMedals();
+    var medalCnt = Object.keys(medals).filter(function (k) { return medals[k]; }).length;
+    var fb = NemoCore.getAllFeedback();
+    var fbKeys = Object.keys(fb);
+
+    document.getElementById("hubVocabCount").textContent = vocab.length;
+    document.getElementById("hubMasteredCount").textContent = mastered;
+    document.getElementById("hubMedalCount").textContent = medalCnt + " / 13";
+    document.getElementById("hubRatedCount").textContent = fbKeys.length;
+
+    Object.keys(NemoCore.MODULE_META).forEach(function (k) {
+      var badge = document.getElementById("rt-" + k);
+      if (!badge) return;
+      if (fb[k] && fb[k].kidMood) {
+        badge.textContent = "⭐ " + fb[k].kidMood.split("(")[0] + (medals[k] ? " · 🏆" : "");
+        badge.style.background = "#FEF3C7"; badge.style.color = "#92400E";
+      } else if (medals[k]) {
+        badge.textContent = "🏆 已通关";
+        badge.style.background = "#E6F7F0"; badge.style.color = "#13795B";
+      }
+    });
+
+    var tbody = document.getElementById("fbTbody");
+    if (!fbKeys.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748B; padding:22px;">还没有评分记录哦～带 NEMO 体验任意一个任务舱，在页面最底部打分保存，这里立刻显示！</td></tr>';
+    } else {
+      tbody.innerHTML = fbKeys.map(function (k) {
+        var r = fb[k];
+        return '<tr><td><strong>' + (r.moduleName || k) + '</strong></td><td>' + (r.kidMood || '-') + '</td><td>' + (r.kidDiff || '-') + '</td><td>兴趣 ' + (r.parentInterest || 0) + '★ / 效果 ' + (r.parentEffect || 0) + '★</td><td>' + (r.focusMinutes || '-') + ' 分钟</td><td>' + (r.parentNote || '—') + '</td></tr>';
+      }).join("");
+    }
+  }
+
+  renderHubData();
+  NemoCore.probeCloudSync(function (synced) { if (synced) renderHubData(); });
+
+  document.getElementById("btnSaveJson").addEventListener("click", function () { NemoCore.exportArchiveJson(); });
+  document.getElementById("inputLoadJson").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (f) { NemoCore.importArchiveFile(f, function () { renderHubData(); }); e.target.value = ""; }
+  });
+  document.getElementById("btnExportMd").addEventListener("click", function () { NemoCore.downloadMarkdownReport(); });
+  document.getElementById("btnCopyMd").addEventListener("click", function () {
+    var md = NemoCore.buildMarkdownReport();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(md).then(function () {
+        NemoCore.toast("📋 报告已复制到剪贴板！直接粘贴发给 AI 即可！");
+      }).catch(function () { NemoCore.downloadMarkdownReport(); });
+    } else { NemoCore.downloadMarkdownReport(); }
+  });
+  document.getElementById("btnResetAll").addEventListener("click", function () {
+    if (confirm("确定要清空本机浏览器的缓存记录吗？（谷歌网盘里已保存的 JSON 文件不会被删除）")) {
+      try {
+        localStorage.removeItem("nemo_vocab_bank_v2");
+        localStorage.removeItem("nemo_feedback_v2");
+        localStorage.removeItem("nemo_medals_v2");
+        localStorage.removeItem("nemo_unsaved_dirty_v2");
+        localStorage.removeItem("nemo_medal_a");
+        localStorage.removeItem("nemo_medal_b");
+        localStorage.removeItem("nemo_medal_c");
+      } catch (e) {}
+      location.reload();
+    }
+  });
+})();
+</script>
+</body>
+</html>

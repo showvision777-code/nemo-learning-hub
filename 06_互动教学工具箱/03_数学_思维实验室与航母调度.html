@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学套组 1 · 思维实验室与航母调度 | NEMO 基地</title>
+<link rel="stylesheet" href="nemo_theme.css">
+<style>
+  :root {
+    --bg: #F2F7F5;
+    --surface: #FFFFFF;
+    --navy: #16325C;
+    --green: #13795B;
+    --green-dark: #0D5942;
+    --green-soft: #E5F6EF;
+    --sky: #2563EB;
+    --sky-soft: #EBF3FF;
+    --amber: #C27803;
+    --amber-soft: #FEF5E0;
+    --coral: #D14343;
+    --ink: #1E293B;
+    --muted: #52637A;
+    --line: #CFE0D9;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+
+  /* Top Bar */
+  .topbar {
+    background: var(--green-dark);
+    color: #FFF;
+    padding: 12px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 4px 14px rgba(13, 89, 66, 0.2);
+  }
+
+  .top-left { display: flex; align-items: center; gap: 14px; }
+
+  .back-btn {
+    color: #E6F7F0;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .back-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+  .top-title { font-size: 19px; font-weight: 700; }
+
+  .top-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+  .prog-pill {
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFF;
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .timer-pill {
+    background: #FEF5E0;
+    color: #8A5200;
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .container {
+    max-width: 1160px;
+    margin: 22px auto 0;
+    padding: 0 20px;
+  }
+
+  /* Lab Tabs */
+  .lab-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  @media (max-width: 860px) {
+    .lab-tabs { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .lab-tab {
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .lab-tab:hover { border-color: var(--green); }
+  .lab-tab.active {
+    background: var(--green-soft);
+    border-color: var(--green);
+    box-shadow: 0 6px 16px rgba(19, 121, 91, 0.14);
+  }
+  .lab-tab .lt-title { display: block; font-size: 17px; font-weight: 800; color: var(--navy); }
+  .lab-tab .lt-sub { display: block; font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+  .lab-tab .lt-star { float: right; font-size: 16px; }
+
+  /* Lab Panels */
+  .lab-section { display: none; }
+  .lab-section.active { display: block; }
+
+  .panel {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 20px;
+    padding: 24px 26px;
+    box-shadow: 0 8px 22px rgba(13, 89, 66, 0.06);
+  }
+
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1.5px solid var(--line);
+  }
+
+  .panel-head h2 { font-size: 24px; color: var(--navy); }
+
+  .level-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .lvl-btn {
+    border: 2px solid var(--line);
+    background: #F8FAFC;
+    color: var(--ink);
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .lvl-btn.active { background: var(--navy); color: #FFF; border-color: var(--navy); }
+
+  .btn-primary {
+    border: none;
+    background: var(--green);
+    color: #FFF;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-primary:hover { background: var(--green-dark); }
+
+  .btn-outline {
+    border: 2px solid var(--sky);
+    background: #FFF;
+    color: var(--sky);
+    padding: 9px 16px;
+    border-radius: 12px;
+    font-size: 15.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-outline:hover { background: var(--sky-soft); }
+
+  .msg-box {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 700;
+    display: none;
+  }
+  .msg-box.show { display: block; }
+  .msg-box.ok { background: var(--green-soft); color: var(--green-dark); border: 1.5px solid #86EFAC; }
+  .msg-box.err { background: #FEF2F2; color: #B91C1C; border: 1.5px solid #FCA5A5; }
+  .msg-box.info { background: var(--amber-soft); color: #7C4400; border: 1.5px solid #FCD34D; }
+
+  .feynman-box {
+    margin-top: 18px;
+    background: #FFFBF0;
+    border-left: 5px solid var(--amber);
+    border-radius: 0 14px 14px 0;
+    padding: 14px 18px;
+    font-size: 16px;
+    color: #5C4012;
+  }
+
+  /* ===== LAB 1: Balance Scale ===== */
+  .scale-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .scale-grid { grid-template-columns: 1fr; } }
+
+  .scale-stage {
+    background: #F4F9FD;
+    border: 1.5px solid #CFE0F2;
+    border-radius: 16px;
+    padding: 18px;
+  }
+
+  .eq-card {
+    background: #FFFFFF;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .eq-side {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .item-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .it-drone { background: #DBEAFE; color: #1E40AF; border: 1.5px solid #93C5FD; }
+  .it-j15 { background: #E0E7FF; color: #3730A3; border: 1.5px solid #A5B4FC; }
+  .it-j20 { background: #16325C; color: #FFF; }
+  .it-missile { background: #FEE2E2; color: #991B1B; border: 1.5px solid #FCA5A5; }
+  .it-ton { background: #FEF3C7; color: #92400E; border: 1.5px solid #FCD34D; }
+
+  .weight-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  .w-opt {
+    min-width: 74px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #FFF;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .w-opt:hover { border-color: var(--sky); background: var(--sky-soft); }
+  .w-opt.selected { background: var(--sky); color: #FFF; border-color: var(--sky); }
+
+  /* ===== LAB 2: Logic Grid & Truth-Teller ===== */
+  .clue-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .clue-item {
+    background: var(--sky-soft);
+    border-left: 5px solid var(--sky);
+    padding: 12px 16px;
+    border-radius: 0 12px 12px 0;
+    font-size: 17.5px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .logic-table {
+    width: 100%;
+    max-width: 680px;
+    border-collapse: separate;
+    border-spacing: 8px;
+    margin: 16px 0;
+  }
+
+  .logic-table th {
+    background: #EFF5F9;
+    color: var(--navy);
+    padding: 14px 12px;
+    border-radius: 10px;
+    font-size: 17px;
+  }
+
+  .logic-cell {
+    height: 70px;
+    background: #FFFFFF;
+    border: 2px solid #CBD5E1;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 900;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s;
+  }
+  .logic-cell:hover { border-color: var(--sky); background: #F8FBFF; }
+  .logic-cell.mark-no { background: #FEF2F2; color: #DC2626; border-color: #FCA5A5; }
+  .logic-cell.mark-yes { background: #E5F6EF; color: #13795B; border-color: #4ADE80; }
+
+  /* Truth Teller UI */
+  .robot-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 16px 0;
+  }
+  @media (max-width: 720px) { .robot-row { grid-template-columns: 1fr; } }
+
+  .robot-card {
+    background: #F8FAFC;
+    border: 2px solid #CBD5E1;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+  }
+  .robot-card .r-quote {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 8px 0 10px;
+  }
+  .truth-lamp {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 14.5px;
+    font-weight: 800;
+    background: #E2E8F0;
+    color: #475569;
+  }
+  .truth-lamp.t-true { background: #DCFCE7; color: #166534; }
+  .truth-lamp.t-false { background: #FEE2E2; color: #991B1B; }
+
+  /* ===== LAB 3: Binary Switch Lab ===== */
+  .target-banner {
+    background: linear-gradient(135deg, #16325C, #244C87);
+    color: #FFF;
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .target-num {
+    font-size: 46px;
+    font-weight: 900;
+    color: #FFD166;
+    line-height: 1;
+  }
+
+  .switch-board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin: 20px 0;
+  }
+  @media (max-width: 700px) { .switch-board { grid-template-columns: repeat(3, 1fr); } }
+
+  .bit-card {
+    background: #F8FAFC;
+    border: 2.5px solid #CBD5E1;
+    border-radius: 18px;
+    padding: 18px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .bit-card.on {
+    background: #FEF9E6;
+    border-color: #D97706;
+    box-shadow: 0 8px 20px rgba(217, 119, 6, 0.2);
+    transform: translateY(-3px);
+  }
+
+  .lamp-bulb {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    background: #CBD5E1;
+    border: 3px solid #94A3B8;
+    transition: all 0.2s;
+  }
+  .bit-card.on .lamp-bulb {
+    background: #FACC15;
+    border-color: #B45309;
+    box-shadow: 0 0 22px rgba(250, 204, 21, 0.9);
+  }
+
+  .bit-val { font-size: 32px; font-weight: 900; color: var(--navy); }
+  .bit-code {
+    margin-top: 6px;
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 800;
+    background: #E2E8F0;
+    color: #475569;
+  }
+  .bit-card.on .bit-code { background: #13795B; color: #FFF; }
+
+  .sum-readout {
+    background: #F4F9FD;
+    border: 2px solid #BFDBFE;
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  /* ===== LAB 4: Strategy Game (Nim 12) ===== */
+  .nim-stage {
+    background: #F4F9FD;
+    border: 2px solid #CFE0F2;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 16px 0;
+  }
+
+  .missile-rack {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 8px;
+    margin: 16px 0;
+  }
+  @media (max-width: 720px) { .missile-rack { grid-template-columns: repeat(6, 1fr); } }
+
+  .m-slot {
+    background: #FFFFFF;
+    border: 2px solid #93C5FD;
+    border-radius: 12px;
+    padding: 12px 4px;
+    text-align: center;
+    transition: all 0.25s;
+  }
+  .m-slot .m-icon { font-size: 26px; display: block; }
+  .m-slot .m-num { font-size: 14px; font-weight: 800; color: var(--navy); margin-top: 4px; display: block; }
+  .m-slot.used {
+    background: #E2E8F0;
+    border-color: #CBD5E1;
+    opacity: 0.3;
+    transform: scale(0.92);
+  }
+  .m-slot.milestone {
+    border-color: #F59E0B;
+    background: #FEF9E6;
+  }
+
+  .nim-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 14px;
+  }
+
+  .secret-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+  }
+  @media (max-width: 760px) { .secret-steps { grid-template-columns: 1fr; } }
+
+  .secret-card {
+    background: #FFF;
+    border: 1.5px solid #E2D6B8;
+    border-radius: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+  }
+  .secret-card summary { font-weight: 800; color: #8A5200; font-size: 15.5px; cursor: pointer; }
+  .secret-card p { margin-top: 8px; font-size: 15px; color: var(--ink); }
+
+  /* Eye-Care Modal */
+  .modal-mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 20px;
+  }
+  .modal-mask.show { display: flex; }
+  .modal-box {
+    background: #FFF;
+    border-radius: 22px;
+    max-width: 480px;
+    width: 100%;
+    padding: 28px;
+    text-align: center;
+    border: 3px solid #86EFAC;
+  }
+  .rest-sec { font-size: 46px; font-weight: 800; color: var(--green); margin: 12px 0 18px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="top-left">
+    <a class="back-btn" href="../NEMO_学习基地.html">← 返回基地</a>
+    <div class="top-title">🧠 版本 C：数学思维实验室与航母调度</div>
+  </div>
+  <div class="top-right">
+    <div class="prog-pill" id="labProgPill">⭐ 已完成实验：0 / 4</div>
+    <div class="timer-pill" id="timerPill">👁️ 护眼计时 00:00 / 15:00</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="lab-tabs">
+    <button class="lab-tab active" data-lab="lab1">
+      <span class="lt-star" id="star-lab1">☆</span>
+      <span class="lt-title">⚖️ 实验 1：航母配平天平</span>
+      <span class="lt-sub">可视化方程与等量代换</span>
+    </button>
+    <button class="lab-tab" data-lab="lab2">
+      <span class="lt-star" id="star-lab2">☆</span>
+      <span class="lt-title">🕵️ 实验 2：机库逻辑推理</span>
+      <span class="lt-sub">排除网格 + 真假机器人</span>
+    </button>
+    <button class="lab-tab" data-lab="lab3">
+      <span class="lt-star" id="star-lab3">☆</span>
+      <span class="lt-title">💡 实验 3：AI 二进制密码灯</span>
+      <span class="lt-sub">像雷达电脑一样用 0/1 编码</span>
+    </button>
+    <button class="lab-tab" data-lab="lab4">
+      <span class="lt-star" id="star-lab4">☆</span>
+      <span class="lt-title">🎯 实验 4：导弹发射博弈</span>
+      <span class="lt-sub">挑战 AI · 发现必胜不变量</span>
+    </button>
+  </div>
+
+  <!-- ================= LAB 1: BALANCE SCALE ================= -->
+  <section class="lab-section active" id="lab1">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>⚖️ 实验 1：航母甲板平衡实验（不用背口诀，亲眼看见“方程”）</h2>
+        <div class="level-pills" id="scaleLevels">
+          <button class="lvl-btn active" data-sl="0">第 1 关：热身平衡</button>
+          <button class="lvl-btn" data-sl="1">第 2 关：战机代换</button>
+          <button class="lvl-btn" data-sl="2">第 3 关：双秤消元</button>
+        </div>
+      </div>
+
+      <div class="scale-grid">
+        <div class="scale-stage">
+          <div style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:10px;">📊 已知甲板称重情报（都是完全平衡的！）</div>
+          <div id="scaleClues"></div>
+
+          <!-- Dynamic Live Physics Balance Beam -->
+          <div style="margin-top:14px; font-size:15.5px; font-weight:700; color:var(--muted);">🔬 实时测试天平：在右边点击你猜的重量，看天平会不会变平！</div>
+          <svg viewBox="0 0 540 205" style="width:100%; height:auto; margin-top:8px;">
+            <rect width="540" height="205" fill="#EAF3FC" rx="12"/>
+            <!-- Fulcrum -->
+            <polygon points="270,178 242,132 298,132" fill="#16325C"/>
+            <rect x="210" y="176" width="120" height="12" rx="6" fill="#334155"/>
+            <!-- Tilting Beam -->
+            <g id="beamGroup" style="transform-origin: 270px 132px; transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);">
+              <line x1="85" y1="132" x2="455" y2="132" stroke="#1E3A5F" stroke-width="8" stroke-linecap="round"/>
+              <!-- Left Pan -->
+              <rect x="42" y="88" width="136" height="38" rx="10" fill="#2563EB"/>
+              <text id="beamLeftTxt" x="110" y="112" fill="#FFF" font-size="16" font-weight="900" text-anchor="middle">1 架无人机 = ?</text>
+              <!-- Right Pan -->
+              <rect x="362" y="88" width="136" height="38" rx="10" fill="#D97706"/>
+              <text id="beamRightTxt" x="430" y="112" fill="#FFF" font-size="17" font-weight="900" text-anchor="middle">请点击猜重量</text>
+            </g>
+            <circle cx="270" cy="132" r="9" fill="#FACC15" stroke="#16325C" stroke-width="3"/>
+            <text id="beamStatusTxt" x="270" y="34" fill="#16325C" font-size="18" font-weight="900" text-anchor="middle">选择右边的吨数，观察天平倾斜方向！</text>
+          </svg>
+        </div>
+
+        <div>
+          <h3 id="scaleQTitle" style="font-size:21px; color:var(--navy); margin-bottom:8px;"></h3>
+          <p id="scaleQDesc" style="font-size:16px; color:var(--muted); margin-bottom:14px;"></p>
+
+          <div style="font-size:15.5px; font-weight:800; color:var(--navy);">👇 点击数字，放上测试天平右盘：</div>
+          <div class="weight-picker" id="weightPicker"></div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+            <button class="btn-outline" id="btnScaleVisualHint" type="button">✨ 看动画拆解思路</button>
+          </div>
+
+          <div class="msg-box" id="scaleMsg"></div>
+
+          <div class="feynman-box">
+            <strong>🗣️ 费曼小老师挑战：</strong>算出来之后，别急着翻页！请告诉爸爸：“我是怎么一步一步把大飞机换成小飞机（或把两台秤相减）算出来的？”
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LAB 2: LOGIC GRID & TRUTH TELLER ================= -->
+  <section class="lab-section" id="lab2">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>🕵️ 实验 2：屁股侦探式 · 逻辑推理阵（不靠猜，靠证据证明！）</h2>
+        <div class="level-pills" id="logicLevels">
+          <button class="lvl-btn active" data-ll="0">第 1 关：三大航母排除</button>
+          <button class="lvl-btn" data-ll="1">第 2 关：机库左右顺序</button>
+          <button class="lvl-btn" data-ll="2">第 3 关：真假机器人（高手）</button>
+        </div>
+      </div>
+
+      <div id="logicGridWrap">
+        <ul class="clue-list" id="logicClues"></ul>
+        <p style="font-size:15.5px; color:var(--muted);">💡 玩法：点击表格里的方格，在 <strong>空白 → ✗（不可能）→ ✓（一定在这里）</strong> 之间切换。每行每列只能有 1 个 ✓！</p>
+        <table class="logic-table" id="logicTable"></table>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn-primary" id="btnCheckLogic" type="button">🔍 提交推理结论</button>
+          <button class="btn-outline" id="btnResetLogic" type="button">🔄 清空表格</button>
+        </div>
+      </div>
+
+      <!-- Level 3: Proof by Cases (Truth Teller) -->
+      <div id="truthWrap" style="display:none;">
+        <div class="clue-item" style="margin-bottom:14px;">
+          🔐 机密任务：只有 <strong>1 个密码箱（A / B / C）</strong> 里装着航母设计图！下面 3 个机器人各说了一句话，但是<strong>只有 1 个机器人说了真话，另外 2 个都在说谎！</strong>
+        </div>
+
+        <div style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:8px;">🔬 先用“假设检验器”试一试（数学里超厉害的【分类讨论法】）：</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <button class="btn-outline" data-assume="A" type="button">假设图纸在 A 箱</button>
+          <button class="btn-outline" data-assume="B" type="button">假设图纸在 B 箱</button>
+          <button class="btn-outline" data-assume="C" type="button">假设图纸在 C 箱</button>
+        </div>
+
+        <div class="robot-row">
+          <div class="robot-card">
+            <div style="font-size:36px;">🤖</div>
+            <div style="font-weight:800; color:var(--muted);">1 号机器人</div>
+            <div class="r-quote">“图纸在 A 箱里。”</div>
+            <span class="truth-lamp" id="lampR1">等待假设检验</span>
+          </div>
+          <div class="robot-card">
+            <div style="font-size:36px;">🤖</div>
+            <div style="font-weight:800; color:var(--muted);">2 号机器人</div>
+            <div class="r-quote">“图纸【不在】A 箱里。”</div>
+            <span class="truth-lamp" id="lampR2">等待假设检验</span>
+          </div>
+          <div class="robot-card">
+            <div style="font-size:36px;">🤖</div>
+            <div style="font-weight:800; color:var(--muted);">3 号机器人</div>
+            <div class="r-quote">“图纸【不在】C 箱里。”</div>
+            <span class="truth-lamp" id="lampR3">等待假设检验</span>
+          </div>
+        </div>
+
+        <div style="font-size:16.5px; font-weight:800; color:var(--navy); margin:16px 0 10px;">👉 哪种假设下，正好只有【1 个真话，2 个假话】？点击打开正确的密码箱：</div>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <button class="btn-primary" data-pickbox="A" type="button">📦 打开 A 箱</button>
+          <button class="btn-primary" data-pickbox="B" type="button">📦 打开 B 箱</button>
+          <button class="btn-primary" data-pickbox="C" type="button">📦 打开 C 箱</button>
+        </div>
+      </div>
+
+      <div class="msg-box" id="logicMsg"></div>
+
+      <div class="feynman-box">
+        <strong>🗣️ 费曼小老师挑战：</strong>试试只靠嘴说，告诉爸爸第 3 关为什么不能是 A 箱、也不能是 B 箱！能说清“假设 → 发现矛盾 → 排除”，你就是真正的逻辑大侦探！
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LAB 3: BINARY SWITCHES ================= -->
+  <section class="lab-section" id="lab3">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>💡 实验 3：AI 雷达二进制密码灯（电脑与战机雷达的秘密语言！）</h2>
+        <div class="level-pills" id="binLevels"></div>
+      </div>
+
+      <div class="target-banner">
+        <div>
+          <div style="font-size:15px; color:#BFD8F8; font-weight:700;" id="binMissionTag">任务 1 / 5</div>
+          <div style="font-size:22px; font-weight:800; margin-top:4px;" id="binMissionDesc">请点亮开关灯，拼出密码数字！</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:14px; color:#BFD8F8;">目标信号值</div>
+          <div class="target-num" id="binTargetNum">5</div>
+        </div>
+      </div>
+
+      <p style="font-size:16px; color:var(--muted);">💡 计算机内部没有手指，只有<strong>亮（1）</strong>和<strong>灭（0）</strong>两种开关！点击下面 5 盏代表 <strong>16、8、4、2、1</strong> 的信号灯，让它们的总和刚好等于目标战机编号！</p>
+
+      <div class="switch-board" id="switchBoard"></div>
+
+      <div class="sum-readout">
+        <div>当前总和：<span id="binFormula" style="color:var(--sky);">0</span> ＝ <span id="binSum" style="font-size:30px; color:var(--green);">0</span></div>
+        <div>电脑二进制编码：<code id="binCode" style="background:#16325C; color:#FFD166; padding:5px 14px; border-radius:8px; font-size:22px; letter-spacing:3px;">00000</code></div>
+      </div>
+
+      <div class="msg-box" id="binMsg"></div>
+
+      <div class="feynman-box">
+        <strong>🤖 AI 时代思考题：</strong>你发现了没有？每盏灯的数字都是右边那盏灯的 <strong>2 倍</strong>（1 → 2 → 4 → 8 → 16）。如果再往左边加第 6 盏灯，它应该是多少？（提示：16 × 2 = ?）
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LAB 4: STRATEGY GAME (NIM 12) ================= -->
+  <section class="lab-section" id="lab4">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>🎯 实验 4：12 枚信号弹博弈（先跟电脑实战，再自己发现 100% 必胜绝招！）</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="lvl-btn active" id="nimModeEasy" type="button">新手 AI（陪练）</button>
+          <button class="lvl-btn" id="nimModePro" type="button">大师 AI（终极挑战）</button>
+          <button class="btn-outline" id="nimRestartFirst" type="button">🔄 我先手重开</button>
+          <button class="btn-outline" id="nimRestartSecond" type="button">🔄 让电脑先手</button>
+        </div>
+      </div>
+
+      <div style="font-size:16.5px; color:var(--ink); background:var(--green-soft); padding:12px 16px; border-radius:12px;">
+        <strong>📜 游戏规则：</strong>甲板上有 <strong>12 枚</strong> 信号弹。你和电脑轮流发射，每次只能发射 <strong>1 枚</strong> 或 <strong>2 枚</strong>。<strong>谁发射走最后 1 枚（让剩余变成 0），谁就获胜！</strong>
+      </div>
+
+      <div class="nim-stage">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div style="font-size:20px; font-weight:800; color:var(--navy);">剩余信号弹：<span id="nimLeft" style="font-size:30px; color:var(--sky);">12</span> 枚</div>
+          <div id="nimTurnTxt" style="font-size:17px; font-weight:800; color:var(--green);">轮到 NEMO 舰长出招！</div>
+        </div>
+
+        <div class="missile-rack" id="missileRack"></div>
+
+        <div class="nim-actions">
+          <button class="btn-primary" id="btnTake1" type="button" style="font-size:19px; padding:14px 28px;">🚀 发射 1 枚</button>
+          <button class="btn-primary" id="btnTake2" type="button" style="font-size:19px; padding:14px 28px; background:var(--sky);">🚀🚀 发射 2 枚</button>
+        </div>
+        <div id="nimLog" style="margin-top:14px; font-size:15px; color:var(--muted); text-align:center;">对战记录将显示在这里...</div>
+      </div>
+
+      <div class="msg-box" id="nimMsg"></div>
+
+      <div style="margin-top:18px; font-size:17px; font-weight:800; color:#7C4400;">🔎 思辨探究区（自己玩 2 局后再逐个点开验证你的猜想！）：</div>
+      <div class="secret-steps">
+        <details class="secret-card">
+          <summary>线索 1：如果还剩 3 枚，轮到谁谁惨了？</summary>
+          <p>轮到谁出招，谁就必输！因为如果他拿 1 枚，剩 2 枚对方全拿走赢；如果他拿 2 枚，剩 1 枚对方拿走赢！</p>
+        </details>
+        <details class="secret-card">
+          <summary>线索 2：倒推回去，还有哪些“魔法数字”？</summary>
+          <p>除了 <strong>3</strong>，还有 <strong>6、9、12</strong>（全是 3 的倍数！）。只要你出完招后，留给对手的数量刚好是 9、6 或 3，对手就逃不出你的手掌心！</p>
+        </details>
+        <details class="secret-card">
+          <summary>终极绝招：该选先手还是后手？</summary>
+          <p>开局正好是 <strong>12（3 的倍数）</strong>！所以选<strong>“让电脑先手”</strong>！以后不管电脑发射 1 枚还是 2 枚，你都跟它凑成 <strong>3</strong>（它拿 1 你拿 2，它拿 2 你拿 1），连大师 AI 也 100% 打不赢你！</p>
+        </details>
+      </div>
+
+      <div class="feynman-box">
+        <strong>🏆 亲子对战任务：</strong>在上面打败一次<strong>“大师 AI”</strong>即可点亮本实验星星！学会之后，晚上找爸爸拿 12 个积木或硬币实战一局，赢了爸爸再当小老师教给他！
+      </div>
+    </div>
+  </section>
+
+  <div id="ratingHost"></div>
+</div>
+
+<!-- Eye-Care Modal -->
+<div class="modal-mask" id="eyeModal">
+  <div class="modal-box">
+    <h3>👁️ 鹰眼护眼任务时间到！</h3>
+    <p>动脑实验满 15 分钟啦！请站起来望向窗外 <strong>6 米以外的远方</strong>，让大脑和眼睛一起充电 20 秒！</p>
+    <div class="rest-sec" id="restCountdown">20 秒</div>
+    <button class="btn-primary" id="btnStartRest" type="button">开始 20 秒远眺倒计时</button>
+    <div style="margin-top:12px;">
+      <button class="btn-outline" id="btnSkipRest" type="button">继续使用（家长确认）</button>
+    </div>
+  </div>
+</div>
+
+<script src="nemo_core.js"></script>
+<script>
+(function () {
+  NemoCore.probeCloudSync();
+  NemoCore.mountRatingWidget("ratingHost", "mod_c");
+  // ===== Audio & Progress Tracking =====
+  var audioCtx = null;
+  function tone(f, d, type) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      var o = audioCtx.createOscillator();
+      var g = audioCtx.createGain();
+      o.type = type || "triangle";
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0.11, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + d);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + d);
+    } catch (e) {}
+  }
+  function fanfare() {
+    [523, 659, 784, 1046].forEach(function (f, i) {
+      setTimeout(function () { tone(f, 0.22, "triangle"); }, i * 100);
+    });
+  }
+
+  var labDone = { lab1: false, lab2: false, lab3: false, lab4: false };
+  function markLabDone(key) {
+    if (!labDone[key]) {
+      labDone[key] = true;
+      var st = document.getElementById("star-" + key);
+      if (st) { st.textContent = "⭐"; }
+    }
+    var cnt = 0;
+    Object.keys(labDone).forEach(function (k) { if (labDone[k]) cnt++; });
+    document.getElementById("labProgPill").textContent = "⭐ 已完成实验：" + cnt + " / 4";
+    if (cnt >= 3) {
+      NemoCore.awardMedal("mod_c", "🧠 思维指挥官勋章");
+      try { localStorage.setItem("nemo_medal_c", "1"); } catch (e) {}
+    }
+  }
+
+  // ===== Tab Switching =====
+  document.querySelectorAll(".lab-tab").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".lab-tab").forEach(function (b) { b.classList.remove("active"); });
+      document.querySelectorAll(".lab-section").forEach(function (s) { s.classList.remove("active"); });
+      btn.classList.add("active");
+      document.getElementById(btn.getAttribute("data-lab")).classList.add("active");
+    });
+  });
+
+  // =========================================================================
+  // LAB 1: CARRIER BALANCE SCALE (Visual Algebra & Substitution)
+  // =========================================================================
+  var SCALE_LEVELS = [
+    {
+      title: "第 1 关：1 架隐身无人机重几吨？",
+      desc: "观察左边的平衡情报：两架一模一样的无人机，刚好等于 14 吨配重。把数字放到右盘试试，看天平怎么偏！",
+      leftLabel: "1 架无人机",
+      answer: 7,
+      options: [5, 6, 7, 8, 9],
+      cluesHtml:
+        '<div class="eq-card"><span class="eq-side"><span class="item-pill it-drone">✈️ 无人机</span> + <span class="item-pill it-drone">✈️ 无人机</span></span><span>⚖️ 等于</span><span class="eq-side"><span class="item-pill it-ton">🧱 14 吨</span></span></div>',
+      visualHint: "✨ 拆解思路：两架一样的无人机加起来是 14 吨，把 14 平均分成 2 份（一半），每架正好是 7 吨！"
+    },
+    {
+      title: "第 2 关：先算 1 架无人机重几吨？",
+      desc: "现在有两台天平！仔细看第 1 台天平：1 架歼-15 可以完全换成 2 架无人机。那第 2 台天平左边相当于几架无人机？",
+      leftLabel: "1 架无人机",
+      answer: 6,
+      options: [4, 5, 6, 7, 9],
+      cluesHtml:
+        '<div class="eq-card"><span class="eq-side"><span class="item-pill it-j15">🛩️ 1 架歼-15</span></span><span>⚖️ 等于</span><span class="eq-side"><span class="item-pill it-drone">✈️ 无人机</span> + <span class="item-pill it-drone">✈️ 无人机</span></span></div>' +
+        '<div class="eq-card"><span class="eq-side"><span class="item-pill it-j15">🛩️ 1 架歼-15</span> + <span class="item-pill it-drone">✈️ 无人机</span></span><span>⚖️ 等于</span><span class="eq-side"><span class="item-pill it-ton">🧱 18 吨</span></span></div>',
+      visualHint: "✨ 神奇代换术：把第 2 台秤里的【1 架歼-15】直接换成【2 架无人机】！左边就变成了 2 + 1 = 3 架无人机 = 18 吨！所以 1 架无人机 = 6 吨（顺便知道 1 架歼-15 = 12 吨）！"
+    },
+    {
+      title: "第 3 关：1 架歼-20 重几吨？（双秤对比！）",
+      desc: "观察下面两台天平有什么不一样！第 2 台天平比第 1 台天平，左边多了什么？右边多了几吨？",
+      leftLabel: "1 架歼-20",
+      answer: 15,
+      options: [10, 12, 15, 18, 20],
+      cluesHtml:
+        '<div class="eq-card"><span class="eq-side"><span class="item-pill it-missile">🚀 1 枚导弹</span> + <span class="item-pill it-j20">✈️ 1 架歼-20</span></span><span>⚖️ 等于</span><span class="eq-side"><span class="item-pill it-ton">🧱 25 吨</span></span></div>' +
+        '<div class="eq-card"><span class="eq-side"><span class="item-pill it-missile">🚀 1 枚导弹</span> + <span class="item-pill it-j20">✈️ 歼-20</span> + <span class="item-pill it-j20">✈️ 歼-20</span></span><span>⚖️ 等于</span><span class="eq-side"><span class="item-pill it-ton">🧱 40 吨</span></span></div>',
+      visualHint: "✨ 对比消去法：把第 1 台天平从第 2 台里“抵消掉”！左边正好只多出【1 架歼-20】，右边多出 40 − 25 = 15 吨！所以 1 架歼-20 = 15 吨（1 枚导弹 = 10 吨）！这就是初中方程的核心思想！"
+    }
+  ];
+
+  var curScaleIdx = 0;
+  var scaleSolved = {};
+
+  function renderScaleLevel(idx) {
+    curScaleIdx = idx;
+    var lv = SCALE_LEVELS[idx];
+    document.getElementById("scaleQTitle").textContent = lv.title;
+    document.getElementById("scaleQDesc").textContent = lv.desc;
+    document.getElementById("scaleClues").innerHTML = lv.cluesHtml;
+    document.getElementById("beamLeftTxt").textContent = lv.leftLabel + " = ?";
+    document.getElementById("beamRightTxt").textContent = "请点击猜重量";
+    document.getElementById("beamGroup").style.transform = "rotate(-8deg)";
+    document.getElementById("beamStatusTxt").textContent = "选一个重量放上右盘，观察天平倾斜方向！";
+    document.getElementById("beamStatusTxt").setAttribute("fill", "#16325C");
+
+    var msg = document.getElementById("scaleMsg");
+    msg.className = "msg-box";
+    msg.textContent = "";
+
+    var picker = document.getElementById("weightPicker");
+    picker.innerHTML = "";
+    lv.options.forEach(function (val) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "w-opt";
+      b.textContent = val + " 吨";
+      b.addEventListener("click", function () {
+        picker.querySelectorAll(".w-opt").forEach(function (x) { x.classList.remove("selected"); });
+        b.classList.add("selected");
+        document.getElementById("beamRightTxt").textContent = val + " 吨";
+        var beam = document.getElementById("beamGroup");
+        var status = document.getElementById("beamStatusTxt");
+        if (val === lv.answer) {
+          beam.style.transform = "rotate(0deg)";
+          document.getElementById("beamLeftTxt").textContent = lv.leftLabel + " = " + val + " 吨";
+          status.textContent = "⚖️ 完美水平平衡！猜对了！";
+          status.setAttribute("fill", "#13795B");
+          fanfare();
+          msg.className = "msg-box show ok";
+          msg.textContent = "🎉 太厉害了！" + lv.visualHint;
+          scaleSolved[idx] = true;
+          if (Object.keys(scaleSolved).length >= 2) markLabDone("lab1");
+        } else if (val < lv.answer) {
+          beam.style.transform = "rotate(-10deg)";
+          status.textContent = "↙ 左边更重！说明 " + val + " 吨太轻了，试试更重的！";
+          status.setAttribute("fill", "#C27803");
+          tone(280, 0.14);
+          msg.className = "msg-box show info";
+          msg.textContent = "天平向左沉下去了，说明 " + lv.leftLabel + " 比 " + val + " 吨更重哦！";
+        } else {
+          beam.style.transform = "rotate(10deg)";
+          status.textContent = "↘ 右边更重！说明 " + val + " 吨太重了，试试轻一点的！";
+          status.setAttribute("fill", "#C27803");
+          tone(240, 0.14);
+          msg.className = "msg-box show info";
+          msg.textContent = "天平向右沉下去了，说明 " + lv.leftLabel + " 比 " + val + " 吨更轻哦！";
+        }
+      });
+      picker.appendChild(b);
+    });
+  }
+
+  document.querySelectorAll("#scaleLevels .lvl-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("#scaleLevels .lvl-btn").forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+      renderScaleLevel(parseInt(b.getAttribute("data-sl"), 10));
+    });
+  });
+
+  document.getElementById("btnScaleVisualHint").addEventListener("click", function () {
+    var msg = document.getElementById("scaleMsg");
+    msg.className = "msg-box show info";
+    msg.textContent = SCALE_LEVELS[curScaleIdx].visualHint;
+  });
+
+  // =========================================================================
+  // LAB 2: LOGIC DEDUCTION GRID + TRUTH-TELLER PROOF BY CASES
+  // =========================================================================
+  var LOGIC_GRIDS = [
+    {
+      rows: ["16 辽宁舰", "17 山东舰", "18 福建舰"],
+      cols: ["歼-15", "歼-35", "直-20 直升机"],
+      clues: [
+        "线索 1：最新隐身舰载机【歼-35】既不在 16 辽宁舰，也不在 17 山东舰。",
+        "线索 2：【直-20 直升机】不在 16 辽宁舰。",
+        "线索 3：每艘航母上正好只停放 1 种飞机。"
+      ],
+      // answer[row] = colIndex
+      answer: [0, 2, 1]
+    },
+    {
+      rows: ["左 1 号机库", "中 2 号机库", "右 3 号机库"],
+      cols: ["重型挖掘机", "歼-20", "运-20"],
+      clues: [
+        "线索 1：三个机库从左到右排成一排（1号 → 2号 → 3号）。",
+        "线索 2：【歼-20】的左边停着【重型挖掘机】。",
+        "线索 3：【歼-20】的右边停着【运-20】。"
+      ],
+      answer: [0, 1, 2]
+    }
+  ];
+
+  var curLogicIdx = 0;
+  var gridState = [[0,0,0],[0,0,0],[0,0,0]]; // 0=blank, 1=no(✗), 2=yes(✓)
+  var logicSolved = {};
+
+  function renderLogicLevel(idx) {
+    curLogicIdx = idx;
+    var msg = document.getElementById("logicMsg");
+    msg.className = "msg-box";
+    msg.textContent = "";
+
+    if (idx === 2) {
+      document.getElementById("logicGridWrap").style.display = "none";
+      document.getElementById("truthWrap").style.display = "block";
+      return;
+    }
+
+    document.getElementById("logicGridWrap").style.display = "block";
+    document.getElementById("truthWrap").style.display = "none";
+    gridState = [[0,0,0],[0,0,0],[0,0,0]];
+
+    var lv = LOGIC_GRIDS[idx];
+    document.getElementById("logicClues").innerHTML = lv.clues.map(function (c) {
+      return '<li class="clue-item">' + c + '</li>';
+    }).join("");
+
+    var tbl = document.getElementById("logicTable");
+    var html = '<thead><tr><th>位置 \\ 装备</th>' + lv.cols.map(function (c) {
+      return '<th>' + c + '</th>';
+    }).join("") + '</tr></thead><tbody>';
+
+    lv.rows.forEach(function (rName, r) {
+      html += '<tr><th>' + rName + '</th>';
+      lv.cols.forEach(function (_, c) {
+        html += '<td class="logic-cell" data-r="' + r + '" data-c="' + c + '"></td>';
+      });
+      html += '</tr>';
+    });
+    html += '</tbody>';
+    tbl.innerHTML = html;
+
+    tbl.querySelectorAll(".logic-cell").forEach(function (td) {
+      td.addEventListener("click", function () {
+        var r = parseInt(td.getAttribute("data-r"), 10);
+        var c = parseInt(td.getAttribute("data-c"), 10);
+        gridState[r][c] = (gridState[r][c] + 1) % 3;
+        td.className = "logic-cell";
+        if (gridState[r][c] === 0) { td.textContent = ""; }
+        else if (gridState[r][c] === 1) { td.textContent = "✗"; td.classList.add("mark-no"); tone(340, 0.06); }
+        else { td.textContent = "✓"; td.classList.add("mark-yes"); tone(580, 0.08); }
+      });
+    });
+  }
+
+  document.getElementById("btnResetLogic").addEventListener("click", function () {
+    renderLogicLevel(curLogicIdx);
+  });
+
+  document.getElementById("btnCheckLogic").addEventListener("click", function () {
+    var lv = LOGIC_GRIDS[curLogicIdx];
+    var msg = document.getElementById("logicMsg");
+    var ok = true;
+    for (var r = 0; r < 3; r++) {
+      var yesCols = [];
+      for (var c = 0; c < 3; c++) {
+        if (gridState[r][c] === 2) yesCols.push(c);
+      }
+      if (yesCols.length !== 1 || yesCols[0] !== lv.answer[r]) {
+        ok = false;
+      }
+    }
+    if (ok) {
+      fanfare();
+      msg.className = "msg-box show ok";
+      msg.textContent = "🎉 推理 100% 严密！所有线索完美吻合！快试试下一关（特别是第 3 关真假机器人）！";
+      logicSolved[curLogicIdx] = true;
+      if (Object.keys(logicSolved).length >= 2) markLabDone("lab2");
+    } else {
+      tone(220, 0.16, "sawtooth");
+      msg.className = "msg-box show err";
+      msg.textContent = "还差一点点！请确认每一行都正好标了 1 个 ✓，并重新核对每一条线索（提示：先用 ✗ 划掉不可能的格子会超级清楚！）。";
+    }
+  });
+
+  // Level 3: Proof by Cases Simulator
+  document.querySelectorAll("[data-assume]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var box = btn.getAttribute("data-assume");
+      var r1 = (box === "A"); // "在A"
+      var r2 = (box !== "A"); // "不在A"
+      var r3 = (box !== "C"); // "不在C"
+      var arr = [r1, r2, r3];
+      var trueCnt = (r1?1:0) + (r2?1:0) + (r3?1:0);
+      ["lampR1", "lampR2", "lampR3"].forEach(function (id, i) {
+        var el = document.getElementById(id);
+        el.className = "truth-lamp " + (arr[i] ? "t-true" : "t-false");
+        el.textContent = arr[i] ? "✅ 说的真话" : "❌ 在说谎";
+      });
+      var msg = document.getElementById("logicMsg");
+      msg.className = "msg-box show info";
+      msg.textContent = "🔬 检验【假设图纸在 " + box + " 箱】：此时有 " + trueCnt + " 个机器人说了真话。" + (trueCnt === 1 ? "等等！正好只有 1 个真话！你发现什么了？" : "可是题目说只能有 1 个真话，所以这个假设产生了矛盾！");
+      tone(trueCnt === 1 ? 680 : 320, 0.12);
+    });
+  });
+
+  document.querySelectorAll("[data-pickbox]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var pick = btn.getAttribute("data-pickbox");
+      var msg = document.getElementById("logicMsg");
+      if (pick === "C") {
+        fanfare();
+        msg.className = "msg-box show ok";
+        msg.textContent = "🎉 密码箱 C 打开了！设计图安全找回！只有图纸在 C 箱时，才正好是 2 号说真话、1 号和 3 号说谎——你已经掌握了数学家最爱的【分类假设 + 反证法】！";
+        logicSolved[2] = true;
+        markLabDone("lab2");
+      } else {
+        tone(220, 0.16, "sawtooth");
+        msg.className = "msg-box show err";
+        msg.textContent = "咔哒！空的！用上面的“假设检验器”点一下【假设图纸在 " + pick + " 箱】，看看有几个机器人说了真话（是不是超过 1 个啦）？";
+      }
+    });
+  });
+
+  document.querySelectorAll("#logicLevels .lvl-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("#logicLevels .lvl-btn").forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+      renderLogicLevel(parseInt(b.getAttribute("data-ll"), 10));
+    });
+  });
+
+  // =========================================================================
+  // LAB 3: BINARY SIGNAL LAMPS (AI Computer Number System)
+  // =========================================================================
+  var BIN_MISSIONS = [
+    { target: 5, label: "任务 1", desc: "热身信号：发射编号 5！" },
+    { target: 15, label: "任务 2", desc: "呼叫舰载机【歼-15】！" },
+    { target: 18, label: "任务 3", desc: "联通【福建舰 CV-18】！" },
+    { target: 20, label: "任务 4", desc: "召唤隐身战机【歼-20】！" },
+    { target: 27, label: "任务 5", desc: "终极高阶加密暗号：27！" }
+  ];
+  var BIT_WEIGHTS = [16, 8, 4, 2, 1];
+  var bits = [0, 0, 0, 0, 0];
+  var curBinIdx = 0;
+  var binSolved = {};
+
+  function initBinaryUI() {
+    var lvlWrap = document.getElementById("binLevels");
+    lvlWrap.innerHTML = "";
+    BIN_MISSIONS.forEach(function (m, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "lvl-btn" + (i === curBinIdx ? " active" : "");
+      b.textContent = m.label + " (" + m.target + ")";
+      b.addEventListener("click", function () {
+        curBinIdx = i;
+        bits = [0, 0, 0, 0, 0];
+        initBinaryUI();
+        renderBinary();
+      });
+      lvlWrap.appendChild(b);
+    });
+  }
+
+  function renderBinary() {
+    var m = BIN_MISSIONS[curBinIdx];
+    document.getElementById("binMissionTag").textContent = m.label + " / 5" + (binSolved[curBinIdx] ? " ✅ 已破译" : "");
+    document.getElementById("binMissionDesc").textContent = m.desc;
+    document.getElementById("binTargetNum").textContent = m.target;
+
+    var board = document.getElementById("switchBoard");
+    board.innerHTML = "";
+    BIT_WEIGHTS.forEach(function (w, i) {
+      var card = document.createElement("div");
+      card.className = "bit-card" + (bits[i] ? " on" : "");
+      card.innerHTML =
+        '<div class="lamp-bulb"></div>' +
+        '<div class="bit-val">' + w + '</div>' +
+        '<div class="bit-code">' + (bits[i] ? "ON · 1" : "OFF · 0") + '</div>';
+      card.addEventListener("click", function () {
+        bits[i] = bits[i] ? 0 : 1;
+        tone(bits[i] ? 520 + w * 14 : 300, 0.08);
+        renderBinary();
+      });
+      board.appendChild(card);
+    });
+
+    var parts = [];
+    var sum = 0;
+    bits.forEach(function (b, i) {
+      if (b) { parts.push(BIT_WEIGHTS[i]); sum += BIT_WEIGHTS[i]; }
+    });
+    document.getElementById("binFormula").textContent = parts.length ? parts.join(" + ") : "0";
+    document.getElementById("binSum").textContent = sum;
+    document.getElementById("binCode").textContent = bits.join("");
+
+    var msg = document.getElementById("binMsg");
+    if (sum === m.target) {
+      binSolved[curBinIdx] = true;
+      fanfare();
+      msg.className = "msg-box show ok";
+      msg.textContent = "🎉 信号发射成功！在电脑和 AI 的眼里，数字 " + m.target + " 就是二进制密码【" + bits.join("") + "】！" +
+        (curBinIdx < BIN_MISSIONS.length - 1 ? " 快点击右上角进入下一个战机编号！" : " 全部 5 道密码破译完毕！");
+      if (Object.keys(binSolved).length >= 3) markLabDone("lab3");
+    } else {
+      msg.className = "msg-box";
+      msg.textContent = "";
+    }
+  }
+
+  // =========================================================================
+  // LAB 4: NIM-12 STRATEGY GAME
+  // =========================================================================
+  var nimLeft = 12;
+  var nimProMode = false;
+  var nimTurn = "nemo"; // "nemo" | "ai" | "over"
+
+  function renderNimRack() {
+    document.getElementById("nimLeft").textContent = nimLeft;
+    var rack = document.getElementById("missileRack");
+    rack.innerHTML = "";
+    for (var i = 1; i <= 12; i++) {
+      var d = document.createElement("div");
+      var isMilestone = (i % 3 === 0);
+      d.className = "m-slot" + (i > nimLeft ? " used" : "") + (isMilestone && i <= nimLeft ? " milestone" : "");
+      d.innerHTML = '<span class="m-icon">🚀</span><span class="m-num">' + i + '</span>';
+      rack.appendChild(d);
+    }
+    document.getElementById("btnTake1").disabled = (nimTurn !== "nemo" || nimLeft < 1);
+    document.getElementById("btnTake2").disabled = (nimTurn !== "nemo" || nimLeft < 2);
+  }
+
+  function startNim(firstPlayer) {
+    nimLeft = 12;
+    nimTurn = firstPlayer;
+    document.getElementById("nimMsg").className = "msg-box";
+    document.getElementById("nimLog").textContent = firstPlayer === "nemo" ? "新开局：NEMO 舰长先手！" : "新开局：电脑 AI 先手！";
+    document.getElementById("nimTurnTxt").textContent = firstPlayer === "nemo" ? "轮到 NEMO 舰长出招！" : "电脑 AI 正在思考...";
+    renderNimRack();
+    if (firstPlayer === "ai") {
+      setTimeout(aiMove, 700);
+    }
+  }
+
+  function nemoMove(take) {
+    if (nimTurn !== "nemo" || take > nimLeft) return;
+    nimLeft -= take;
+    tone(560, 0.1);
+    document.getElementById("nimLog").textContent = "NEMO 发射了 " + take + " 枚，甲板还剩 " + nimLeft + " 枚。";
+    if (nimLeft === 0) {
+      nimTurn = "over";
+      renderNimRack();
+      fanfare();
+      var msg = document.getElementById("nimMsg");
+      msg.className = "msg-box show ok";
+      if (nimProMode) {
+        msg.textContent = "🏆 太不可思议了！你竟然击败了【大师 AI】！你已经彻底掌握了“控制 3 的倍数”的必胜数学规律！";
+        markLabDone("lab4");
+      } else {
+        msg.textContent = "🎉 漂亮！你赢了新手 AI！现在敢不敢点右上角切换成【大师 AI（终极挑战）】？记住：想想先手还是后手更有利！";
+      }
+      document.getElementById("nimTurnTxt").textContent = "🏆 NEMO 获胜！";
+      return;
+    }
+    nimTurn = "ai";
+    document.getElementById("nimTurnTxt").textContent = "电脑 AI 思考中...";
+    renderNimRack();
+    setTimeout(aiMove, 650);
+  }
+
+  function aiMove() {
+    if (nimTurn !== "ai" || nimLeft <= 0) return;
+    var take = 1;
+    if (nimProMode) {
+      if (nimLeft % 3 === 1) take = 1;
+      else if (nimLeft % 3 === 2) take = 2;
+      else take = (nimLeft >= 2 && Math.random() > 0.5) ? 2 : 1;
+    } else {
+      if (nimLeft <= 2) take = nimLeft;
+      else take = Math.random() > 0.5 ? 2 : 1;
+    }
+    nimLeft -= take;
+    tone(360, 0.12);
+    document.getElementById("nimLog").textContent = "电脑 AI 发射了 " + take + " 枚，甲板还剩 " + nimLeft + " 枚。";
+    if (nimLeft === 0) {
+      nimTurn = "over";
+      renderNimRack();
+      var msg = document.getElementById("nimMsg");
+      msg.className = "msg-box show err";
+      msg.textContent = "🤖 电脑拿走了最后 1 枚！别气馁——看看上面黄色边框的 3、6、9、12 号位置，试着点“让电脑先手”，看看你能不能反杀大师 AI！";
+      document.getElementById("nimTurnTxt").textContent = "🤖 电脑本局获胜";
+      return;
+    }
+    nimTurn = "nemo";
+    document.getElementById("nimTurnTxt").textContent = "轮到 NEMO 舰长出招！";
+    renderNimRack();
+  }
+
+  document.getElementById("btnTake1").addEventListener("click", function () { nemoMove(1); });
+  document.getElementById("btnTake2").addEventListener("click", function () { nemoMove(2); });
+  document.getElementById("nimRestartFirst").addEventListener("click", function () { startNim("nemo"); });
+  document.getElementById("nimRestartSecond").addEventListener("click", function () { startNim("ai"); });
+
+  document.getElementById("nimModeEasy").addEventListener("click", function () {
+    nimProMode = false;
+    this.classList.add("active");
+    document.getElementById("nimModePro").classList.remove("active");
+    startNim("nemo");
+  });
+  document.getElementById("nimModePro").addEventListener("click", function () {
+    nimProMode = true;
+    this.classList.add("active");
+    document.getElementById("nimModeEasy").classList.remove("active");
+    startNim("nemo");
+  });
+
+  // ===== Eye-Care 15-Min Timer =====
+  var secs = 0, alerted = false;
+  var tp = document.getElementById("timerPill");
+  setInterval(function () {
+    secs++;
+    var m = Math.floor(secs / 60), s = secs % 60;
+    tp.textContent = "👁️ 护眼计时 " + (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s + " / 15:00";
+    if (secs >= 900 && !alerted) {
+      alerted = true;
+      document.getElementById("eyeModal").classList.add("show");
+    }
+  }, 1000);
+
+  var rt = null;
+  document.getElementById("btnStartRest").addEventListener("click", function () {
+    var left = 20;
+    var el = document.getElementById("restCountdown");
+    this.disabled = true;
+    this.textContent = "远眺护眼中...";
+    if (rt) clearInterval(rt);
+    rt = setInterval(function () {
+      left--;
+      el.textContent = left + " 秒";
+      if (left <= 0) {
+        clearInterval(rt);
+        fanfare();
+        el.textContent = "⭐ 鹰眼恢复完成！";
+        setTimeout(function () { document.getElementById("eyeModal").classList.remove("show"); }, 1200);
+      }
+    }, 1000);
+  });
+  document.getElementById("btnSkipRest").addEventListener("click", function () {
+    document.getElementById("eyeModal").classList.remove("show");
+  });
+
+  // Init all 4 labs
+  renderScaleLevel(0);
+  renderLogicLevel(0);
+  initBinaryUI();
+  renderBinary();
+  startNim("nemo");
+})();
+</script>
+</body>
+</html>

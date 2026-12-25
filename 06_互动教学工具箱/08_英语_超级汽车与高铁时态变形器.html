@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语套组 5 · 超级汽车与高铁时态变形器 | NEMO 基地</title>
+<link rel="stylesheet" href="nemo_theme.css">
+<style>
+  .mode-bar { display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+  .m-tab {
+    flex: 1; min-width: 240px; background: #FFF; border: 2px solid var(--line);
+    border-radius: 14px; padding: 13px 16px; text-align: left; cursor: pointer; font-family: inherit;
+  }
+  .m-tab.active { background: var(--sky-soft); border-color: var(--sky); }
+  .m-tab strong { display: block; font-size: 17.5px; color: var(--navy); }
+  .m-tab span { font-size: 13.5px; color: var(--muted); }
+
+  .tm-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: start; }
+  @media (max-width: 940px) { .tm-grid { grid-template-columns: 1fr; } }
+
+  .veh-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  @media (max-width: 680px) { .veh-bar { grid-template-columns: repeat(2, 1fr); } }
+  .veh-btn {
+    border: 2px solid var(--line); background: #F8FAFC; border-radius: 12px;
+    padding: 9px 10px; font-size: 14.5px; font-weight: 800; color: var(--navy);
+    cursor: pointer; font-family: inherit;
+  }
+  .veh-btn.active { background: var(--navy); color: #FFF; border-color: var(--navy); }
+
+  .lever-group {
+    background: #F4F8FD; border: 2px solid #C8DCF5; border-radius: 16px; padding: 14px 16px; margin-bottom: 14px;
+  }
+  .lever-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .lever-btn {
+    flex: 1; min-width: 120px; border: 2px solid #CBD5E1; background: #FFF;
+    border-radius: 12px; padding: 10px 12px; font-size: 15px; font-weight: 800;
+    color: var(--navy); cursor: pointer; font-family: inherit; text-align: center;
+  }
+  .lever-btn.active { background: #D97706; color: #FFF; border-color: #B45309; }
+  .lever-btn.sub-active { background: #13795B; color: #FFF; border-color: #0D5942; }
+
+  .sentence-display {
+    background: #FFFFFF; border: 2.5px solid #93C5FD; border-radius: 16px; padding: 18px;
+    margin-bottom: 14px;
+  }
+  .verb-hi {
+    background: #FEF3C7 !important; border-color: #D97706 !important; color: #92400E !important;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+  }
+
+  .rule-card {
+    background: #F0FDF4; border-left: 5px solid var(--green); border-radius: 0 12px 12px 0;
+    padding: 12px 15px; font-size: 15.5px; color: #065F46;
+  }
+
+  .dict-pop {
+    background: #FFFBF2; border: 1.5px solid #F0C475; border-radius: 10px;
+    padding: 9px 13px; margin-top: 10px; font-size: 15.5px; display: none;
+  }
+  .dict-pop.show { display: block; }
+
+  /* Arcade Fix-It */
+  .arcade-wrap { display: none; }
+  .arcade-wrap.active { display: block; }
+  .fix-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+  @media (max-width: 640px) { .fix-choices { grid-template-columns: 1fr; } }
+  .fix-btn {
+    border: 2px solid #CBD5E1; background: #FFF; border-radius: 14px; padding: 16px;
+    font-size: 22px; font-weight: 900; color: var(--navy); cursor: pointer; font-family: inherit;
+  }
+  .fix-btn:hover { border-color: var(--sky); background: var(--sky-soft); }
+  .fix-btn.ok { background: var(--green-soft); border-color: var(--green); color: var(--green-dark); }
+  .fix-btn.no { background: #FEF2F2; border-color: var(--coral); color: #B91C1C; }
+</style>
+</head>
+<body>
+
+<header class="nemo-topbar">
+  <div class="top-left">
+    <a class="nav-pill-btn" href="../NEMO_学习基地.html">← 返回基地</a>
+    <a class="nav-pill-btn vocab-link" href="00_单词总库与闪卡连线中心.html">📚 单词本 (<span class="js-vocab-count">0</span>)</a>
+    <div class="top-title">🏎️ 英语套组 5：超级汽车、高铁、运-20 与山东舰 · 时态变形器</div>
+  </div>
+  <div class="top-controls">
+    <div class="ctrl-group">
+      <button class="ctrl-btn" data-rate="0.72">慢速</button>
+      <button class="ctrl-btn" data-rate="0.88">舒适</button>
+      <button class="ctrl-btn" data-rate="1.0">标准</button>
+    </div>
+    <div class="ctrl-group">
+      <button class="ctrl-btn" data-lang="en-GB">英音 UK</button>
+      <button class="ctrl-btn" data-lang="en-US">美音 US</button>
+    </div>
+    <div class="timer-pill" id="timerPill">👁️ 护眼 00:00 / 15:00</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="mode-bar">
+    <button class="m-tab active" data-mode="lab">
+      <strong>🎛️ 车间 1：时空拉杆变形器（一眼看懂三单 / do-does / 过去时！）</strong>
+      <span>拨动“1 辆 vs 2 辆”和“昨天 / 每天 / 此刻”拉杆，亲眼看动词如何变形！</span>
+    </button>
+    <button class="m-tab" data-mode="arcade">
+      <strong>🔧 车间 2：时空修车大挑战（6 关语法抓虫通关！）</strong>
+      <span>糊涂机器人把动词齿轮装错啦！挑出正确齿轮修好超跑、高铁和运-20！</span>
+    </button>
+  </div>
+
+  <!-- MODE 1: TIME MACHINE LAB -->
+  <section class="panel" id="labPane">
+    <div class="veh-bar" id="vehBar"></div>
+
+    <div class="tm-grid">
+      <div>
+        <div class="art-stage">
+          <img id="vehImg" src="assets/images/fuxing_train.jpg" alt="高清载具插画">
+          <div class="art-caption" id="vehCap">🚄 中国复兴号高铁</div>
+        </div>
+        <div style="margin-top:12px; font-size:15px; color:var(--muted);">
+          💡 <strong>怎么玩最有效？</strong>先点“1 辆（单数）”，再点“2 辆（复数）”，盯紧句子里<strong>黄色发光的动词齿轮</strong>怎么变化！
+        </div>
+      </div>
+
+      <div>
+        <div class="lever-group">
+          <div style="font-size:15px; font-weight:800; color:var(--navy);">① 切换数量拉杆（发现第三人称单数秘密！）</div>
+          <div class="lever-row">
+            <button class="lever-btn sub-active" data-cnt="one" type="button">1️⃣ 只有 1 个（单数）</button>
+            <button class="lever-btn" data-cnt="two" type="button">2️⃣ 有 2 个（复数）</button>
+          </div>
+          <div style="font-size:15px; font-weight:800; color:var(--navy); margin-top:12px;">② 切换时间 & 提问拉杆</div>
+          <div class="lever-row">
+            <button class="lever-btn active" data-tense="daily" type="button">🔄 每天都（一般现在）</button>
+            <button class="lever-btn" data-tense="question" type="button">❓ 变成问句（Do / Does）</button>
+            <button class="lever-btn" data-tense="past" type="button">⏪ 昨天（过去时）</button>
+            <button class="lever-btn" data-tense="now" type="button">⚡ 就在此刻（进行时）</button>
+          </div>
+        </div>
+
+        <div class="sentence-display">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
+            <span style="font-size:14.5px; font-weight:800; color:var(--sky);">🔊 发光黄色词 = 变形的动词齿轮！（点任意词翻译）</span>
+            <button class="btn-primary" id="btnSpeakTm" type="button" style="padding:7px 14px; font-size:14.5px;">🔊 朗读</button>
+          </div>
+          <div class="token-line" id="tmTokens"></div>
+          <div id="tmCn" style="margin-top:10px; font-size:16.5px; font-weight:700; color:#52637A;"></div>
+          <div class="dict-pop" id="tmDictPop"></div>
+        </div>
+
+        <div class="rule-card" id="tmRule"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODE 2: GRAMMAR FIX-IT ARCADE -->
+  <section class="panel arcade-wrap" id="arcadePane">
+    <div style="max-width:860px; margin:0 auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <h2 style="font-size:23px; color:var(--navy);">🔧 时空修车挑战（6 道动词齿轮修复任务！）</h2>
+          <p style="font-size:15.5px; color:var(--muted);">看清句子里的“数量（1个还是多个）”和“时间（昨天还是每天）”，选出正确的动词齿轮！</p>
+        </div>
+        <strong id="arcProg" style="font-size:18px; color:var(--green);">修复进度：0 / 6</strong>
+      </div>
+
+      <div id="arcBody" style="background:var(--sky-soft); border:2px solid #BFDBFE; border-radius:16px; padding:20px;">
+        <div id="arcTag" style="font-size:14.5px; font-weight:800; color:var(--sky); margin-bottom:8px;">第 1 / 6 题</div>
+        <div id="arcSentence" style="font-size:26px; font-weight:900; color:var(--navy); line-height:1.5;"></div>
+        <div id="arcCnHint" style="font-size:16px; color:#52637A; margin-top:6px;"></div>
+        <div class="fix-choices" id="fixChoices"></div>
+        <div id="arcFeedback" style="margin-top:14px; font-size:17px; font-weight:800; min-height:28px;"></div>
+      </div>
+
+      <div id="arcWin" style="display:none; text-align:center; padding:26px; background:var(--green-soft); border:2px solid #86EFAC; border-radius:16px;">
+        <h2 style="font-size:28px; color:var(--green-dark);">🏆 时空修车总师勋章解锁！</h2>
+        <p style="font-size:17px; color:var(--ink); margin:10px 0 16px;">NEMO 已经彻底搞懂了 <strong>Do vs Does</strong>、<strong>三单加 s/ies</strong> 和 <strong>过去时</strong> 的核心规律！</p>
+        <button class="btn-primary green" id="btnReplayArc" type="button">🔄 再来挑战一轮</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="ratingHost"></div>
+</div>
+
+<script src="nemo_core.js"></script>
+<script>
+(function () {
+  NemoCore.initTopControls();
+  NemoCore.mountRatingWidget("ratingHost", "mod_h");
+
+  var DICT = {
+    "a": ["一辆/一个", "冠词"], "the": ["这辆/这架/这些", "冠词"], "fuxing": ["复兴号", "中国高铁"], "train": ["火车/高铁", "名词"],
+    "trains": ["高铁们(复数)", "train+s"], "two": ["两辆/两架", "数词"], "speeds": ["疾驰/飞速行驶", "三单：speed+s"],
+    "speed": ["疾驰/速度", "动词/名词"], "sped": ["疾驰了", "speed过去式(不规则!)"], "is": ["正在(单数)", "be动词"],
+    "are": ["正在(复数)", "be动词"], "speeding": ["正在疾驰", "speed+ing"], "across": ["横跨/穿过", "介词"],
+    "bridge": ["大桥", "名词"], "every": ["每一个", "形容词"], "day": ["天(every day=每天)", "名词"],
+    "yesterday": ["昨天", "过去时间词"], "right": ["就在此刻(right now)", "副词"], "now": ["现在", "副词"],
+    "does": ["助动词(单数提问)", "三单提问神器！"], "do": ["助动词(复数提问)", "复数提问用Do"],
+    "fast": ["快速地", "副词"], "supercar": ["超级跑车", "super+car"], "supercars": ["超级跑车们(复数)", "复数"],
+    "races": ["飞驰/比赛", "三单：race+s"], "race": ["飞驰/比赛", "动词"], "raced": ["飞驰了", "race+d过去式"],
+    "racing": ["正在飞驰", "去e加ing"], "on": ["在……上", "介词"], "highway": ["高速公路", "high+way"],
+    "y-20": ["运-20大型运输机", "代号"], "plane": ["运输机/飞机", "名词"], "planes": ["飞机们(复数)", "复数"],
+    "carries": ["装载/运送", "carry去y变ies!"], "carry": ["装载/运送", "动词原形"], "carried": ["运送了", "carry去y变ied!"],
+    "carrying": ["正在运送", "carry+ing"], "heavy": ["沉重的", "形容词"], "truck": ["卡车/救援车", "名词"],
+    "trucks": ["卡车们", "复数"], "shandong": ["山东舰(CV-17)", "航母名"], "carrier": ["航空母舰", "名词"],
+    "carriers": ["航母们", "复数"], "launches": ["发射/起飞", "launch+es(ch结尾加es!)"], "launch": ["发射", "动词原形"],
+    "launched": ["发射了", "launch+ed"], "launching": ["正在发射", "launch+ing"], "jets": ["喷气战机(复数)", "jet+s"],
+    "from": ["从……", "介词"], "ramp": ["滑跃甲板斜坡", "名词"]
+  };
+
+  var VEHICLES = [
+    {
+      id: "train", name: "🚄 复兴号高铁", img: "assets/images/fuxing_train.jpg", fallback: "assets/images/fujian_cv18.jpg",
+      cap: "🚄 中国复兴号高铁 · 时速 350 公里！",
+      forms: {
+        one: {
+          daily:    { en: "The Fuxing train speeds across the bridge every day.", hi: ["speeds"], cn: "复兴号高铁每天都飞速驶过大桥。", rule: "✅ 只有 1 辆高铁（单数）+ 每天都做：动词 speed 后面必须加尾巴 【s】 → speeds！" },
+          question: { en: "Does the Fuxing train speed across the bridge?", hi: ["Does", "speed"], cn: "复兴号高铁会飞速驶过大桥吗？", rule: "✅ 超级考题秘诀：只有 1 辆车提问用 【Does】！而且 Does 像吸铁石，把后面 speeds 的 s 吸走了，speed 变回原形！" },
+          past:     { en: "Yesterday, the Fuxing train sped across the bridge.", hi: ["Yesterday,", "sped"], cn: "昨天，复兴号高铁飞速驶过了大桥。", rule: "✅ 看见 Yesterday（昨天）就用过去时！speed 的过去式是不规则变身：丢掉一个 e → sped！" },
+          now:      { en: "The Fuxing train is speeding across the bridge right now!", hi: ["is", "speeding"], cn: "复兴号高铁此刻正在飞速驶过大桥！", rule: "✅ 此刻正在发生（right now）：1 辆车配 【is】 + 动词加 【ing】 → is speeding！" }
+        },
+        two: {
+          daily:    { en: "Two Fuxing trains speed across the bridge every day.", hi: ["speed"], cn: "两辆复兴号高铁每天都飞速驶过大桥。", rule: "✅ 变成 2 辆高铁（复数）啦！复数不需要给动词加 s，直接用原形 speed！" },
+          question: { en: "Do two Fuxing trains speed across the bridge?", hi: ["Do", "speed"], cn: "两辆复兴号高铁会飞速驶过大桥吗？", rule: "✅ 复数提问不用 Does，直接用 【Do】！对比一下：1 辆用 Does，2 辆用 Do！" },
+          past:     { en: "Yesterday, two Fuxing trains sped across the bridge.", hi: ["Yesterday,", "sped"], cn: "昨天，两辆复兴号高铁飞速驶过了大桥。", rule: "✅ 好消息！过去时最省心：不管是 1 辆还是 2 辆，统统用 sped！" },
+          now:      { en: "Two Fuxing trains are speeding across the bridge right now!", hi: ["are", "speeding"], cn: "两辆复兴号高铁此刻正在飞速驶过大桥！", rule: "✅ 2 辆高铁（复数）正在发生：把 is 换成 【are】 → are speeding！" }
+        }
+      }
+    },
+    {
+      id: "car", name: "🏎️ 超级跑车", img: "assets/images/supercar_cutaway.jpg", fallback: "assets/images/heavy_excavator.jpg",
+      cap: "🏎️ 空气动力学超级跑车 · 极速过弯！",
+      forms: {
+        one: {
+          daily:    { en: "The supercar races on the highway every day.", hi: ["races"], cn: "这辆超级跑车每天都在高速公路上飞驰。", rule: "✅ 1 辆跑车（单数）每天飞驰：race 加 s 变成 races！" },
+          question: { en: "Does the supercar race on the highway?", hi: ["Does", "race"], cn: "这辆超级跑车在高速公路上飞驰吗？", rule: "✅ 1 辆跑车提问请出 【Does】，后面的 race 马上变回原形（不能再加 s）！" },
+          past:     { en: "Yesterday, the supercar raced on the highway.", hi: ["Yesterday,", "raced"], cn: "昨天，这辆超级跑车在高速公路上飞驰过。", rule: "✅ race 末尾已经有 e，变过去时直接加一个 d → raced！" },
+          now:      { en: "The supercar is racing on the highway right now!", hi: ["is", "racing"], cn: "超级跑车此刻正在高速公路上飞驰！", rule: "✅ 拼写小秘密：以不发音 e 结尾的 race，加 ing 要先去掉 e → is racing！" }
+        },
+        two: {
+          daily:    { en: "Two supercars race on the highway every day.", hi: ["race"], cn: "两辆超级跑车每天都在高速公路上飞驰。", rule: "✅ 2 辆跑车（复数）：动词保持清爽原形 race！" },
+          question: { en: "Do two supercars race on the highway?", hi: ["Do", "race"], cn: "两辆超级跑车在高速公路上飞驰吗？", rule: "✅ 2 辆跑车（复数）提问用 【Do】！" },
+          past:     { en: "Yesterday, two supercars raced on the highway.", hi: ["Yesterday,", "raced"], cn: "昨天，两辆超级跑车在高速公路上飞驰过。", rule: "✅ 过去时单复数一视同仁，都是 raced！" },
+          now:      { en: "Two supercars are racing on the highway right now!", hi: ["are", "racing"], cn: "两辆超级跑车此刻正在高速公路上飞驰！", rule: "✅ 复数进行时：are racing！" }
+        }
+      }
+    },
+    {
+      id: "y20", name: "🛫 运-20 胖妞", img: "assets/images/yun20_transport.jpg", fallback: "assets/images/j20_fighter.jpg",
+      cap: "🛫 中国运-20 大型战略运输机 · 巨型货舱！",
+      forms: {
+        one: {
+          daily:    { en: "The Y-20 plane carries a heavy truck every day.", hi: ["carries"], cn: "运-20 运输机每天运送一辆重型救援卡车。", rule: "✅ 重点变形！辅音 + y 结尾的 carry，遇到单数主语要把 y 变 i 再加 es → carries！（和 fly → flies 一样！）" },
+          question: { en: "Does the Y-20 plane carry a heavy truck?", hi: ["Does", "carry"], cn: "运-20 运输机能运送重型卡车吗？", rule: "✅ 前面有 【Does】 镇场，carries 立刻还原回原形 carry！" },
+          past:     { en: "Yesterday, the Y-20 plane carried a heavy truck.", hi: ["Yesterday,", "carried"], cn: "昨天，运-20 运输机运送了一辆重型卡车。", rule: "✅ carry 变过去时也一样：去 y 变 i 加 ed → carried！" },
+          now:      { en: "The Y-20 plane is carrying a heavy truck right now!", hi: ["is", "carrying"], cn: "运-20 运输机此刻正在运送重型卡车！", rule: "✅ 注意！加 ing 时 y 非常勇敢，不用变，直接加 → is carrying！" }
+        },
+        two: {
+          daily:    { en: "Two Y-20 planes carry heavy trucks every day.", hi: ["carry"], cn: "两架运-20 运输机每天运送重型卡车。", rule: "✅ 2 架飞机（复数）直接用原形 carry！" },
+          question: { en: "Do two Y-20 planes carry heavy trucks?", hi: ["Do", "carry"], cn: "两架运-20 运输机运送重型卡车吗？", rule: "✅ 复数提问用 【Do】 + 原形 carry！" },
+          past:     { en: "Yesterday, two Y-20 planes carried heavy trucks.", hi: ["Yesterday,", "carried"], cn: "昨天，两架运-20 运输机运送了重型卡车。", rule: "✅ 过去时统统用 carried！" },
+          now:      { en: "Two Y-20 planes are carrying heavy trucks right now!", hi: ["are", "carrying"], cn: "两架运-20 运输机此刻正在运送重型卡车！", rule: "✅ 复数正在进行：are carrying！" }
+        }
+      }
+    },
+    {
+      id: "cv17", name: "⚓ 山东舰 CV-17", img: "assets/images/shandong_cv17.jpg", fallback: "assets/images/fujian_cv18.jpg",
+      cap: "⚓ 中国山东舰 CV-17 · 经典滑跃起飞甲板！",
+      forms: {
+        one: {
+          daily:    { en: "The Shandong carrier launches jets from the ramp every day.", hi: ["launches"], cn: "山东舰每天都从滑跃甲板放飞战机。", rule: "✅ 以 ch 结尾的 launch（像 watch），遇单数主语要加 【es】 → launches！" },
+          question: { en: "Does the Shandong carrier launch jets from the ramp?", hi: ["Does", "launch"], cn: "山东舰从滑跃甲板放飞战机吗？", rule: "✅ 1 艘航母提问用 【Does】，后面的 launch 变回原形！" },
+          past:     { en: "Yesterday, the Shandong carrier launched jets from the ramp.", hi: ["Yesterday,", "launched"], cn: "昨天，山东舰从滑跃甲板放飞了战机。", rule: "✅ 规则过去式直接加 ed → launched！" },
+          now:      { en: "The Shandong carrier is launching jets right now!", hi: ["is", "launching"], cn: "山东舰此刻正在放飞战机！", rule: "✅ 单数正在进行：is launching！" }
+        },
+        two: {
+          daily:    { en: "Two carriers launch jets from the ramp every day.", hi: ["launch"], cn: "两艘航母每天都从滑跃甲板放飞战机。", rule: "✅ 2 艘航母（复数）直接用原形 launch！" },
+          question: { en: "Do two carriers launch jets from the ramp?", hi: ["Do", "launch"], cn: "两艘航母从滑跃甲板放飞战机吗？", rule: "✅ 复数提问用 【Do】！" },
+          past:     { en: "Yesterday, two carriers launched jets from the ramp.", hi: ["Yesterday,", "launched"], cn: "昨天，两艘航母从滑跃甲板放飞了战机。", rule: "✅ 过去时都用 launched！" },
+          now:      { en: "Two carriers are launching jets right now!", hi: ["are", "launching"], cn: "两艘航母此刻正在放飞战机！", rule: "✅ 复数正在进行：are launching！" }
+        }
+      }
+    }
+  ];
+
+  var curVehIdx = 0, curCnt = "one", curTense = "daily";
+
+  function renderVehBar() {
+    var bar = document.getElementById("vehBar");
+    bar.innerHTML = "";
+    VEHICLES.forEach(function (v, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "veh-btn" + (i === curVehIdx ? " active" : "");
+      b.textContent = v.name;
+      b.addEventListener("click", function () { curVehIdx = i; NemoCore.tone(520, 0.06); renderVehBar(); renderLab(); });
+      bar.appendChild(b);
+    });
+  }
+
+  function renderLab() {
+    var v = VEHICLES[curVehIdx];
+    var img = document.getElementById("vehImg");
+    img.onerror = function () { img.onerror = null; img.src = v.fallback; };
+    img.src = v.img;
+    document.getElementById("vehCap").textContent = v.cap;
+
+    var item = v.forms[curCnt][curTense];
+    var box = document.getElementById("tmTokens");
+    var pop = document.getElementById("tmDictPop");
+    box.innerHTML = "";
+    pop.classList.remove("show");
+
+    item.en.split(/\s+/).forEach(function (raw) {
+      var clean = raw.replace(/^[.,!?;:"'()]+|[.,!?;:"'()]+$/g, "").toLowerCase();
+      var sp = document.createElement("span");
+      sp.className = "w-token" + (item.hi.indexOf(raw) >= 0 ? " verb-hi" : "");
+      sp.textContent = raw;
+      sp.addEventListener("click", function () {
+        box.querySelectorAll(".w-token").forEach(function (x) { x.classList.remove("picked"); });
+        sp.classList.add("picked");
+        NemoCore.speak(clean || raw);
+        var info = DICT[clean];
+        if (info) {
+          pop.innerHTML = '🔊 <strong>' + raw.replace(/[.,!?]/g,'') + '</strong> ＝ <strong style="color:#B45309;">' + info[0] + '</strong> <span style="color:#64748B;">（' + info[1] + '）</span>';
+          NemoCore.recordWord({ word: clean, cn: info[0], tip: info[1], example: item.en, cat: "汽车高铁时态" }, true);
+        } else {
+          pop.innerHTML = '🔊 <strong>' + raw + '</strong>';
+        }
+        pop.classList.add("show");
+      });
+      box.appendChild(sp);
+    });
+
+    document.getElementById("tmCn").textContent = "中文：" + item.cn;
+    document.getElementById("tmRule").textContent = item.rule;
+  }
+
+  document.querySelectorAll("[data-cnt]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      curCnt = b.getAttribute("data-cnt");
+      document.querySelectorAll("[data-cnt]").forEach(function (x) { x.classList.remove("sub-active"); });
+      b.classList.add("sub-active");
+      NemoCore.tone(580, 0.06);
+      renderLab();
+    });
+  });
+  document.querySelectorAll("[data-tense]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      curTense = b.getAttribute("data-tense");
+      document.querySelectorAll("[data-tense]").forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+      NemoCore.tone(620, 0.06);
+      renderLab();
+    });
+  });
+  document.getElementById("btnSpeakTm").addEventListener("click", function () {
+    NemoCore.speak(VEHICLES[curVehIdx].forms[curCnt][curTense].en);
+  });
+
+  // ===== MODE 2: ARCADE =====
+  var QUIZ = [
+    { s: "____ the Fuxing train speed across the bridge?", cn: "（问 1 辆高铁）复兴号高铁飞速驶过大桥吗？", ans: "Does", opts: ["Do", "Does", "Is"], exp: "只有 1 辆高铁（单数）提问，请出 Does！" },
+    { s: "Does the Y-20 plane ____ a heavy truck?", cn: "注意前面已经有 Does 啦！运-20 运送重卡车吗？", ans: "carry", opts: ["carries", "carry", "carried"], exp: "Does 已经把 s 吸走了，后面动词变回原形 carry！" },
+    { s: "Yesterday, the supercar ____ on the highway.", cn: "看见 Yesterday（昨天）！超级跑车昨天在高速上飞驰。", ans: "raced", opts: ["race", "races", "raced"], exp: "昨天的事情用过去时 raced！" },
+    { s: "The Shandong carrier ____ jets every day.", cn: "（1 艘山东舰 + 每天）山东舰每天放飞战机。", ans: "launches", opts: ["launch", "launches", "launching"], exp: "单数航母 + 每天都做，ch 结尾加 es → launches！" },
+    { s: "Two supercars ____ racing right now!", cn: "（2 辆跑车 + 此刻正在）两辆超跑正在飞驰！", ans: "are", opts: ["is", "are", "does"], exp: "2 辆跑车是复数，正在进行时配 are！" },
+    { s: "Yesterday, the Fuxing train ____ across the bridge.", cn: "昨天复兴号疾驰过大桥（不规则过去式！）", ans: "sped", opts: ["speed", "speeds", "sped"], exp: "太强啦！记住不规则变身：speed → sped！" }
+  ];
+
+  var aIdx = 0, aLock = false;
+  function renderArcade() {
+    aLock = false;
+    document.getElementById("arcProg").textContent = "修复进度：" + aIdx + " / " + QUIZ.length;
+    if (aIdx >= QUIZ.length) {
+      document.getElementById("arcBody").style.display = "none";
+      document.getElementById("arcWin").style.display = "block";
+      NemoCore.fanfare();
+      NemoCore.awardMedal("mod_h", "🏎️ 时空语法修车总师勋章");
+      return;
+    }
+    document.getElementById("arcBody").style.display = "block";
+    document.getElementById("arcWin").style.display = "none";
+    var q = QUIZ[aIdx];
+    document.getElementById("arcTag").textContent = "第 " + (aIdx + 1) + " / " + QUIZ.length + " 关";
+    document.getElementById("arcSentence").textContent = q.s;
+    document.getElementById("arcCnHint").textContent = q.cn;
+    document.getElementById("arcFeedback").textContent = "";
+
+    var box = document.getElementById("fixChoices");
+    box.innerHTML = "";
+    q.opts.forEach(function (opt) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "fix-btn";
+      b.textContent = opt;
+      b.addEventListener("click", function () {
+        if (aLock) return;
+        NemoCore.speak(opt);
+        var fb = document.getElementById("arcFeedback");
+        if (opt === q.ans) {
+          aLock = true;
+          b.classList.add("ok");
+          NemoCore.fanfare();
+          fb.style.color = "#13795B";
+          fb.textContent = "✅ 修复成功！" + q.exp;
+          setTimeout(function () { aIdx++; renderArcade(); }, 1350);
+        } else {
+          b.classList.add("no");
+          NemoCore.tone(220, 0.14, "sawtooth");
+          fb.style.color = "#B91C1C";
+          fb.textContent = "差一点点！再看看中文提示里的“数量（1个还是2个）”和“时间词”！";
+        }
+      });
+      box.appendChild(b);
+    });
+  }
+
+  document.getElementById("btnReplayArc").addEventListener("click", function () { aIdx = 0; renderArcade(); });
+
+  document.querySelectorAll(".m-tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      document.querySelectorAll(".m-tab").forEach(function (x) { x.classList.remove("active"); });
+      t.classList.add("active");
+      var m = t.getAttribute("data-mode");
+      document.getElementById("labPane").style.display = m === "lab" ? "block" : "none";
+      document.getElementById("arcadePane").classList.toggle("active", m === "arcade");
+      if (m === "arcade") renderArcade();
+    });
+  });
+
+  renderVehBar();
+  renderLab();
+})();
+</script>
+</body>
+</html>

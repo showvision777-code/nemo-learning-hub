@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>历史语文 2 · 东西方时空对照与成语破案 | NEMO 基地</title>
+<link rel="stylesheet" href="nemo_theme.css">
+<style>
+  .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+  @media (max-width: 780px) { .mode-tabs { grid-template-columns: 1fr; } }
+  .m-tab {
+    background: #FFF; border: 2px solid var(--line); border-radius: 14px;
+    padding: 14px 16px; text-align: left; cursor: pointer; font-family: inherit;
+  }
+  .m-tab.active { background: #FFF7ED; border-color: #C2410C; }
+  .m-tab strong { display: block; font-size: 17.5px; color: #7C2D12; }
+  .m-tab span { font-size: 13.5px; color: var(--muted); }
+
+  .pane { display: none; }
+  .pane.active { display: block; }
+
+  /* Timeline Compare */
+  .era-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .era-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 14px; }
+  @media (max-width: 820px) { .era-grid { grid-template-columns: 1fr; } }
+  .side-card {
+    border-radius: 16px; padding: 18px 20px; border: 2px solid #E5D4BD; background: #FFFDF9;
+  }
+  .side-card.west { background: #F5F9FF; border-color: #BFD7F5; }
+  .side-card h3 { font-size: 20px; margin-bottom: 8px; color: #7C2D12; }
+  .side-card.west h3 { color: #16325C; }
+  .side-card p { font-size: 16.5px; line-height: 1.8; color: var(--ink); }
+
+  /* Idiom Detective */
+  .case-box {
+    background: #FFFBF2; border: 2px solid #F0C475; border-radius: 16px;
+    padding: 20px 22px; margin-bottom: 16px; font-size: 18.5px; line-height: 1.9;
+  }
+  .idiom-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 640px) { .idiom-grid { grid-template-columns: 1fr; } }
+  .id-btn {
+    border: 2px solid #D9C6AA; background: #FFF; border-radius: 14px; padding: 16px;
+    font-size: 21px; font-weight: 900; color: var(--navy); cursor: pointer; font-family: inherit;
+  }
+  .id-btn:hover { border-color: #C2410C; background: #FFF7ED; }
+  .id-btn.ok { background: var(--green-soft); border-color: var(--green); color: var(--green-dark); }
+  .id-btn.no { background: #FEF2F2; border-color: var(--coral); color: #B91C1C; }
+
+  .logic-lesson {
+    margin-top: 14px; background: var(--green-soft); border-left: 5px solid var(--green);
+    border-radius: 0 12px 12px 0; padding: 14px 16px; font-size: 16px; color: #065F46; display: none;
+  }
+  .logic-lesson.show { display: block; }
+
+  /* Commander Debate */
+  .debate-card {
+    background: linear-gradient(135deg, #FFFDF7, #FEF3E2); border: 2px solid #EBC082;
+    border-radius: 18px; padding: 20px 22px; margin-bottom: 14px;
+  }
+</style>
+</head>
+<body>
+
+<header class="nemo-topbar theme-history">
+  <div class="top-left">
+    <a class="nav-pill-btn" href="../NEMO_学习基地.html">← 返回基地</a>
+    <div class="top-title">🌍 历史语文 2：东西方时空对照、军事成语破案与历史辩论</div>
+  </div>
+  <div class="top-controls">
+    <div class="timer-pill" id="timerPill">👁️ 护眼 00:00 / 15:00</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="mode-tabs">
+    <button class="m-tab active" data-pane="paneIdiom">
+      <strong>🕵️ 必玩：军事策略成语破案（5 案）</strong>
+      <span>像《屁股侦探》一样读古代战例，破译成语背后的顶级策略与防坑思维！</span>
+    </button>
+    <button class="m-tab" data-pane="paneEra">
+      <strong>🌍 东西方平行历史对照馆（爸爸主场！）</strong>
+      <span>同一时期中国 vs 世界在发生什么？建立未来国际名校最看重的全球史观！</span>
+    </button>
+    <button class="m-tab" data-pane="paneDebate">
+      <strong>⚔️ “假如我是总指挥官”思辨辩论卡</strong>
+      <span>没有标准答案的开放式历史大问题，和爸爸来一场父子脑洞辩论赛！</span>
+    </button>
+  </div>
+
+  <!-- ========== PANE 1: IDIOM STRATEGY DETECTIVE ========== -->
+  <section class="panel pane active" id="paneIdiom">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+      <h2 style="font-size:22px; color:#7C2D12;">🕵️ 军事策略成语破案（读懂古人的超级兵法与防坑智慧！）</h2>
+      <strong id="idProg" style="color:var(--green); font-size:17px;">已破案：0 / 5</strong>
+    </div>
+
+    <div class="case-box" id="idStory"></div>
+    <div style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:10px;">👉 这段传奇故事，对应的到底是哪一个经典成语？</div>
+    <div class="idiom-grid" id="idOpts"></div>
+    <div class="logic-lesson" id="idLesson"></div>
+
+    <div style="margin-top:16px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+      <button class="btn-outline" id="btnPrevId" type="button">← 上一案</button>
+      <button class="btn-primary green" id="btnNextId" type="button">下一案 →</button>
+    </div>
+  </section>
+
+  <!-- ========== PANE 2: EAST VS WEST PARALLEL TIMELINE ========== -->
+  <section class="panel pane" id="paneEra">
+    <h2 style="font-size:22px; color:#7C2D12; margin-bottom:10px;">🌍 同一时刻，中国和世界正在发生什么？（全球大历史视野）</h2>
+    <div class="era-btns" id="eraBtns"></div>
+
+    <div class="art-stage" style="max-height:300px; margin-bottom:14px;">
+      <img id="eraImg" src="assets/images/silk_road_relay.jpg" onerror="this.onerror=null;this.src='assets/images/zhenghe_compass.jpg'" alt="东西方历史对照">
+      <div class="art-caption" id="eraCap">⏳ 穿越时空对照</div>
+    </div>
+
+    <div class="era-grid">
+      <div class="side-card">
+        <h3 id="eastTitle">🐉 同时期的中国</h3>
+        <p id="eastBody"></p>
+      </div>
+      <div class="side-card west">
+        <h3 id="westTitle">🏛️ 同时期的西方世界</h3>
+        <p id="westBody"></p>
+      </div>
+    </div>
+
+    <div style="margin-top:14px; background:#FFFBF0; border-left:5px solid var(--gold); padding:13px 16px; border-radius:0 12px 12px 0; font-size:16px; color:#5C4012;" id="eraConnect"></div>
+  </section>
+
+  <!-- ========== PANE 3: COMMANDER DEBATE CARDS ========== -->
+  <section class="panel pane" id="paneDebate">
+    <h2 style="font-size:22px; color:#7C2D12; margin-bottom:8px;">⚔️ 父子思辨辩论赛：假如 NEMO 穿越成古代总指挥官！</h2>
+    <p style="font-size:15.5px; color:var(--muted); margin-bottom:16px;">美国顶尖大学（像爸爸读的约翰霍普金斯大学）最看重的不是死背答案，而是<strong>敢提出自己的观点并用理由证明它</strong>！选一个话题和爸爸正反方辩论 3 分钟吧！</p>
+
+    <div class="debate-card">
+      <h3 style="font-size:20px; color:#7C2D12; margin-bottom:8px;">辩题 1：明朝郑和的宝船这么厉害，后来为什么不再继续派超级舰队出海了？</h3>
+      <p style="font-size:16px; color:var(--ink);"><strong>正方思考：</strong>如果继续航海，中国早几百年就能画出完整的世界地图、和全世界做大生意！<br><strong>反方思考：</strong>造几百艘巨无霸木船花费了太多银子，北方长城外面还有敌人要防守，国家钱不够用怎么办？<br>👉 <strong>NEMO 指挥官的决定</strong>：如果你是明朝皇帝，你会把预算投给【超级大船】还是【修长城守边疆】？说说你的理由！</p>
+    </div>
+
+    <div class="debate-card">
+      <h3 style="font-size:20px; color:#7C2D12; margin-bottom:8px;">辩题 2：在 AI 时代，人类以后还需要记住历史故事吗？</h3>
+      <p style="font-size:16px; color:var(--ink);"><strong>正方思考：</strong>以后一秒钟就能问 AI 任何年份和皇帝名字，干嘛还要花时间听历史？<br><strong>反方思考：</strong>历史不是背年份！历史是看几千年来聪明人和糊涂人怎么面对危机——就像《纸上谈兵》提醒我们不能光看书不动手！<br>👉 <strong>NEMO 的观点</strong>：你觉得听爸爸讲历史，最让你觉得酷、AI 替代不了的是什么？</p>
+    </div>
+
+    <div style="text-align:center;">
+      <button class="btn-primary green" id="btnDebateDone" type="button">🏆 我们父子刚刚完成了一场精彩辩论！点亮勋章！</button>
+    </div>
+  </section>
+
+  <div id="ratingHost"></div>
+</div>
+
+<script src="nemo_core.js"></script>
+<script>
+(function () {
+  NemoCore.initTopControls();
+  NemoCore.mountRatingWidget("ratingHost", "mod_l");
+
+  document.querySelectorAll(".m-tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      document.querySelectorAll(".m-tab").forEach(function (x) { x.classList.remove("active"); });
+      document.querySelectorAll(".pane").forEach(function (p) { p.classList.remove("active"); });
+      t.classList.add("active");
+      document.getElementById(t.getAttribute("data-pane")).classList.add("active");
+    });
+  });
+
+  // ===== PANE 1: IDIOM DETECTIVE =====
+  var IDIOMS = [
+    {
+      story: "【战例档案 1 · 三国赤壁】周瑜故意刁难诸葛亮，限他三天造出十万支箭！时间根本不够，诸葛亮却一点不慌：他算准了第三天凌晨江面会有漫天大雾，悄悄派了 20 条插满稻草人的小船靠近曹操水寨擂鼓呐喊！多疑的曹操怕中埋伏，不敢出兵，命令弓箭手拼命朝大雾里放箭，结果稻草人浑身插满了十几万支羽箭，诸葛亮顺风满载而归！",
+      ans: "草船借箭",
+      opts: ["草船借箭", "破釜沉舟", "刻舟求剑", "画蛇添足"],
+      lesson: "🧠 策略揭秘：诸葛亮胜在【借力思维 + 科学预测天气 + 摸透对手心理】！遇到看起来不可能完成的任务，换个角度借用外界资源，往往能四两拨千斤！"
+    },
+    {
+      story: "【战例档案 2 · 战国兵法】强大的魏国派主力大军去围攻赵国都城邯郸，赵国向齐国求救。齐国军师孙膑没有傻傻地冲去邯郸跟魏国主力硬碰硬，而是反手领兵直扑魏国空虚的老家大梁！魏军主帅庞涓吓坏了，只能丢下赵国急急忙忙往回赶，半路上刚好掉进孙膑设好的埋伏圈！",
+      ans: "围魏救赵",
+      opts: ["守株待兔", "围魏救赵", "纸上谈兵", "掩耳盗铃"],
+      lesson: "🧠 策略揭秘：顶级高手不跟难题死磕正面，而是找到对方的【真正要害】间接破局！数学解题和未来做大项目，也经常要用到“迂回破局”的逆向思维！"
+    },
+    {
+      story: "【战例档案 3 · 战国警钟】赵国年轻将领赵括从小背熟了所有兵书，连他身为名将的父亲都辩论不过他。后来秦赵长平大战，赵括当了主帅，却完全不顾战场地形和敌人变化，死板地照着书本上的旧套路排兵布阵，结果几十万大军被秦军包了饺子惨败！",
+      ans: "纸上谈兵",
+      opts: ["纸上谈兵", "草船借箭", "卧薪尝胆", "井底之蛙"],
+      lesson: "🧠 超级防坑课：这和咱们学数学、用 AI 一模一样！光背套路模板不去真实动手检验，遇到新情况就会翻车——真正聪明的人一定懂得【理论结合实战】！"
+    },
+    {
+      story: "【战例档案 4 · 物理逻辑笑话】古时候有个人坐船过江，心爱的宝剑“扑通”掉进了江底。他不急着跳水捞，反而掏出小刀在船舷上刻了一道记号，得意地说：“我的剑就是从这儿掉下去的，等船靠岸了我再顺着记号下去捞！”全船人都笑翻了。",
+      ans: "刻舟求剑",
+      opts: ["拔苗助长", "盲人摸象", "刻舟求剑", "叶公好龙"],
+      lesson: "🧠 物理思辨：世界是动态变化的（船在往前走，江底的剑没动，参考系变了！）——不能用一成不变的老办法去解决已经变化的新世界，AI 时代尤其如此！"
+    },
+    {
+      story: "【战例档案 5 · 秦末勇者】项羽率领楚军渡河去救被秦军团团包围的巨鹿。渡过漳河后，项羽下令把所有渡船全部凿沉、把做饭的铁锅全砸烂、每人只带三天干粮！士兵们明白没有退路，爆发出惊天动地的勇气，以少胜多彻底击溃了秦军主力！",
+      ans: "破釜沉舟",
+      opts: ["破釜沉舟", "围魏救赵", "画龙点睛", "对牛弹琴"],
+      lesson: "🧠 勇气哲学：“釜”就是古代做饭的铁锅！有时敢于克服恐惧、下定决心专注在一件事上全力以赴，就能爆发出连自己都惊讶的能量！"
+    }
+  ];
+
+  var curId = 0, solvedIds = {};
+  function renderIdiom() {
+    var item = IDIOMS[curId];
+    document.getElementById("idProg").textContent = "已破案：" + Object.keys(solvedIds).length + " / " + IDIOMS.length;
+    document.getElementById("idStory").textContent = item.story;
+    var les = document.getElementById("idLesson");
+    les.className = "logic-lesson";
+    les.textContent = item.lesson;
+
+    var grid = document.getElementById("idOpts");
+    grid.innerHTML = "";
+    item.opts.forEach(function (o) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "id-btn";
+      b.textContent = o;
+      b.addEventListener("click", function () {
+        if (o === item.ans) {
+          b.classList.add("ok");
+          solvedIds[curId] = true;
+          NemoCore.fanfare();
+          les.classList.add("show");
+          document.getElementById("idProg").textContent = "已破案：" + Object.keys(solvedIds).length + " / " + IDIOMS.length;
+          if (Object.keys(solvedIds).length >= 3) NemoCore.awardMedal("mod_l", "🌍 大历史策略神探勋章");
+        } else {
+          b.classList.add("no");
+          NemoCore.tone(220, 0.14, "sawtooth");
+        }
+      });
+      grid.appendChild(b);
+    });
+    document.getElementById("btnPrevId").disabled = curId === 0;
+    document.getElementById("btnNextId").textContent = curId === IDIOMS.length - 1 ? "回到第 1 案" : "下一案 →";
+  }
+  document.getElementById("btnPrevId").addEventListener("click", function () { if (curId > 0) { curId--; renderIdiom(); } });
+  document.getElementById("btnNextId").addEventListener("click", function () { curId = (curId + 1) % IDIOMS.length; renderIdiom(); });
+
+  // ===== PANE 2: EAST VS WEST TIMELINE =====
+  var ERAS = [
+    {
+      btn: "① 约 2100 年前（汉朝 vs 古罗马）",
+      img: "assets/images/silk_road_relay.jpg",
+      cap: "张骞出使西域开辟丝绸之路 · 凯撒发明移位密码",
+      eastTitle: "🐉 中国 · 强盛的大汉王朝",
+      east: "汉武帝派探险家张骞两次出使西域，打通了连接亚欧大陆的“丝绸之路”！中国的丝绸、铁器和造纸术开始走向世界，同时修筑了四通八达的古代驿站和长城烽火台传递军情。",
+      westTitle: "🏛️ 西方 · 罗马共和国与凯撒",
+      west: "地中海另一头，古罗马正在崛起！名将凯撒大帝为了保密军情，发明了我们在数学套组 3 里玩过的【凯撒移位密码】！罗马贵族疯狂迷恋从遥远东方运来的中国丝绸！",
+      connect: "🔗 时空交汇彩蛋：其实罗马人根本不知道丝绸是从蚕宝宝吐出来的，当时古罗马作家甚至猜“丝绸是从东方神奇大树的叶子上梳下来的”！"
+    },
+    {
+      btn: "② 约 600 年前（明朝郑和 vs 欧洲大航海）",
+      img: "assets/images/zhenghe_compass.jpg",
+      cap: "明朝郑和七下西洋（1405）早于哥伦布（1492）87 年！",
+      eastTitle: "🐉 中国 · 明朝郑和宝船舰队",
+      east: "1405 年，郑和率领 200 多艘巨型木制宝船、2.7 万名船员扬帆起航，靠中国发明的水罗盘指南针（司南升级版）七次远航东南亚、印度洋直到非洲东海岸！",
+      westTitle: "🏛️ 西方 · 欧洲文艺复兴与大航海前夜",
+      west: "整整 87 年后（1492 年），哥伦布才带着 3 艘小得多的帆船横渡大西洋发现了美洲大陆！而哥伦布船上指路的罗盘技术，正是从中国经阿拉伯传到欧洲的！",
+      connect: "🔗 给爸爸和 NEMO 聊：如果把郑和最大的宝船和哥伦布的旗舰“圣玛利亚号”并排停在上海黄浦江上，郑和宝船的长度可能是哥伦布小船的 3 到 4 倍！"
+    },
+    {
+      btn: "③ 今天（21 世纪 AI 与深蓝深空时代）",
+      img: "assets/images/physics_jet_ship.jpg",
+      cap: "从古代司南与驿站 → 中国福建舰 CV-18、天宫空间站与人工智能时代",
+      eastTitle: "🐉 中国 · 福建舰、复兴号与天宫空间站",
+      east: "今天，中国建成了电磁弹射的福建舰 CV-18、超音速隐身歼-20、时速 350 公里复兴号高铁和在太空中遨游的天宫空间站！",
+      westTitle: "🏛️ 全球 · 人工智能与跨国科学合作",
+      west: "全世界的科学家与工程师正在用 AI、机器人与太空探索改写未来。等 NEMO 2037 年走进世界顶尖大学时，真正引领世界的将是既懂中国历史文化、又有国际英语与理科思辨力、善用 AI 创造的人！",
+      connect: "🔗 未来畅想：今天的 NEMO 才二年级，距离 2037 年上大学还有整整 11 年精彩冒险——保持好奇心，全世界都是你的实验室！"
+    }
+  ];
+
+  function renderEra(idx) {
+    var e = ERAS[idx];
+    document.querySelectorAll("#eraBtns button").forEach(function (b, i) {
+      b.style.background = i === idx ? "#7C2D12" : "";
+      b.style.color = i === idx ? "#FFF" : "";
+      b.style.borderColor = i === idx ? "#7C2D12" : "";
+    });
+    var img = document.getElementById("eraImg");
+    img.onerror = function () { img.onerror = null; img.src = "assets/images/zhenghe_compass.jpg"; };
+    img.src = e.img;
+    document.getElementById("eraCap").textContent = e.cap;
+    document.getElementById("eastTitle").textContent = e.eastTitle;
+    document.getElementById("eastBody").textContent = e.east;
+    document.getElementById("westTitle").textContent = e.westTitle;
+    document.getElementById("westBody").textContent = e.west;
+    document.getElementById("eraConnect").textContent = e.connect;
+  }
+
+  var eb = document.getElementById("eraBtns");
+  ERAS.forEach(function (e, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "btn-outline";
+    b.textContent = e.btn;
+    b.addEventListener("click", function () { NemoCore.tone(540, 0.07); renderEra(i); });
+    eb.appendChild(b);
+  });
+
+  document.getElementById("btnDebateDone").addEventListener("click", function () {
+    NemoCore.fanfare();
+    NemoCore.awardMedal("mod_l", "🌍 大历史策略神探勋章");
+    NemoCore.toast("🏆 太棒了！敢提出观点、讲出道理，就是未来的顶尖思想家！");
+  });
+
+  renderIdiom();
+  renderEra(0);
+})();
+</script>
+</body>
+</html>

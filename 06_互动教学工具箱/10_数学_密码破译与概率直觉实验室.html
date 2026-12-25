@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学套组 3 · 密码破译、数列与概率直觉实验室 | NEMO 基地</title>
+<link rel="stylesheet" href="nemo_theme.css">
+<style>
+  .lab-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+  @media (max-width: 780px) { .lab-tabs { grid-template-columns: 1fr; } }
+  .lab-tab {
+    background: #FFF; border: 2px solid var(--line); border-radius: 14px;
+    padding: 14px 16px; text-align: left; cursor: pointer; font-family: inherit;
+  }
+  .lab-tab.active { background: var(--green-soft); border-color: var(--green); }
+  .lab-tab strong { display: block; font-size: 17.5px; color: var(--navy); }
+  .lab-tab span { font-size: 13.5px; color: var(--muted); }
+
+  .sec-pane { display: none; }
+  .sec-pane.active { display: block; }
+
+  .cipher-strip {
+    display: grid; grid-template-columns: repeat(13, 1fr); gap: 5px; margin: 10px 0;
+  }
+  @media (max-width: 720px) { .cipher-strip { grid-template-columns: repeat(7, 1fr); } }
+  .c-cell {
+    background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 8px;
+    padding: 6px 2px; text-align: center; font-weight: 800; font-size: 14px;
+  }
+  .c-cell .c-plain { color: var(--navy); display: block; }
+  .c-cell .c-arrow { color: var(--muted); font-size: 11px; display: block; }
+  .c-cell .c-enc { color: #B8650B; display: block; }
+
+  .code-box {
+    background: #16325C; color: #FFD166; border-radius: 14px; padding: 16px 20px;
+    font-size: 30px; font-weight: 900; letter-spacing: 6px; text-align: center; margin: 12px 0;
+  }
+
+  .msg-box { margin-top: 14px; padding: 13px 16px; border-radius: 12px; font-size: 16.5px; font-weight: 700; display: none; }
+  .msg-box.show { display: block; }
+  .msg-box.ok { background: var(--green-soft); color: var(--green-dark); border: 1.5px solid #86EFAC; }
+  .msg-box.err { background: #FEF2F2; color: #B91C1C; border: 1.5px solid #FCA5A5; }
+
+  .feynman {
+    margin-top: 16px; background: #FFFBF0; border-left: 5px solid var(--gold);
+    padding: 12px 16px; border-radius: 0 12px 12px 0; font-size: 15.5px; color: #5C4012;
+  }
+
+  /* Pattern visualizer */
+  .seq-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: center; margin: 18px 0; }
+  .seq-col {
+    background: #F4F9FD; border: 2px solid #C8DCF2; border-radius: 14px;
+    padding: 12px 14px; text-align: center; min-width: 90px;
+  }
+  .seq-num { font-size: 26px; font-weight: 900; color: var(--navy); margin-top: 6px; }
+  .dot-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 92px; justify-content: flex-end; }
+  .dot-line { display: flex; gap: 4px; }
+  .p-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--sky); }
+
+  /* Probability Simulator */
+  .prob-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; align-items: start; }
+  @media (max-width: 860px) { .prob-grid { grid-template-columns: 1fr; } }
+
+  .crate-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+  .crate-btn {
+    height: 62px; border-radius: 12px; border: 2.5px solid #16325C; font-size: 24px;
+    cursor: pointer; font-weight: 900; display: flex; align-items: center; justify-content: center;
+  }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin: 10px 0; font-size: 16px; font-weight: 800; }
+  .bar-track { flex: 1; height: 28px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s; }
+</style>
+</head>
+<body>
+
+<header class="nemo-topbar theme-green">
+  <div class="top-left">
+    <a class="nav-pill-btn" href="../NEMO_学习基地.html">← 返回基地</a>
+    <div class="top-title">🔐 数学套组 3：凯撒密码破译、数列奇迹与 AI 概率直觉实验室</div>
+  </div>
+  <div class="top-controls">
+    <div class="timer-pill" id="timerPill">👁️ 护眼 00:00 / 15:00</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="lab-tabs">
+    <button class="lab-tab active" data-sec="secCipher">
+      <strong>🔐 实验 1：古罗马凯撒军事情报密码</strong>
+      <span>旋转字母移位表，破译秘密舰队暗号、把 NEMO 加密发给爸爸！</span>
+    </button>
+    <button class="lab-tab" data-sec="secSeq">
+      <strong>🔺 实验 2：看不见的数列规律（三角数 & 斐波那契）</strong>
+      <span>像摆炮弹一样看见数字生长的几何奥秘，告别死猜找规律！</span>
+    </button>
+    <button class="lab-tab" data-sec="secProb">
+      <strong>🎲 实验 3：航母气象概率与 100 次极速模拟</strong>
+      <span>亲手调配公平/作弊补给箱，看 100 次抽样如何靠近真实概率！</span>
+    </button>
+  </div>
+
+  <!-- ========== EXP 1: CAESAR CIPHER ========== -->
+  <section class="panel sec-pane active" id="secCipher">
+    <h2 style="font-size:22px; color:var(--navy); margin-bottom:6px;">🔐 实验 1：古罗马凯撒大帝的“移位密码”（数学 + 历史 + 英语！）</h2>
+    <p style="font-size:15.5px; color:var(--muted);">2000 年前，古罗马将军凯撒为了防止军事情报被敌人看懂，把每个英文字母往后挪几位（比如移位 +1：A 变 B、B 变 C）。</p>
+
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:14px 0;">
+      <strong style="font-size:16px; color:var(--navy);">🎛️ 转动密码钥匙（向后移几位）：</strong>
+      <button class="btn-outline" data-shift="1" type="button">钥匙 +1</button>
+      <button class="btn-outline" data-shift="2" type="button">钥匙 +2</button>
+      <button class="btn-outline" data-shift="3" type="button" style="background:#16325C; color:#FFF;">钥匙 +3（凯撒原版！）</button>
+    </div>
+
+    <div class="cipher-strip" id="stripTop"></div>
+    <div class="cipher-strip" id="stripBot"></div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:16px;">
+      <div style="background:#F4F9FD; border:2px solid #BFDBFE; border-radius:16px; padding:16px;">
+        <h3 style="font-size:18px; color:var(--navy);">🕵️ 破译截获的舰队密电（当前钥匙 +<span id="curShiftLbl">3</span>）</h3>
+        <div class="code-box" id="secretCipherTxt">UDGDU</div>
+        <p style="font-size:14.5px; color:var(--muted); margin-bottom:10px;">在上面字母表的<strong>橙色行</strong>里找到每个密文字母，抬头看对应的<strong>蓝色明文字母</strong>！</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="decodeInput" placeholder="输入破译出的英文词" style="flex:1; padding:10px 14px; font-size:20px; font-weight:800; border:2px solid #93C5FD; border-radius:10px; text-transform:uppercase;">
+          <button class="btn-primary green" id="btnCheckDecode" type="button">✅ 验证破译</button>
+          <button class="btn-outline" id="btnNextCipher" type="button">换下一份密电</button>
+        </div>
+        <div class="msg-box" id="cipherMsg"></div>
+      </div>
+
+      <div style="background:#FFFBF0; border:2px solid #F0D9A8; border-radius:16px; padding:16px;">
+        <h3 style="font-size:18px; color:#7C4400;">✍️ 给爸爸写一封加密密信！</h3>
+        <p style="font-size:14.5px; color:#6B4D1E; margin:6px 0 10px;">输入任意英文名字或词（比如 NEMO、JET、CAT），立刻生成凯撒密文考爸爸！</p>
+        <input type="text" id="encryptInput" value="NEMO" style="width:100%; padding:10px 14px; font-size:20px; font-weight:800; border:2px solid #EBC982; border-radius:10px; text-transform:uppercase;">
+        <div class="code-box" id="encryptedOut" style="background:#7C4400; color:#FEF08A;">QHPR</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EXP 2: VISUAL PATTERNS & FIBONACCI ========== -->
+  <section class="panel sec-pane" id="secSeq">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+      <h2 style="font-size:22px; color:var(--navy);">🔺 实验 2：把数字“画出来”——发现自然界与数学的生长规律！</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-outline" data-seq="tri" type="button">🔺 炮弹三角形数</button>
+        <button class="btn-outline" data-seq="pow2" type="button">⚡ 翻倍细菌（2的幂）</button>
+        <button class="btn-outline" data-seq="fib" type="button">🐚 兔子斐波那契数列</button>
+      </div>
+    </div>
+
+    <p id="seqDesc" style="font-size:16px; color:var(--muted);"></p>
+    <div class="seq-row" id="seqRow"></div>
+
+    <div style="text-align:center; margin-top:14px;">
+      <div style="font-size:18px; font-weight:800; color:var(--navy); margin-bottom:10px;">👉 根据你看见的生长规律，下一个问号 <strong>?</strong> 应该是多少？</div>
+      <div id="seqChoices" style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;"></div>
+    </div>
+    <div class="msg-box" id="seqMsg"></div>
+
+    <div class="feynman">
+      <strong>🌟 科学大发现：</strong>斐波那契数列（1, 1, 2, 3, 5, 8, 13, 21... 每一个数等于前面两个数相加！）藏在向日葵籽、松果和海螺壳里；而 2 的翻倍数列（1, 2, 4, 8, 16, 32...）正是电脑二进制和 AI 算力的秘密！
+    </div>
+  </section>
+
+  <!-- ========== EXP 3: PROBABILITY SIMULATOR ========== -->
+  <section class="panel sec-pane" id="secProb">
+    <h2 style="font-size:22px; color:var(--navy); margin-bottom:6px;">🎲 实验 3：航母盲盒补给箱——动手理解“概率”与大数定律！</h2>
+    <p style="font-size:15.5px; color:var(--muted); margin-bottom:14px;">AI 预测天气、下围棋靠的全都是<strong>概率</strong>！点击左边 8 个补给箱切换颜色（蓝色战机箱 / 橙色零食箱），再按 100 次极速抽样看结果！</p>
+
+    <div class="prob-grid">
+      <div style="background:#F8FAFC; border:2px solid #DCE5F2; border-radius:16px; padding:16px;">
+        <h3 style="font-size:17.5px; color:var(--navy);">① 亲手布置 8 个盲盒补给箱（点格子变颜色！）</h3>
+        <div class="crate-grid" id="crateGrid"></div>
+        <div style="font-size:16px; font-weight:800; color:var(--navy); margin-top:10px;" id="crateTheory"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+          <button class="btn-outline" id="btnPresetFair" type="button">⚖️ 设成绝对公平 (4蓝4橙)</button>
+          <button class="btn-outline" id="btnPresetBias" type="button">😈 设成偏心作弊 (7蓝1橙)</button>
+        </div>
+      </div>
+
+      <div style="background:#FFFFFF; border:2px solid #C8DCF2; border-radius:16px; padding:16px;">
+        <h3 style="font-size:17.5px; color:var(--navy); margin-bottom:10px;">② 极速随机抽样实验室</h3>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+          <button class="btn-primary" id="btnDraw1" type="button">🎯 随机抽 1 次</button>
+          <button class="btn-primary amber" id="btnDraw10" type="button">⚡ 连抽 10 次</button>
+          <button class="btn-primary green" id="btnDraw100" type="button">🚀 极速抽 100 次！</button>
+          <button class="btn-outline" id="btnResetProb" type="button">清零</button>
+        </div>
+
+        <div id="probLast" style="font-size:18px; font-weight:900; color:var(--navy); min-height:30px; margin-bottom:10px;"></div>
+
+        <div class="bar-row">
+          <span style="min-width:110px; color:#1D4ED8;">✈️ 蓝色战机</span>
+          <div class="bar-track"><div class="bar-fill" id="barBlue" style="width:0%; background:#2563EB;"></div></div>
+          <span id="txtBlue" style="min-width:105px;">0 次 (0%)</span>
+        </div>
+        <div class="bar-row">
+          <span style="min-width:110px; color:#B45309;">🍪 橙色零食</span>
+          <div class="bar-track"><div class="bar-fill" id="barOrange" style="width:0%; background:#F59E0B;"></div></div>
+          <span id="txtOrange" style="min-width:105px;">0 次 (0%)</span>
+        </div>
+
+        <div class="feynman" style="margin-top:16px;">
+          <strong>🧠 发现“大数定律”：</strong>只抽 1 次或 5 次时，运气可能很歪；但当你猛点【极速抽 100 次】抽到几百次时，实际百分比会像魔法一样死死贴近你设置的理论比例！
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="ratingHost"></div>
+</div>
+
+<script src="nemo_core.js"></script>
+<script>
+(function () {
+  NemoCore.initTopControls();
+  NemoCore.mountRatingWidget("ratingHost", "mod_j");
+
+  var doneSet = {};
+  function markDone(k) {
+    doneSet[k] = true;
+    if (Object.keys(doneSet).length >= 2) NemoCore.awardMedal("mod_j", "🔐 密码与概率先知勋章");
+  }
+
+  document.querySelectorAll(".lab-tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      document.querySelectorAll(".lab-tab").forEach(function (x) { x.classList.remove("active"); });
+      document.querySelectorAll(".sec-pane").forEach(function (p) { p.classList.remove("active"); });
+      t.classList.add("active");
+      document.getElementById(t.getAttribute("data-sec")).classList.add("active");
+    });
+  });
+
+  // ===== EXP 1: CAESAR CIPHER =====
+  var ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  var shift = 3;
+  var SECRETS = ["RADAR", "SHIP", "DECK", "WING", "NEMO", "JET"];
+  var secIdx = 0;
+
+  function caesar(str, sh) {
+    return str.toUpperCase().split("").map(function (ch) {
+      var i = ALPHA.indexOf(ch);
+      return i < 0 ? ch : ALPHA[(i + sh + 26) % 26];
+    }).join("");
+  }
+
+  function renderCipher() {
+    document.getElementById("curShiftLbl").textContent = shift;
+    var top = document.getElementById("stripTop"), bot = document.getElementById("stripBot");
+    top.innerHTML = ""; bot.innerHTML = "";
+    for (var i = 0; i < 26; i++) {
+      var p = ALPHA[i], e = ALPHA[(i + shift) % 26];
+      var html = '<div class="c-cell"><span class="c-plain">' + p + '</span><span class="c-arrow">↓</span><span class="c-enc">' + e + '</span></div>';
+      if (i < 13) top.innerHTML += html; else bot.innerHTML += html;
+    }
+    document.getElementById("secretCipherTxt").textContent = caesar(SECRETS[secIdx], shift);
+    document.getElementById("encryptedOut").textContent = caesar(document.getElementById("encryptInput").value || "", shift);
+  }
+
+  document.querySelectorAll("[data-shift]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      shift = parseInt(b.getAttribute("data-shift"), 10);
+      document.querySelectorAll("[data-shift]").forEach(function (x) { x.style.background = ""; x.style.color = ""; });
+      b.style.background = "#16325C"; b.style.color = "#FFF";
+      NemoCore.tone(540, 0.08);
+      renderCipher();
+    });
+  });
+
+  document.getElementById("encryptInput").addEventListener("input", renderCipher);
+  document.getElementById("btnNextCipher").addEventListener("click", function () {
+    secIdx = (secIdx + 1) % SECRETS.length;
+    document.getElementById("decodeInput").value = "";
+    document.getElementById("cipherMsg").className = "msg-box";
+    renderCipher();
+  });
+
+  document.getElementById("btnCheckDecode").addEventListener("click", function () {
+    var guess = (document.getElementById("decodeInput").value || "").trim().toUpperCase();
+    var target = SECRETS[secIdx];
+    var msg = document.getElementById("cipherMsg");
+    if (guess === target) {
+      NemoCore.fanfare();
+      NemoCore.speak(target);
+      msg.className = "msg-box show ok";
+      msg.textContent = "🎉 破译成功！密电就是【" + target + "】！你已经掌握了古罗马密码学核心！";
+      markDone("cipher");
+    } else {
+      NemoCore.tone(220, 0.14, "sawtooth");
+      msg.className = "msg-box show err";
+      msg.textContent = "再核对一下！先在下排橙色字里找【" + caesar(target, shift)[0] + "】，它正上面的蓝色字母是【" + target[0] + "】哦！";
+    }
+  });
+
+  // ===== EXP 2: VISUAL SEQUENCES =====
+  var SEQS = {
+    tri: {
+      desc: "🔺 古代军舰把圆炮弹堆成三角形：第1堆 1颗，第2堆加2颗变3颗，第3堆加3颗变6颗，第4堆加4颗变10颗……第5堆一共几颗？",
+      nums: [1, 3, 6, 10], ans: 15, opts: [12, 14, 15, 16],
+      explain: "第 5 堆比第 4 堆多了最底下 5 颗：10 + 5 = 15 颗！这就是数学里大名鼎鼎的“三角形数”！",
+      drawDots: function (n) {
+        var rows = Math.round((Math.sqrt(1 + 8 * n) - 1) / 2);
+        var h = "";
+        for (var r = 1; r <= rows; r++) {
+          h += '<div class="dot-line">';
+          for (var c = 0; c < r; c++) h += '<span class="p-dot"></span>';
+          h += '</div>';
+        }
+        return h;
+      }
+    },
+    pow2: {
+      desc: "⚡ 每次翻一倍的魔法能量格：1 → 2 → 4 → 8 → 16 → 下一个是多少？（提示：16 再翻一倍！）",
+      nums: [1, 2, 4, 8, 16], ans: 32, opts: [24, 30, 32, 36],
+      explain: "16 × 2 = 32！还记得实验室 1 里的二进制开关吗？第 6 盏开关灯正好代表 32！",
+      drawDots: function (n) {
+        var h = '<div style="width:34px; height:' + Math.min(86, 10 + n * 4.5) + 'px; background:linear-gradient(180deg,#F59E0B,#2563EB); border-radius:8px;"></div>';
+        return h;
+      }
+    },
+    fib: {
+      desc: "🐚 神奇的斐波那契数列：1, 1, 2, 3, 5, 8, ? （观察秘诀：看看每两个相邻的数加起来等于谁！）",
+      nums: [1, 1, 2, 3, 5, 8], ans: 13, opts: [11, 12, 13, 15],
+      explain: "1+1=2，1+2=3，2+3=5，3+5=8，所以下一个是 5 + 8 = 13！大自然最爱的密码！",
+      drawDots: function (n) {
+        return '<div style="width:' + (18 + n * 5) + 'px; height:' + (18 + n * 5) + 'px; border-radius:50%; background:#13795B; opacity:0.85;"></div>';
+      }
+    }
+  };
+
+  function renderSeq(key) {
+    var s = SEQS[key];
+    document.getElementById("seqDesc").textContent = s.desc;
+    document.getElementById("seqMsg").className = "msg-box";
+    var row = document.getElementById("seqRow");
+    row.innerHTML = s.nums.map(function (n) {
+      return '<div class="seq-col"><div class="dot-wrap">' + s.drawDots(n) + '</div><div class="seq-num">' + n + '</div></div>';
+    }).join("") + '<div class="seq-col" style="border-color:#D97706; background:#FEF9E6;"><div class="dot-wrap" style="font-size:40px; font-weight:900; color:#D97706;">?</div><div class="seq-num" style="color:#B45309;">?</div></div>';
+
+    var ch = document.getElementById("seqChoices");
+    ch.innerHTML = "";
+    s.opts.forEach(function (v) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btn-outline";
+      b.style.fontSize = "22px"; b.style.padding = "12px 24px";
+      b.textContent = v;
+      b.addEventListener("click", function () {
+        var msg = document.getElementById("seqMsg");
+        if (v === s.ans) {
+          NemoCore.fanfare();
+          msg.className = "msg-box show ok";
+          msg.textContent = "🎉 规律神探！" + s.explain;
+          markDone("seq");
+        } else {
+          NemoCore.tone(220, 0.14, "sawtooth");
+          msg.className = "msg-box show err";
+          msg.textContent = "差一点点！再仔细看图上每一步是怎么增长的！";
+        }
+      });
+      ch.appendChild(b);
+    });
+  }
+  document.querySelectorAll("[data-seq]").forEach(function (b) {
+    b.addEventListener("click", function () { renderSeq(b.getAttribute("data-seq")); });
+  });
+
+  // ===== EXP 3: PROBABILITY SIMULATOR =====
+  var crates = [1, 1, 1, 1, 0, 0, 0, 0]; // 1=blue jet, 0=orange snack
+  var drawB = 0, drawO = 0;
+
+  function renderCrates() {
+    var g = document.getElementById("crateGrid");
+    g.innerHTML = "";
+    var bc = 0;
+    crates.forEach(function (val, i) {
+      if (val) bc++;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "crate-btn";
+      b.style.background = val ? "#DBEAFE" : "#FEF3C7";
+      b.textContent = val ? "✈️" : "🍪";
+      b.addEventListener("click", function () {
+        crates[i] = crates[i] ? 0 : 1;
+        NemoCore.tone(crates[i] ? 580 : 420, 0.06);
+        renderCrates();
+      });
+      g.appendChild(b);
+    });
+    var pctB = Math.round((bc / 8) * 100);
+    document.getElementById("crateTheory").textContent = "理论概率：✈️ 蓝色 " + bc + "/8 (" + pctB + "%)  ｜  🍪 橙色 " + (8 - bc) + "/8 (" + (100 - pctB) + "%)";
+  }
+
+  function updateBars() {
+    var tot = drawB + drawO;
+    var pb = tot ? Math.round((drawB / tot) * 100) : 0;
+    var po = tot ? (100 - pb) : 0;
+    document.getElementById("barBlue").style.width = pb + "%";
+    document.getElementById("barOrange").style.width = po + "%";
+    document.getElementById("txtBlue").textContent = drawB + " 次 (" + pb + "%)";
+    document.getElementById("txtOrange").textContent = drawO + " 次 (" + po + "%)";
+  }
+
+  function runDraws(n) {
+    var last = 1;
+    for (var i = 0; i < n; i++) {
+      last = crates[Math.floor(Math.random() * 8)];
+      if (last) drawB++; else drawO++;
+    }
+    NemoCore.tone(n >= 100 ? 740 : 560, 0.1);
+    document.getElementById("probLast").textContent = "刚刚完成 " + n + " 次随机抽样（累计 " + (drawB + drawO) + " 次）！最新一次抽中：" + (last ? "✈️ 蓝色战机" : "🍪 橙色零食");
+    updateBars();
+    if (drawB + drawO >= 100) markDone("prob");
+  }
+
+  document.getElementById("btnDraw1").addEventListener("click", function () { runDraws(1); });
+  document.getElementById("btnDraw10").addEventListener("click", function () { runDraws(10); });
+  document.getElementById("btnDraw100").addEventListener("click", function () { runDraws(100); });
+  document.getElementById("btnResetProb").addEventListener("click", function () { drawB = 0; drawO = 0; document.getElementById("probLast").textContent = ""; updateBars(); });
+  document.getElementById("btnPresetFair").addEventListener("click", function () { crates = [1,1,1,1,0,0,0,0]; drawB=0; drawO=0; renderCrates(); updateBars(); });
+  document.getElementById("btnPresetBias").addEventListener("click", function () { crates = [1,1,1,1,1,1,1,0]; drawB=0; drawO=0; renderCrates(); updateBars(); });
+
+  renderCipher();
+  renderSeq("tri");
+  renderCrates();
+  updateBars();
+})();
+</script>
+</body>
+</html>
